@@ -1,0 +1,16 @@
+let BASE_URL = ''
+const TIME_OUT = 10000
+if (process.env.NODE_ENV === 'development') {
+	// BASE_URL = 'http://10.67.206.5:8231/'
+	BASE_URL = '/eepfs'
+} else if (process.env.NODE_ENV == 'production') {
+	// BASE_URL = 'http://10.67.206.5:8231/'
+	// BASE_URL = 'http://124.70.208.204/eepfs/'
+} else {
+	BASE_URL = 'http://test'
+}
+
+const ws = 'ws://10.67.206.5:8231/socket/message'
+// const ws = 'ws://116.205.233.38:7031/socket/message'
+
+export { BASE_URL, TIME_OUT, ws }

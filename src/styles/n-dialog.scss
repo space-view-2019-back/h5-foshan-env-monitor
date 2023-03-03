@@ -1,0 +1,22 @@
+.n-dialog {
+	background-color: #14224a;
+	.n-dialog__title {
+		color: #fff;
+	}
+	.n-base-close {
+		color: #fff;
+	}
+	.n-button {
+    border-radius: 0;
+		background: #0b3166 !important;
+		.n-button__border {
+			border: 1px solid #165aa1;
+		}
+		.n-button__content {
+			color: #fff;
+		}
+		.n-button__state-border {
+			display: none;
+		}
+	}
+}

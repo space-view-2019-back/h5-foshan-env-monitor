@@ -1,0 +1,76 @@
+import { defineStore } from 'pinia'
+import { getAtmParamType } from '@/api/atmosphere/basic'
+import { IndexType } from '@/utils/const'
+import { MapLayersStore } from './MapLayers'
+
+type indexOptions = { label: string; value: string }[]
+type IndexsType = {
+	label: string
+	value: number
+	level?: string
+}
+
+interface asyncDataType {
+	airData: {
+		options: indexOptions
+		indexs: IndexsType[]
+		monitorOptions: OptionType[]
+		warningMonitorType: string
+	}
+}
+
+let indexType: IndexsType = (localStorage.getItem(IndexType) &&
+	JSON.parse(localStorage.getItem(IndexType))) || [
+	{
+		label: 'AQI',
+		value: 12,
+		level: '优',
+		id: '',
+	},
+	{
+		label: 'CO',
+		value: 2,
+		level: '优',
+		id: '',
+	},
+]
+
+const LayersStore = MapLayersStore()
+
+export const asyncData = defineStore('asyncData', {
+	state: (): asyncDataType => {
+		return {
+			airData: {
+				options: [],
+				monitorOptions: [],
+				warningMonitorType: '所有',
+				indexs: indexType,
+			},
+		}
+	},
+	getters: {
+		getAir: (state) => {
+			return state.airData
+		},
+	},
+	actions: {
+		async initIndexOptions(): Promise<void> {
+			const res = await getAtmParamType()
+			this.airData.options = res.data.info.map((item: string) => ({
+				label: item.replaceAll('_', '.'),
+				value: item,
+			}))
+			LayersStore.setAirLayers(res.data.info)
+		},
+		setIndex(index: IndexsType[]) {
+			this.airData.indexs = index
+		},
+		setMonitorOptions(options: OptionType[]) {
+			this.airData.monitorOptions = options
+		},
+		setWarningMonitorType(type: string) {
+			console.log(this.airData.warningMonitorType);
+			this.airData.warningMonitorType = type
+		},
+	},
+})

@@ -1,0 +1,158 @@
+import { ref, watch, onMounted, Ref, onUnmounted } from 'vue'
+import { chartLoading } from '@/config/index'
+import {
+	getWaterHldmSzjzModal,
+	getWaterHldmSzjzQuery,
+	getWaterHlzjQualityQuery,
+} from '@/api/waterEnv/modal/basicModal'
+import {
+	getWaterHldmSzjz,
+	getWaterHlzjQuality,
+	getWaterHldmQuality,
+	getWaterHlzjSzjz,
+	getWaterHlskSzjz,
+	getWaterParam,
+} from '@/api/waterEnv/index'
+import { rankingTypeENUM } from '../enum/index'
+import { waterStore } from '@/store/modules/water'
+import Emits from '@/utils/eventbus'
+import { PicChartColor, EnumPicChartColorType } from '../enum/index'
+
+const water = waterStore()
+
+// 获取街道排名
+export const useGetStreetTownRanking = () => {
+	const data = ref<getWaterHldmSzjzModal[]>()
+	watch([() => water.rankingTime, () => water.currentIndex, () => water.rankingType], () => {
+		getData()
+	})
+
+	const getData = async () => {
+		water.rankingLoading = true
+		const query: getWaterHldmSzjzQuery = {
+			paramType: water.currentIndex.key,
+			time: '2022-08-01',
+		}
+
+		let res
+		// @ts-ignore
+		if (rankingTypeENUM[water.rankingType] === 'jz') {
+			// 街镇水质排名
+			res = await getWaterHlzjSzjz(query)
+		}
+
+		// @ts-ignore
+		if (rankingTypeENUM[water.rankingType] === 'dm') {
+			// 曲面水质排名
+			res = await getWaterHldmSzjz(query)
+		}
+
+		// @ts-ignore
+		if (rankingTypeENUM[water.rankingType] === 'sk') {
+			// 曲面水库排名
+			res = await getWaterHlskSzjz(query)
+		}
+
+		water.rankingLoading = false
+		const { info, success } = res.data
+		if (success) {
+			data.value = info.map((item, index) => ({ ...item, index: index + 1 }))
+			return data
+		} else {
+			data.value = []
+			return data
+		}
+	}
+	onMounted(() => {
+		Emits.$on('changeTiming', () => {
+			getData()
+		})
+	})
+
+	onUnmounted(() => {
+		Emits.$off('changeTiming')
+	})
+	return data
+}
+
+// 获取河流断面 | 街镇统计 图表
+export const useGetPicData = () => {
+	const data = ref<{ name: string; value: string }[]>()
+	watch([() => water.statisticsType, () => water.statisticsTime, () => water.currentIndex], () => {
+		getData()
+	})
+
+	const getData = async () => {
+		// 给图表加loading
+		const charts = Object.values(water.picChart)
+		if (water.picChart) {
+			charts.forEach((item) => {
+				item.showLoading(chartLoading)
+			})
+		}
+		const query: getWaterHlzjQualityQuery = {
+			paramType: water.currentIndex.key,
+			time: water.statisticsTime,
+		}
+		let res
+
+		if (water.statisticsType === '街镇统计') {
+			res = await getWaterHlzjQuality(query)
+		} else {
+			res = await getWaterHldmQuality(query)
+		}
+		const { info, success } = res.data || {}
+		if (success) {
+			let charData = info.map((item) => ({
+				name: item.type,
+				value: item.value,
+				itemStyle: { color: PicChartColor[item.type as EnumPicChartColorType] },
+			}))
+			console.log(charData, 'charData')
+
+			data.value = charData
+			return data
+		} else {
+			data.value = []
+			return data
+		}
+	}
+	onMounted(() => {
+		Emits.$on('changeTiming', () => {
+			getData()
+		})
+	})
+
+	onUnmounted(() => {
+		Emits.$off('changeTiming')
+	})
+	return data
+}
+
+// 获取监测点
+type useGetWaterParamDataType = { loading?: Ref; save?: boolean }
+export const useGetWaterParamData = (params: useGetWaterParamDataType): Ref => {
+	const paramData = ref()
+	onMounted(() => {
+		getData()
+	})
+
+	const getData = async () => {
+		try {
+			const { loading, save } = params
+			if (loading) loading.value = true
+			const res = await getWaterParam()
+			const { success, info } = res.data
+			if (success) {
+				paramData.value = info
+				// 是否缓存stroe
+				if (save && Array.isArray(info)) {
+					const options = info.map((item) => ({ label: item.name, value: item.name }))
+					water.setWaterParamOptions(options)
+				}
+			}
+			if (loading) loading.value = false
+		} catch (error) {}
+	}
+	return paramData
+}

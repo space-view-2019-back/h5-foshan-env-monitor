@@ -1,0 +1,41 @@
+import { createRouter, createWebHashHistory, RouteRecordRaw } from 'vue-router'
+import { getToken } from '@/utils/auth/index'
+
+const routes: Array<RouteRecordRaw> = [
+	{
+		path: '/',
+		name: 'app',
+		component: () => import('@/views/Home.vue'),
+	},
+	{
+		path: '/air',
+		name: 'air',
+		component: () => import('@/views/app/index.vue'),
+	},
+	{
+		path: '/water',
+		name: 'water',
+		component: () => import('@/views/waterEnv/index.vue'),
+	},
+	{
+		path: '/ecology',
+		name: 'ecology',
+		component: () => import('@/views/ecology/index.vue'),
+	},
+	{
+		path: '/map',
+		name: 'map',
+		component: () => import('@/views/app/components/Map.vue'),
+	},
+]
+
+const router = createRouter({
+	history: createWebHashHistory(),
+	routes,
+})
+
+router.beforeEach((to, from, next) => {
+	next()
+})
+
+export default router

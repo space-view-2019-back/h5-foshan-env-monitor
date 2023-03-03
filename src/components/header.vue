@@ -34,6 +34,7 @@ import { ref, onMounted, defineProps, withDefaults, onUnmounted } from 'vue'
 import { getCurveChartApi } from '@/api/atmosphere/chart'
 import EvenBus from '@/utils/eventbus'
 import { userStore } from '@/store/modules/user'
+import { asyncData } from '@/store/modules/asyncData'
 import { logout } from '@/api/user/index'
 
 type PropsType = {
@@ -54,6 +55,7 @@ const date = ref<string[]>([])
 const currentHours = ref()
 const lastPramValue = ref(0)
 const user = userStore()
+const asData = asyncData()
 
 let timing: string
 
@@ -66,6 +68,7 @@ const getLastPramNumber = async () => {
 		const res = await getCurveChartApi(query)
 		if (res.data.code === 1) {
 			const { pred = [], true: current = [] } = res.data['AQI']
+			asData.setLineData(res.data['AQI'])
 			lastPramValue.value = current.value[current.value.length - 1]
 		}
 	} catch (error) {

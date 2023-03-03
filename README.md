@@ -5,13 +5,13 @@
 - 获取项目代码
 
 ```bash
-git clone https://e.coding.net/sathorizon/qijianghuanjingjiance/H5-QijiangEnvMonitor.git
+git clone https://e.coding.net/sathorizon/FoshanEnvMonitor/H5-FoshanEnvMonitor.git
 ```
 
 - 安装依赖
 
 ```bash
-cd H5-QijiangEnvMonitor
+cd H5-FoshanEnvMonitor
 
 npm install (或pnpm install)
 ```

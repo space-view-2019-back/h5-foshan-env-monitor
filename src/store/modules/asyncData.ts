@@ -16,6 +16,7 @@ interface asyncDataType {
 		index: IndexType[]
 		monitorOptions: OptionType[]
 		warningMonitorType: string
+		lineData: any
 	}
 }
 
@@ -45,6 +46,7 @@ export const asyncData = defineStore('asyncData', {
 				monitorOptions: [],
 				warningMonitorType: '所有',
 				index: indexType,
+				lineData: []
 			},
 		}
 	},
@@ -74,5 +76,8 @@ export const asyncData = defineStore('asyncData', {
 			console.log(this.airData.warningMonitorType)
 			this.airData.warningMonitorType = type
 		},
+		setLineData(data: any) {
+			this.lineData = data
+		}
 	},
 })

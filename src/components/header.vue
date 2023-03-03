@@ -31,7 +31,7 @@
 
 <script lang="ts" setup>
 import { ref, onMounted, defineProps, withDefaults, onUnmounted } from 'vue'
-import { getLastPramValue } from '@/api/atmosphere/basic'
+import { getCurveChartApi } from '@/api/atmosphere/chart'
 import EvenBus from '@/utils/eventbus'
 import { userStore } from '@/store/modules/user'
 import { logout } from '@/api/user/index'
@@ -59,10 +59,17 @@ let timing: string
 
 const getLastPramNumber = async () => {
 	try {
-		const res = await getLastPramValue('AQI')
-		lastPramValue.value = res.data.info.value
+		const query = {
+			site_id: '1373A',
+			data_type: 'AQI',
+		}
+		const res = await getCurveChartApi(query)
+		if (res.data.code === 1) {
+			const { pred = [], true: current = [] } = res.data['AQI']
+			lastPramValue.value = current.value[current.value.length - 1]
+		}
 	} catch (error) {
-		lastPramValue.value = 0
+		lastPramValue.value = 60
 	}
 }
 
@@ -104,6 +111,7 @@ const setTiming = (time: string) => {
 		// 每三分钟一次
 		if (nH !== h || Number(nD) > Number(d) + 2) {
 			timing = time
+			getLastPramNumber()
 			EvenBus.$emit('changeTiming')
 		}
 	}

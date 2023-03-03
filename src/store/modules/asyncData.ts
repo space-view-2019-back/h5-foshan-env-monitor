@@ -4,7 +4,7 @@ import { IndexType } from '@/utils/const'
 import { MapLayersStore } from './MapLayers'
 
 type indexOptions = { label: string; value: string }[]
-type IndexsType = {
+type IndexType = {
 	label: string
 	value: number
 	level?: string
@@ -13,13 +13,13 @@ type IndexsType = {
 interface asyncDataType {
 	airData: {
 		options: indexOptions
-		indexs: IndexsType[]
+		index: IndexType[]
 		monitorOptions: OptionType[]
 		warningMonitorType: string
 	}
 }
 
-let indexType: IndexsType = (localStorage.getItem(IndexType) &&
+let indexType: IndexType = (localStorage.getItem(IndexType) &&
 	JSON.parse(localStorage.getItem(IndexType))) || [
 	{
 		label: 'AQI',
@@ -44,7 +44,7 @@ export const asyncData = defineStore('asyncData', {
 				options: [],
 				monitorOptions: [],
 				warningMonitorType: '所有',
-				indexs: indexType,
+				index: indexType,
 			},
 		}
 	},
@@ -54,22 +54,24 @@ export const asyncData = defineStore('asyncData', {
 		},
 	},
 	actions: {
-		async initIndexOptions(): Promise<void> {
-			const res = await getAtmParamType()
-			this.airData.options = res.data.info.map((item: string) => ({
-				label: item.replaceAll('_', '.'),
-				value: item,
-			}))
-			LayersStore.setAirLayers(res.data.info)
+		async initIndexOptions(data: any): Promise<void> {
+			console.log(data, '--data--')
+			this.airData.options = data
+			// const res = await getAtmParamType()
+			// this.airData.options = res.data.info.map((item: string) => ({
+			// 	label: item.replaceAll('_', '.'),
+			// 	value: item,
+			// }))
+			// LayersStore.setAirLayers(res.data.info)
 		},
-		setIndex(index: IndexsType[]) {
-			this.airData.indexs = index
+		setIndex(index: IndexType[]) {
+			this.airData.index = index
 		},
 		setMonitorOptions(options: OptionType[]) {
 			this.airData.monitorOptions = options
 		},
 		setWarningMonitorType(type: string) {
-			console.log(this.airData.warningMonitorType);
+			console.log(this.airData.warningMonitorType)
 			this.airData.warningMonitorType = type
 		},
 	},

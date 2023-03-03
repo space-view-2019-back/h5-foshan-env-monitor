@@ -8,22 +8,19 @@
 				<div class="centent-title">
 					<div class="text title">{{ air.nationalStationName }}站大气参数曲线</div>
 					<div class="btns">
-						<div class="btn prohibit">详情</div>
 						<div class="btn NSelect">
-							<Select :options="airData.options" @change="indexChange" :value="typeValue">
-								<span class="text">{{
-									typeValue ? typeValue?.replace('_', '.') : air.currentIndex?.replace('_', '.')
-								}}</span>
+							<Select
+								:options="asData.airData.monitorOptions"
+								:value="monitor"
+								@change="monitorChange"
+							>
+								<span class="text">{{ monitor }}</span>
 							</Select>
 						</div>
-						<div class="btn time">
-							<SelectDate
-								type="datetimerange"
-								format="yyyy-MM-DD HH:mm:ss"
-								@change="change"
-								:show-close="false"
-								:value="defaultsValue"
-							/>
+						<div class="btn NSelect">
+							<Select :options="timeType" :value="typeValue" @change="change">
+								<span class="text">{{ getLabel(typeValue) }}</span>
+							</Select>
 						</div>
 					</div>
 					<div class="close" @click="close">×</div>
@@ -42,13 +39,12 @@
 <script setup lang="ts">
 import { onMounted, defineProps, withDefaults, nextTick, defineEmits, ref, watch } from 'vue'
 import * as echarts from 'echarts'
-import SelectDate from '@/components/selectDate.vue'
 import { getCurveChartApi } from '@/api/atmosphere/chart'
 import { airStore } from '@/store/modules/air'
 import Select from '@/components/Select.vue'
-import { getTimeInAnHour } from '@/utils/Date'
-import { asyncData } from '@/store/modules/asyncData'
 import { timeStore } from '@/store/modules/time'
+import { asyncData } from '@/store/modules/asyncData'
+import { defaultMonitor } from '../hooks/const'
 
 type EChartsOption = echarts.EChartsOption
 
@@ -65,14 +61,37 @@ const props = withDefaults(defineProps<PropsType>(), {
 })
 
 const air = airStore()
+const asData = asyncData()
 
 const { currentDate, currentTime } = timeStore()
-const startTime = new Date(`${currentDate} ${currentTime}`).getTime()
-
-const { airData } = asyncData()
 const loading = ref<boolean>(false)
 
 var option: EChartsOption | any
+
+const timeType = [
+	{
+		label: '按小时',
+		value: 'AQI',
+	},
+	{
+		label: '按天',
+		value: 'AQI_daily',
+	},
+]
+const getLabel = (value: string) => {
+	const label = timeType.find((item) => item.value === value)?.label || timeType[0].label
+	return label?.replace('_', '.')
+}
+
+// ----------------------------------------------------------------
+const monitor = ref<string>(defaultMonitor)
+const monitorChange = (value: string) => {
+	monitor.value = value
+	change()
+}
+const getMonitorId = (value: string) => {
+	return asData.airData.monitorOptions.find((item) => item.value === value)?.id || '1373A'
+}
 
 const initOption = () => {
 	let unit = ''
@@ -87,7 +106,7 @@ const initOption = () => {
 			},
 		},
 		legend: {
-			data: ['遥感曲线', '污染限值', '实时曲线', '预测曲线'],
+			data: ['实时曲线', '预测曲线'],
 			icon: 'rect',
 			textStyle: {
 				color: 'rgba(153, 179, 200, 1)',
@@ -190,15 +209,12 @@ onMounted(async () => {
 	if (props.indexType) {
 		typeValue.value = props.indexType
 	}
+	change()
 })
-
-const indexChange = (val: string) => {
-	typeValue.value = val
-}
 
 watch([() => typeValue.value], () => {
 	initOption()
-	change(dateTime.value)
+	change()
 })
 
 const init = () => {
@@ -212,40 +228,29 @@ const init = () => {
 	})
 }
 
-// 时间选择
-const dateTime = ref<string[]>([])
-let defaultsValue = [getTimeInAnHour(startTime, -12), getTimeInAnHour(startTime, 18)]
-if (props.initType === 'current') {
-	defaultsValue = [getTimeInAnHour(Date.now(), -12), getTimeInAnHour(Date.now(), 18)]
-}
 let timer: any = ''
-const change = (time: string[]) => {
+const change = () => {
 	clearTimeout(timer)
-	dateTime.value = time
 
 	timer = setTimeout(() => {
 		getCurveChart()
 	}, 100)
 }
+
 // 获取图表数据
 const getCurveChart = async () => {
 	const query = {
-		site_id: '1378A',
-		data_type: 'AQI',
-		// paramType: typeValue.value ? typeValue.value : air.currentIndex,
-		// siteId: '3350A',
-		// startTime: dateTime.value[0],
-		// endTime: dateTime.value[1],
+		site_id: getMonitorId(monitor.value),
+		data_type: typeValue.value,
 	}
+
 	loading.value = true
 	try {
 		const res = await getCurveChartApi(query)
-		const { success, msg } = res.data
-		if (!success) return window.$message.error(msg)
-		const { pred, true: current, basic, yg } = res.data.info
-		if (res.data.success) {
+		if (res.data.code === 1) {
+			const { pred = [], true: current = [] } = res.data[typeValue.value]
 			let time = pred.time.length ? pred.time : current.time
-			setOptions(time, [current.value, pred.value, basic.value, yg.value])
+			setOptions(time, [current.value, pred.value])
 		}
 	} catch (error: any) {
 		window.$message.error(error)
@@ -256,8 +261,7 @@ const setOptions = (xData: any, data: any) => {
 	option.xAxis.data = xData
 	option.series[0].data = data[0]
 	option.series[1].data = data[1]
-	option.series[2].data = data[2]
-	option.series[3].data = data[3]
+
 	init()
 }
 
@@ -295,51 +299,39 @@ const close = () => {
 
 		.btns {
 			display: flex;
-			padding-left: 10px;
+			justify-content: flex-end;
+			flex: 1;
+			padding-right: 100px;
+			align-items: center;
 			.btn {
-				padding-left: 20px;
-				width: 100px;
-				height: 60px;
-				line-height: 60px;
-				font-size: 16px;
-				background: url(@/assets/images/select-time.png) no-repeat center;
+				margin-right: 20px;
+				text-align: center;
+				padding: 0 20px;
+				height: 40px;
+				line-height: 40px;
+				font-size: 14px;
+				color: #3d87c4;
+				background: url(@/assets/images/select-box.png) no-repeat center;
 				background-size: 100% 100%;
 				cursor: pointer;
+				opacity: 0.9;
 
 				&:hover {
-					color: rgb(0, 99, 169);
+					opacity: 1;
 				}
 			}
 
 			.NSelect {
 				padding-left: 0;
 				::v-deep(.n-select) {
+					top: 0;
 					left: 0;
-					width: 120px;
-					transform: translateY(-30%);
-
 					.n-base-selection {
 						height: auto;
 					}
 				}
 				.text {
 					padding-left: 15px;
-				}
-			}
-			.time {
-				position: relative;
-				background: none;
-				width: 350px;
-				::v-deep(.select-text) {
-					right: auto;
-					left: 0;
-					width: auto;
-					min-width: 100px;
-					max-width: 100%;
-					height: 60px;
-					line-height: 60px;
-					font-size: 16px;
-					color: rgba(176, 216, 245, 1);
 				}
 			}
 		}

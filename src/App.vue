@@ -12,7 +12,7 @@
 			<router-view />
 		</n-config-provider>
 
-		<WebSoken />
+		<!-- <WebSoken /> -->
 	</div>
 </template>
 

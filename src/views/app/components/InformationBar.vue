@@ -23,15 +23,15 @@
 									:options="airData.options"
 									@change="selectChange"
 									filed="0"
-									:value="airData.indexs[0].label"
-									:disabled="[`${airData.indexs[0].value}`]"
+									:value="airData.index[0].label"
+									:disabled="[`${airData.index[0].value}`]"
 								>
-									<div class="name">{{ airData.indexs[0].label.replaceAll('_', '.') }}</div>
+									<div class="name">{{ airData.index[0].label.replaceAll('_', '.') }}</div>
 								</Select>
 							</div>
-							<div class="number">{{ airData.indexs[0].value }}</div>
+							<div class="number">{{ airData.index[0].value }}</div>
 							<div class="info">
-								质量等级 <span>{{ airData.indexs[0].level }}</span>
+								质量等级 <span>{{ airData.index[0].level }}</span>
 							</div>
 						</div>
 						<div class="split-line" v-if="isOpen"></div>
@@ -41,15 +41,15 @@
 									:options="airData.options"
 									@change="selectChange"
 									filed="1"
-									:value="airData.indexs[1].label"
-									:disabled="[`${airData.indexs[1].value}`]"
+									:value="airData.index[1].label"
+									:disabled="[`${airData.index[1].value}`]"
 								>
-									<div class="name">{{ airData.indexs[1].label.replaceAll('_', '.') }}</div>
+									<div class="name">{{ airData.index[1].label.replaceAll('_', '.') }}</div>
 								</Select>
 							</div>
-							<div class="number">{{ airData.indexs[1].value }}</div>
+							<div class="number">{{ airData.index[1].value }}</div>
 							<div class="info textLen">
-								质量等级 <span>{{ airData.indexs[1].level }}</span>
+								质量等级 <span>{{ airData.index[1].level }}</span>
 							</div>
 						</div>
 					</div>
@@ -150,14 +150,14 @@ const { data: monitorOptions, monitor } = useGetMonitorItem()
 let flag = false
 const selectChange = (val: string, key: number) => {
 	// 如果数据相同就调换
-	const ids = airData.indexs.map((item) => item.label)
+	const ids = airData.index.map((item) => item.label)
 
 	if (ids.includes(val) && !flag) {
 		flag = true
 		transformationData()
 		return
 	} else {
-		airData.indexs[Number(key)].label = val
+		airData.index[Number(key)].label = val
 	}
 }
 
@@ -170,10 +170,10 @@ const weatherTimeChange = (time: string) => {
 }
 
 const transformationData = () => {
-	let val1 = airData.indexs[0].label
-	let val2 = airData.indexs[1].label
-	airData.indexs[0].label = val2
-	airData.indexs[1].label = val1
+	let val1 = airData.index[0].label
+	let val2 = airData.index[1].label
+	airData.index[0].label = val2
+	airData.index[1].label = val1
 	setTimeout(() => {
 		flag = false
 	}, 0)

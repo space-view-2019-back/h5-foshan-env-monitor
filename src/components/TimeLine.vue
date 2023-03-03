@@ -75,17 +75,24 @@ const onHoursChange = () => {
 
 const timeline = ref()
 const initTimeline = (date?: any) => {
-	const container = document.getElementById('footer-timeLine') as HTMLElement
-	// Timeline
-	const timelineContainer = document.createElement('div')
-	timelineContainer.className = 'cesium-viewer-timelineContainer'
-	container.appendChild(timelineContainer)
-	// @ts-ignore
-	timeline.value = new TimeLine(timelineContainer, date ? date : ClockTime)
-	// @ts-ignore
-	timeline.value.addEventListener('settime', onTimelineScrubfunction, false)
+	try {
+		const container = document.getElementById('footer-timeLine') as HTMLElement
+		// Timeline
+		const timelineContainer = document.createElement('div')
+		timelineContainer.className = 'cesium-viewer-timelineContainer'
+		container.appendChild(timelineContainer)
+		// @ts-ignore
+		timeline.value = new TimeLine(timelineContainer, date ? date : ClockTime)
+		// @ts-ignore
+		timeline.value.addEventListener('settime', onTimelineScrubfunction, false)
 
-	const time = getTime()
+		const time = getTime()
+	} catch (error) {
+		setTimeout(() => {
+			initTimeline()
+			console.log('error: initTimeline')
+		}, 1000)
+	}
 	// timeline.value.zoomTo(time.startTime, ClockTime.stopTime)
 }
 
@@ -98,7 +105,6 @@ function onTimelineScrubfunction(e: any) {
 		clockStore.currentDateTime = new Date(e.timeJulian.toString())
 	}, 300)
 }
-
 </script>
 
 <style lang="scss" scoped>

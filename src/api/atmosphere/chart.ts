@@ -6,10 +6,10 @@ enum Api {
 }
 
 // 站点预测
-export const getCurveChartApi = (data: any) => {
+export const getCurveChartApi = (params: any) => {
 	return defHttp.get({
 		url: Api.CurveChartURL,
-		data,
+		params,
 	})
 }
 

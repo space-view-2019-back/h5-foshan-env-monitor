@@ -15,7 +15,7 @@
 				<Animation />
 			</div>
 			<div :class="{ hide: mapStore.mapType !== 2 }">
-				<MonthBar :data="monthData" />
+				<!-- <MonthBar /> -->
 			</div>
 		</div>
 		<SearchVue />
@@ -46,13 +46,14 @@ import MonthBar from '@/components/MonthBar.vue'
 import Notice from '@/components/Notice.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
 import SearchVue from '@/components/Search.vue'
+import { AirLayers } from "./hooks/const";
 
 const clockStore = timeStore()
 const Store = airStore()
 const mapStore = MapLayersStore()
 
 const dataStore = asyncData()
-dataStore.initIndexOptions()
+dataStore.initIndexOptions(AirLayers)
 
 useGetTimeLineData()
 
@@ -130,7 +131,6 @@ onMounted(() => {
 	right: 10px;
 	z-index: 11;
 }
-
 
 .close {
 	.mask-left {

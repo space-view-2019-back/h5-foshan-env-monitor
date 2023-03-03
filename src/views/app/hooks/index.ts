@@ -15,6 +15,8 @@ import Emits from '@/utils/eventbus'
 import { getWaterTimeListModal } from '@/api/waterEnv/modal/basicModal'
 import { exportEXcel } from '@/utils/index'
 
+import { Monitors } from './const'
+
 import {
 	getAmosphereParam,
 	getMonitorRanking,
@@ -169,8 +171,8 @@ export const useIndexValue = () => {
 
 	watch(
 		[
-			() => asData.airData.indexs[0].label,
-			() => asData.airData.indexs[1].label,
+			() => asData.airData.index[0].label,
+			() => asData.airData.index[1].label,
 			// () => time.timing,
 			() => Map.currentAirNode?.collectTime,
 		],
@@ -188,7 +190,7 @@ export const useIndexValue = () => {
 			: new Date().getTime()
 		air.setWeatherIndexLoading(true)
 
-		const list = asData.airData.indexs.map((item) => {
+		const list = asData.airData.index.map((item) => {
 			return getLastPramValue(
 				item.label,
 				format(new Date(currentTime).getTime(), 'YYYY-MM-DD HH:mm:ss')
@@ -197,7 +199,7 @@ export const useIndexValue = () => {
 
 		try {
 			const res = await Promise.all(list)
-			const data = asData.airData.indexs.map((item, index) => {
+			const data = asData.airData.index.map((item, index) => {
 				return {
 					label: item.label,
 					value: res[index].data.info.value,
@@ -207,7 +209,7 @@ export const useIndexValue = () => {
 
 			asData.setIndex(data)
 			setTimeout(() => {
-				localStorage.setItem(IndexType, JSON.stringify(asData.airData.indexs))
+				localStorage.setItem(IndexType, JSON.stringify(asData.airData.index))
 
 				flag = false
 				air.setWeatherIndexLoading(false)
@@ -287,19 +289,19 @@ export const useRankingTable = (loading: Ref) => {
 
 // 获取监测点
 export const useGetMonitorItem = (): { data: Ref; monitor: Ref } => {
-	const monitor = ref('滩子口')
+	const monitor = ref('南海气象局')
 	const data = ref()
 	onMounted(() => {
 		getData()
 	})
 
 	const getData = async () => {
-		let res = await getStationUrl('1')
-		const { info, success } = res.data
-		if (success) {
-			data.value = info.records.map((item) => ({ label: item.name, value: item.name, id: item.id }))
-			asData.setMonitorOptions(JSON.parse(JSON.stringify(data.value)))
-		}
+		// let res = await getStationUrl('1')
+		// const { info, success } = res.data
+		// if (success) {
+		data.value = Monitors.map((item) => ({ label: item.value, value: item.value, id: item.siteId }))
+		asData.setMonitorOptions(JSON.parse(JSON.stringify(data.value)))
+		// }
 	}
 
 	return { data, monitor }
@@ -582,8 +584,8 @@ export const useParameterIndexTableList = (times: Ref) => {
 	}
 
 	const excel = () => {
-		console.log('--excel--');
-		
+		console.log('--excel--')
+
 		const data = tableData.value.map((item) => {
 			item.maxTime = toBJ_Timestamp(item.maxTime)?.replace('T', ' ')
 			if (Array.isArray(item.errorList)) {

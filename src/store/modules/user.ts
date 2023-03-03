@@ -26,7 +26,7 @@ export const userStore = defineStore('User', {
 	actions: {
 		async getUserInfo() {
 			const userInfo = await getUserInfo()
-			this.userInfo = userInfo.data.info
+			// this.userInfo = userInfo.data.info
 		},
 		logOut() {
 			this.userInfo = {

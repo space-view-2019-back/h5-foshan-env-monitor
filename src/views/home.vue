@@ -1,6 +1,6 @@
 <template>
 	<div class="home">
-		<Header :title="'东莞生态环境“天眼”监控系统'" :hideIndex="true" />
+		<Header :title="'佛山生态环境“天眼”监控系统'" :hideIndex="true" />
 		<CurrentWeather :hideRouter="true" />
 		<div class="content">
 			<div class="link air" @click="to('air')">

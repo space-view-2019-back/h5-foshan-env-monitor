@@ -29,7 +29,10 @@
 									<div class="name">{{ airData.index[0].label.replaceAll('_', '.') }}</div>
 								</Select>
 							</div>
-							<div class="number">{{ airData.index[0].value }}</div>
+							<div class="number">
+								{{ indexData.find((i) => i.name === airData.index[0].label)?.value || '00.00' }}
+							</div>
+							<!-- <div class="number">{{ airData.index[0].value }}</div> -->
 							<div class="info">
 								质量等级 <span>{{ airData.index[0].level }}</span>
 							</div>
@@ -129,6 +132,7 @@ import { MapLayersStore } from '@/store/modules/MapLayers'
 import { useGetHeight } from '@/hooks/height'
 import RankingTable from './RankingTable.vue'
 import { useGetMonitorItem } from '../hooks/index'
+import { indexData } from '../hooks/const'
 
 const isOpen = ref<boolean>(true)
 const store = airStore()

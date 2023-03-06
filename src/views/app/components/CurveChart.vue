@@ -18,8 +18,8 @@
 							</Select>
 						</div>
 						<div class="btn NSelect">
-							<Select :options="timeType" :value="typeValue" @change="change">
-								<span class="text">{{ getLabel(typeValue) }}</span>
+							<Select :options="timeType" :value="typeValue.value" @change="getType">
+								<span class="text">{{ typeValue.label }}</span>
 							</Select>
 						</div>
 					</div>
@@ -78,9 +78,11 @@ const timeType = [
 		value: 'AQI_daily',
 	},
 ]
-const getLabel = (value: string) => {
-	const label = timeType.find((item) => item.value === value)?.label || timeType[0].label
-	return label?.replace('_', '.')
+const getType = (value: string) => {
+	typeValue.value = timeType.find((item) => item.value === value) || timeType[0]
+
+	// typeValue.value = label.value.replace('_', '.')
+	// return label.label
 }
 
 // ----------------------------------------------------------------
@@ -95,8 +97,8 @@ const getMonitorId = (value: string) => {
 
 const initOption = () => {
 	let unit = ''
-	if (typeValue.value !== 'AQI') {
-		unit = typeValue.value === 'CO' ? 'mg/m3' : 'μg/m3'
+	if (typeValue.value.value !== 'AQI') {
+		unit = typeValue.value.value === 'CO' ? 'mg/m3' : 'μg/m3'
 	}
 	option = {
 		title: {
@@ -203,11 +205,11 @@ const initOption = () => {
 	}
 }
 
-const typeValue = ref<string>('AQI')
+const typeValue = ref(timeType[0])
 onMounted(async () => {
 	initOption()
 	if (props.indexType) {
-		typeValue.value = props.indexType
+		typeValue.value = timeType.find((i) => i.value === props.indexType) || timeType[0]
 	}
 	change()
 })
@@ -241,14 +243,14 @@ const change = () => {
 const getCurveChart = async () => {
 	const query = {
 		site_id: getMonitorId(monitor.value),
-		data_type: typeValue.value,
+		data_type: typeValue.value.value,
 	}
 
 	loading.value = true
 	try {
 		const res = await getCurveChartApi(query)
 		if (res.data.code === 1) {
-			const { pred = [], true: current = [] } = res.data[typeValue.value]
+			const { pred = [], true: current = [] } = res.data[typeValue.value.value]
 			let time = pred.time.length ? pred.time : current.time
 			setOptions(time, [current.value, pred.value])
 		}

@@ -1,6 +1,6 @@
 <template>
 	<div id="test" class="water">
-		<Header title="东莞水环境“天眼”监控系统" index="WQI" :value="59" />
+		<Header title="佛山水环境“天眼”监控系统" index="WQI" :value="59" />
 		<CurrentWeather />
 		<Map />
 		<ToolBar />

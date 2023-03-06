@@ -1,6 +1,6 @@
 <template>
 	<div class="ecology">
-		<Header title="东莞生态环境变化“天眼”监控系统" index="AQI" value="20" />
+		<Header title="佛山生态环境变化“天眼”监控系统" index="AQI" value="20" />
 		<Map />
 		<CurrentWeather />
 		<InformationBar />

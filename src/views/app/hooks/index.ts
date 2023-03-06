@@ -15,7 +15,7 @@ import Emits from '@/utils/eventbus'
 import { getWaterTimeListModal } from '@/api/waterEnv/modal/basicModal'
 import { exportEXcel } from '@/utils/index'
 
-import { Monitors } from './const'
+import { Monitors, RankingData } from './const'
 
 import {
 	getAmosphereParam,
@@ -71,15 +71,35 @@ export const useGetAirLineChart = (): {
 			clearTimeout(timer)
 			timer = setTimeout(() => {
 				const { startTime, endTime } = getQuery()
+
 				if (dateType.value === '国控站数据') {
-					getCurveChart(startTime, endTime)
+					// getCurveChart(startTime, endTime)
+					const query = {
+						site_id: '1373A',
+						data_type: 'AQI',
+					}
+					mockData(query)
 				}
 				if (dateType.value === '遥感计算数据') {
-					getYaoGan(startTime, endTime)
+					// getYaoGan(startTime, endTime)
+					const query = {
+						site_id: '1377A',
+						data_type: 'AQI',
+					}
+					mockData(query)
 				}
 			}, 300)
 		}
 	)
+
+	const mockData = async (query: any) => {
+		const res = await getCurveChartApi(query)
+		if (res.data.code === 1) {
+			const { pred = [], true: current = [] } = res.data[query.data_type]
+			charData.value = current
+			console.log(charData.value, 'charData.value ')
+		}
+	}
 
 	const getQuery = () => {
 		const baseTime = trendLatelyTimeValue[air.trendLatelyTime] || 0
@@ -150,9 +170,16 @@ export const useGetAirLineChart = (): {
 	}
 
 	onMounted(() => {
+		// ---------------------------------------------------
+		const query = {
+			site_id: '1373A',
+			data_type: 'AQI',
+		}
+		mockData(query)
+		// ---------------------------------------------------
 		Emits.$on('changeTiming', () => {
 			const { startTime, endTime } = getQuery()
-			getCurveChart(startTime, endTime)
+			// getCurveChart(startTime, endTime)
 		})
 	})
 
@@ -253,34 +280,39 @@ export const useRankingTable = (loading: Ref) => {
 		loading.value = true
 		let res
 		if (air.rankingType === '街镇') {
-			res = await getMonitorRanking({
-				paramType: air.currentIndex,
-				startTime: format(new Date(currentTime).getTime(), 'YYYY-MM-DD HH:mm:ss'),
-			})
+			// res = await getMonitorRanking({
+			// 	paramType: air.currentIndex,
+			// 	startTime: format(new Date(currentTime).getTime(), 'YYYY-MM-DD HH:mm:ss'),
+			// })
 		}
 		if (air.rankingType === '监测站') {
-			res = await getAmosphereParam('3301A')
+			// res = await getAmosphereParam('3301A')
 		}
 
 		if (air.rankingType === '重点排污企业') {
-			console.log('重点排污企业')
-			res = await getAtmosphereQiyeYaogan({
-				paramType: air.currentIndex,
-				startTime: format(new Date(currentTime).getTime(), 'YYYY-MM-DD HH:mm:ss'),
-			})
+			// res = await getAtmosphereQiyeYaogan({
+			// 	paramType: air.currentIndex,
+			// 	startTime: format(new Date(currentTime).getTime(), 'YYYY-MM-DD HH:mm:ss'),
+			// })
 		}
 
 		if (air.rankingType === '园区排名') {
-			res = await getAtmosphereRegionRankyl({
-				paramType: air.currentIndex,
-				startTime: format(new Date(currentTime).getTime(), 'YYYY-MM-DD HH:mm:ss'),
-			})
+			// res = await getAtmosphereRegionRankyl({
+			// 	paramType: air.currentIndex,
+			// 	startTime: format(new Date(currentTime).getTime(), 'YYYY-MM-DD HH:mm:ss'),
+			// })
+			res = RankingData[air.rankingType]
 		}
 
-		const { info, success } = res.data
-		if (success) {
-			data.value = info.map((item: any, index: number) => ({ ...item, id: index + 1 }))
-		}
+		// const { info, success } = res.data
+		// if (success) {
+		// 	data.value = info.map((item: any, index: number) => ({ ...item, id: index + 1 }))
+		// }
+		data.value = RankingData[air.rankingType].map((item: any, index: number) => ({
+			...item,
+			id: index + 1,
+		}))
+
 		loading.value = false
 	}
 

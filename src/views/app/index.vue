@@ -1,7 +1,7 @@
 <template>
 	<div id="EnvMonitor" class="air">
 		<Notice />
-		<Header title="东莞大气环境“天眼”监控系统" />
+		<Header title="佛山大气环境“天眼”监控系统" />
 		<Map />
 		<ToolBar />
 		<Information />

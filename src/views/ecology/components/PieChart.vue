@@ -16,12 +16,10 @@ var option: EChartsOption
 type propsType = {
 	isOpen: boolean
 	type?: string
-	data?: any
 }
 
 const props = withDefaults(defineProps<propsType>(), {
 	isOpen: false,
-	data: [],
 })
 
 let chartDom: HTMLElement

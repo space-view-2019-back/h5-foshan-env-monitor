@@ -301,7 +301,6 @@ export const useRankingTable = (loading: Ref) => {
 			// 	paramType: air.currentIndex,
 			// 	startTime: format(new Date(currentTime).getTime(), 'YYYY-MM-DD HH:mm:ss'),
 			// })
-			res = RankingData[air.rankingType]
 		}
 
 		// const { info, success } = res.data

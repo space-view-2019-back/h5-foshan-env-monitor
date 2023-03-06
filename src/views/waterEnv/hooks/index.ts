@@ -18,6 +18,11 @@ import { waterStore } from '@/store/modules/water'
 import Emits from '@/utils/eventbus'
 import { PicChartColor, EnumPicChartColorType } from '../enum/index'
 
+// ---------------------
+import { Monitors } from '../../app/hooks/const'
+import { RankingData } from './const'
+// ---------------------
+
 const water = waterStore()
 
 // 获取街道排名
@@ -38,30 +43,44 @@ export const useGetStreetTownRanking = () => {
 		// @ts-ignore
 		if (rankingTypeENUM[water.rankingType] === 'jz') {
 			// 街镇水质排名
-			res = await getWaterHlzjSzjz(query)
+			// res = await getWaterHlzjSzjz(query)
 		}
 
 		// @ts-ignore
 		if (rankingTypeENUM[water.rankingType] === 'dm') {
 			// 曲面水质排名
-			res = await getWaterHldmSzjz(query)
+			// res = await getWaterHldmSzjz(query)
 		}
 
 		// @ts-ignore
 		if (rankingTypeENUM[water.rankingType] === 'sk') {
 			// 曲面水库排名
-			res = await getWaterHlskSzjz(query)
+			// res = await getWaterHlskSzjz(query)
 		}
 
-		water.rankingLoading = false
-		const { info, success } = res.data
-		if (success) {
-			data.value = info.map((item, index) => ({ ...item, index: index + 1 }))
-			return data
-		} else {
-			data.value = []
-			return data
+		// @ts-ignore
+		if (rankingTypeENUM[water.rankingType] === 'zd') {
+			// 曲面水库排名
+			// res = await getWaterHlskSzjz(query)
 		}
+
+		console.log(water.rankingType, Object.keys(RankingData))
+
+		water.rankingLoading = false
+		data.value = RankingData[water.rankingType].map((item: any, index: number) => ({
+			...item,
+			city: item.country || item.city,
+			index: index + 1,
+		}))
+
+		// const { info, success } = res.data
+		// if (success) {
+		// 	data.value = info.map((item, index) => ({ ...item, index: index + 1 }))
+		// 	return data
+		// } else {
+		// 	data.value = []
+		// 	return data
+		// }
 	}
 	onMounted(() => {
 		Emits.$on('changeTiming', () => {
@@ -97,25 +116,42 @@ export const useGetPicData = () => {
 		let res
 
 		if (water.statisticsType === '街镇统计') {
-			res = await getWaterHlzjQuality(query)
+			// res = await getWaterHlzjQuality(query)
+			res = [
+				{
+					type: 'II类',
+					value: '52',
+				},
+			]
 		} else {
-			res = await getWaterHldmQuality(query)
+			// res = await getWaterHldmQuality(query)
+			res = [
+				{
+					type: 'II类',
+					value: '21',
+				},
+			]
 		}
-		const { info, success } = res.data || {}
-		if (success) {
-			let charData = info.map((item) => ({
-				name: item.type,
-				value: item.value,
-				itemStyle: { color: PicChartColor[item.type as EnumPicChartColorType] },
-			}))
-			console.log(charData, 'charData')
+		data.value = res.map((item) => ({
+			name: item.type,
+			value: item.value,
+			itemStyle: { color: PicChartColor[item.type as EnumPicChartColorType] },
+		}))
+		// const { info, success } = res.data || {}
+		// if (success) {
+		// 	let charData = info.map((item) => ({
+		// 		name: item.type,
+		// 		value: item.value,
+		// 		itemStyle: { color: PicChartColor[item.type as EnumPicChartColorType] },
+		// 	}))
+		// 	console.log(charData, 'charData')
 
-			data.value = charData
-			return data
-		} else {
-			data.value = []
-			return data
-		}
+		// 	data.value = charData
+		// 	return data
+		// } else {
+		// 	data.value = []
+		// 	return data
+		// }
 	}
 	onMounted(() => {
 		Emits.$on('changeTiming', () => {
@@ -141,16 +177,22 @@ export const useGetWaterParamData = (params: useGetWaterParamDataType): Ref => {
 		try {
 			const { loading, save } = params
 			if (loading) loading.value = true
-			const res = await getWaterParam()
-			const { success, info } = res.data
-			if (success) {
-				paramData.value = info
-				// 是否缓存stroe
-				if (save && Array.isArray(info)) {
-					const options = info.map((item) => ({ label: item.name, value: item.name }))
-					water.setWaterParamOptions(options)
-				}
-			}
+			// const res = await getWaterParam()
+			// const { success, info } = res.data
+			// if (success) {
+			// 	paramData.value = info
+			// 	// 是否缓存stroe
+			// 	if (save && Array.isArray(info)) {
+			// 		const options = info.map((item) => ({ label: item.name, value: item.name }))
+			// 		water.setWaterParamOptions(options)
+			// 	}
+			// }
+			const options = Monitors.map((item) => ({
+				label: item.value,
+				value: item.value,
+				id: item.siteId,
+			}))
+			water.setWaterParamOptions(options)
 			if (loading) loading.value = false
 		} catch (error) {}
 	}

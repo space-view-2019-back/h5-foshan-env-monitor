@@ -21,6 +21,7 @@ enum Api {
 	getWaterHlskSzjz = '/waterRequest/waterHlskSzjz', // 水库水质排名
 	getWaterParam = '/station/waterParam', // 水质监测点参数指标总览
 	getWaterSiteSzjz = '/waterRequest/waterSiteSzjz', // 监测站点水质均值
+	getWaterWaterSzjz = '/waterRequest/waterWaterSzjz', // 水源地水质排名
 }
 
 // 河流曲面统计
@@ -93,6 +94,16 @@ export const getWaterSiteSzjz = (
 ): Promise<BasicModal<getWaterSiteSzjzModal[]>> => {
 	return defHttp.post({
 		url: Api.getWaterSiteSzjz,
+		data,
+	})
+}
+
+// 水源地水质排名
+export const getWaterWaterSzjz = (
+	data: getWaterHldmSzjzQuery
+): Promise<BasicModal<getWaterHlskSzjzModal[]>> => {
+	return defHttp.post({
+		url: Api.getWaterWaterSzjz,
 		data,
 	})
 }

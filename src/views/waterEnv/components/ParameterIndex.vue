@@ -49,19 +49,20 @@ import { reactive, onMounted, ref } from 'vue'
 import { NModal, NCard } from 'naive-ui'
 import { VxeGridProps } from 'vxe-table'
 import { getWaterParam } from '@/api/waterEnv/index'
-import { getWaterParamModal } from "@/api/waterEnv/modal/basicModal";
+import { getWaterParamModal } from '@/api/waterEnv/modal/basicModal'
 import CurveChart from './CurveChart.vue'
-import {} from '@/store/modules/water'
+import { waterParam } from '../hooks/const'
 
-const tableData = ref<getWaterParamModal []>()
+const tableData = ref<getWaterParamModal[]>()
 const loading = ref<boolean>(false)
 onMounted(async () => {
 	loading.value = true
-	const res = await getWaterParam()
-	const { success, info } = res.data
-	if (success) {
-		tableData.value = info
-	}
+	// const res = await getWaterParam()
+	// const { success, info } = res.data
+	// if (success) {
+	// 	tableData.value = info
+	// }
+	tableData.value = waterParam
 	loading.value = false
 })
 

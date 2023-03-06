@@ -2,6 +2,7 @@ import { ref, watch, onMounted, Ref, onUnmounted } from 'vue'
 import { chartLoading } from '@/config/index'
 import { ecologyStore } from '@/store/modules/ecology'
 import { getTotalInfo, getChangeTotal, getChangeDetail, getTimeList } from '@/api/ecology/index'
+import { changeDetail, timeLine } from './const'
 
 const ecology = ecologyStore()
 
@@ -32,32 +33,12 @@ export const useGetEcologyData = () => {
 		ecology.setEcologyTableLoading(true)
 		const params = {
 			node: '20220501',
-			type: keys[ecology.ecologyTableType] || '',
+			type: ecology.ecologyTableType || '',
 		}
 		const res = await getChangeTotal(params)
+		console.log(ecology.ecologyTableType, 'ecology.ecologyTableType')
 
-		data.value = [
-			{
-				xzmc: '狮山镇', //乡镇名称
-				zxhd: 113.022305,
-				sx: '2022',
-				yjlx: ' ',
-				bhsx: '2021-2022',
-				jcmj: 15.5,
-				xzqdm: ' ', //行政区代码
-				tblx: 'CCFWYD',
-				cdm: ' ',
-				jcbh: '2022000003',
-				xzqmc: ' ', //行政区名称
-				node: 20220501,
-				zxwd: 23.04895,
-				xzdm: '440605124000', //乡镇代码
-				cmc: ' ',
-				bz: ' ',
-				id: 3,
-				...res.data.data,
-			},
-		]
+		data.value = res.data.data
 		ecology.setEcologyTableLoading(false)
 	}
 
@@ -84,9 +65,13 @@ export const useGetLandUseData = () => {
 			type: changeKeys[ecology.landUseTableType],
 			node: ecology.streetTown,
 		}
-		const res = await getChangeDetail(query)
-		data.value = res.data.data
-		ecology.setLandUseTableLoading(false)
+
+		// const res = await getChangeDetail(query)
+		// data.value = res.data.data
+		setTimeout(() => {
+			data.value = changeDetail[ecology.landUseTableType]
+			ecology.setLandUseTableLoading(false)
+		}, 300)
 	}
 
 	return data
@@ -104,15 +89,20 @@ export const useEcologyPicChartData = () => {
 	}
 
 	const getData = async () => {
-		const res = await getTotalInfo()
-		const { info, success } = res.data
-		if (success) {
-			data.value = key.map((item) => {
-				return { name: item, value: getValue(info[item]) }
-			})
-		} else {
-			data.value = []
+		const info = {
+			生态修复类: 1432552.5053904818,
+			其他: 15053522.262454934,
+			生态破坏类: 8763858.539682562,
 		}
+		// const res = await getTotalInfo()
+		// const { info, success } = res.data
+		// if (success) {
+		data.value = key.map((item) => {
+			return { name: item, value: getValue(info[item]) }
+		})
+		// } else {
+		// 	data.value = []
+		// }
 	}
 	return data
 }
@@ -126,8 +116,9 @@ export const useGetTimeList = () => {
 
 	const getData = async () => {
 		try {
-			const res = await getTimeList()
-			data.value = res.data.info
+			// const res = await getTimeList()
+			// data.value = res.data.info
+			data.value = timeLine
 		} catch (error) {}
 	}
 

@@ -1,5 +1,6 @@
 import moment from 'moment'
 import { defineStore } from 'pinia'
+import { defaultParamValue } from '@/config/index'
 
 type currentIndexType = { key: string; label: string }
 interface ClockState {
@@ -38,8 +39,8 @@ export const waterStore = defineStore('water', {
 				},
 			],
 			waterParam: {
-				label: '北渡监测点',
-				value: '北渡监测点',
+				label: defaultParamValue,
+				value: defaultParamValue,
 				id: '',
 			},
 		}

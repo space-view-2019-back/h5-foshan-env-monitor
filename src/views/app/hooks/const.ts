@@ -1,4 +1,3 @@
-export const defaultMonitor = '南海气象局'
 const city = [
 	'里水镇',
 	'九江镇',

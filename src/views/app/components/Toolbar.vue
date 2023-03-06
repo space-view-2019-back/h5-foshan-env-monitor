@@ -211,7 +211,7 @@
 					<div class="content">
 						<div class="title">统计中心</div>
 						<div class="btns">
-							<div class="btn type">
+							<!-- <div class="btn type">
 								<Select
 									:options="air.systemSelectOptions"
 									@change="air.setParameterIndexDataType"
@@ -219,7 +219,7 @@
 								>
 									<span class="text">{{ air.ParameterIndexDataType.label }}</span>
 								</Select>
-							</div>
+							</div> -->
 							<div class="btn index">
 								<Select
 									:options="airData.options"

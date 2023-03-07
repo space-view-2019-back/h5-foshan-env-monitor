@@ -1,5 +1,6 @@
 import { Ref, watch, ref, onMounted, onUnmounted } from 'vue'
 import { getWarnList } from '@/api/atmosphere/index'
+import { WarningData } from './const'
 
 // 警告
 export const useWarning = (
@@ -35,10 +36,11 @@ export const useWarning = (
 			current: currentPage.value,
 			size: size ? size : 10,
 		}
-		const res = await getWarnList(query)
+		// const res = await getWarnList(query)
 
 		warningLoading.value = false
-		data.value = res.data.info || {}
+		// data.value = res.data.info || {}
+		data.value = WarningData
 	}
 
 	const showSetting = () => {

@@ -1,3 +1,4 @@
+
 <template>
 	<div class="InformationBar" :class="{ close: !isOpen }">
 		<div class="water-quality">
@@ -120,6 +121,7 @@ import PieChart from '@/components/PieChart.vue'
 import Button from '@/components/InformationButton.vue'
 import { timeStore } from '@/store/modules/time'
 import { waterStore } from '@/store/modules/water'
+import { asyncData } from '@/store/modules/asyncData'
 import { useGetPicData, useGetWaterParamData } from '../hooks/index'
 import { defaultParamValue } from '@/config/index'
 import { useGetHeight } from '@/hooks/height'

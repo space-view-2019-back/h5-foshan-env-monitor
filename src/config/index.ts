@@ -7,4 +7,4 @@ export const chartLoading = {
 }
 
 
-export const defaultParamValue = '北渡监测点' 
+export const defaultParamValue = '南海气象局' 

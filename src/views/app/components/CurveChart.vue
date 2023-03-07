@@ -44,7 +44,7 @@ import { airStore } from '@/store/modules/air'
 import Select from '@/components/Select.vue'
 import { timeStore } from '@/store/modules/time'
 import { asyncData } from '@/store/modules/asyncData'
-import { defaultMonitor } from '../hooks/const'
+import { defaultParamValue } from '@/config/index'
 
 type EChartsOption = echarts.EChartsOption
 
@@ -86,7 +86,7 @@ const getType = (value: string) => {
 }
 
 // ----------------------------------------------------------------
-const monitor = ref<string>(defaultMonitor)
+const monitor = ref<string>(defaultParamValue)
 const monitorChange = (value: string) => {
 	monitor.value = value
 	change()

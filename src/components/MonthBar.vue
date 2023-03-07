@@ -145,22 +145,16 @@ const getDate = (time: string) => {
 
 const toTarget = () => {
 	// 判断是否有滚动条
-	const timeBox: HTMLElement = document.querySelector('.time-line') as HTMLElement
 	const line: HTMLElement = document.querySelector(`.time-line .line `) as HTMLElement
 
 	setTimeout(() => {
 		try {
-			const lastItem: HTMLElement = document.querySelector(
-				`.time-line .line .item-${props.data.length - 1}`
-			) as HTMLElement
-			const scrollWidth = lastItem.offsetLeft - timeBox.clientWidth
-
-			const compensate = props.data.length / 2 > dateIndex.value ? -50 : 50
-
-			const target =
-				(scrollWidth / (props.data.length - 1)) * dateIndex.value + itemWidth.value + compensate
-
-			line.scrollTo(target, 0)
+			const lineStyle = window.getComputedStyle(line)
+			const padding = parseInt(lineStyle.paddingLeft)
+			const compensate = props.data.length / 2 > dateIndex.value ? -padding : padding
+			const width = line.scrollWidth - line.clientWidth
+			let target = (width / props.data.length - 1) * dateIndex.value
+			line.scrollTo(target + compensate, 0)
 		} catch (error) {
 			toTarget()
 		}

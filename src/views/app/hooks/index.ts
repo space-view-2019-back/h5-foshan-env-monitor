@@ -15,7 +15,7 @@ import Emits from '@/utils/eventbus'
 import { getWaterTimeListModal } from '@/api/waterEnv/modal/basicModal'
 import { exportEXcel } from '@/utils/index'
 
-import { Monitors, RankingData } from './const'
+import { Monitors, RankingData, ParameterIndexData, ReportData, WarningData } from './const'
 
 import {
 	getAmosphereParam,
@@ -301,7 +301,6 @@ export const useRankingTable = (loading: Ref) => {
 			// 	paramType: air.currentIndex,
 			// 	startTime: format(new Date(currentTime).getTime(), 'YYYY-MM-DD HH:mm:ss'),
 			// })
-			res = RankingData[air.rankingType]
 		}
 
 		// const { info, success } = res.data
@@ -379,53 +378,6 @@ export const useGetTimeLineData = () => {
 	})
 }
 
-// 警告
-export const useWarning = (): {
-	showWarning: Ref
-	showSettingModalVisible: Ref
-	showSetting: Function
-	cloneSetting: Function
-	data: Ref
-} => {
-	const showWarning = ref()
-	const showSettingModalVisible = ref(false)
-
-	watch([() => showWarning.value], () => {
-		if (showWarning.value) {
-			getDate()
-		}
-	})
-
-	const data = ref({
-		records: [],
-		total: 0,
-	})
-	const getDate = async () => {
-		const query = {
-			current: 0,
-			size: 10,
-		}
-		const res = await getWarnList(query)
-		data.value = res.data.info || {}
-	}
-
-	const showSetting = () => {
-		showSettingModalVisible.value = true
-	}
-
-	const cloneSetting = () => {
-		showSettingModalVisible.value = false
-	}
-
-	return {
-		data,
-		showWarning,
-		showSettingModalVisible,
-		showSetting,
-		cloneSetting,
-	}
-}
-
 // 报告
 export const useReport = (): {
 	showReport: Ref
@@ -440,7 +392,7 @@ export const useReport = (): {
 	reportTableLoading: Ref
 	showUploadModal: Ref
 } => {
-	const data = ref<getReportListModal>({})
+	const data = ref<getReportListModal>()
 	const showReport = ref()
 	const reportTableLoading = ref(false)
 	const selectDate = ref()
@@ -464,7 +416,7 @@ export const useReport = (): {
 	// 时间保持
 	let keepTime: { flag: boolean; time: number[] } = { flag: false, time: [] }
 	watch([() => air.reportType], () => {
-		if (air.reportType.value === '4') {
+		if (air.reportType.value === '4' && selectDate.value) {
 			keepTime = { flag: true, time: [...selectDate.value] }
 			selectDate.value = [plusDay(Date.now(), -30).getTime(), Date.now()]
 		} else {
@@ -489,8 +441,13 @@ export const useReport = (): {
 			current: currentPage.value,
 			type: air.reportType.value,
 		}
-		const res = await getReportList(query)
-		data.value = res.data.info
+		// const res = await getReportList(query)
+		// data.value = res.data.info
+		if (air.reportType.value === '' || air.reportType.value === '1') {
+			data.value = JSON.parse(JSON.stringify(ReportData))
+		} else {
+			data.value.records = []
+		}
 		reportTableLoading.value = false
 	}
 
@@ -605,19 +562,22 @@ export const useParameterIndexTableList = (times: Ref) => {
 			stationType: Number(air.ParameterIndexDataType.value),
 		}
 
-		const res = await getTotalInfo(query)
-		if (res.data.success) {
-			tableData.value = res.data.info.map((item) => ({
-				...item,
-				errorList: item.errorList?.join(' '),
-			}))
-		}
+		// const res = await getTotalInfo(query)
+		// if (res.data.success) {
+		// 	tableData.value = res.data.info.map((item) => ({
+		// 		...item,
+		// 		errorList: item.errorList?.join(' '),
+		// 	}))
+		// }
+
+		tableData.value = ParameterIndexData.map((item) => ({
+			...item,
+			errorList: item.errorList?.join(' '),
+		}))
 		loading.value = false
 	}
 
 	const excel = () => {
-		console.log('--excel--')
-
 		const data = tableData.value.map((item) => {
 			item.maxTime = toBJ_Timestamp(item.maxTime)?.replace('T', ' ')
 			if (Array.isArray(item.errorList)) {

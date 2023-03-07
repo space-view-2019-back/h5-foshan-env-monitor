@@ -61,6 +61,7 @@ import { ref, watch, onMounted } from 'vue'
 import { getWaterSiteSzjz } from '@/api/waterEnv/index'
 import { getWaterSiteSzjzModal } from '@/api/waterEnv/modal/basicModal'
 import { waterStore } from '@/store/modules/water'
+import { waterInfo } from '../hooks/const'
 
 const water = waterStore()
 
@@ -76,8 +77,8 @@ const getData = async () => {
 		station: water.waterParam.label.replaceAll('监测点', ''),
 		time: water.searchTime,
 	}
-	const res = await getWaterSiteSzjz(query)
-	data.value = res.data.info[0] || {}
+	// const res = await getWaterSiteSzjz(query)
+	data.value = waterInfo[0] || {}
 	loading.value = false
 }
 

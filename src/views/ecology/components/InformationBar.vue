@@ -57,7 +57,7 @@
 				<template #title>
 					<div class="textLen text-overflow">
 						土地利用与覆盖变化
-						<Tooltip :title="`（${ecology.streetTown ? ecology.streetTown : ' 綦江区 '}）`" />
+						<Tooltip :title="`（${ecology.streetTown ? ecology.streetTown : ' 佛山市 '}）`" />
 					</div>
 				</template>
 				<div class="content">

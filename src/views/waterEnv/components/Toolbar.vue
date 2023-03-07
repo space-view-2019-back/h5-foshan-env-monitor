@@ -74,11 +74,11 @@
 		<!-- modal -->
 		<NModal
 			v-model:show="showModal"
-			class="ParameterIndex"
+			class="warning-table"
 			preset="card"
 			size="huge"
 			:bordered="false"
-			style="width: 74.625rem; position: fixed; right: 13.0625rem"
+			style="width: 74.625rem"
 		>
 			<template #header>
 				<div class="title">

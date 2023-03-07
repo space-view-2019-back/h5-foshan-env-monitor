@@ -154,7 +154,7 @@ const toTarget = () => {
 			const compensate = props.data.length / 2 > dateIndex.value ? -padding : padding
 			const width = line.scrollWidth - line.clientWidth
 			let target = (width / props.data.length - 1) * dateIndex.value
-			line.scrollTo(target + compensate, 0)
+			line.scrollTo(target + (compensate / (props.data.length - 1)) * dateIndex.value, 0)
 		} catch (error) {
 			toTarget()
 		}
@@ -169,7 +169,6 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-$BaseHeight: 56px;
 .month-bar {
 	position: fixed;
 	bottom: 20px;
@@ -184,10 +183,8 @@ $BaseHeight: 56px;
 	.operation {
 		display: flex;
 		align-items: center;
-		margin-bottom: 10px;
 		justify-content: space-between;
 		width: 56px;
-		height: 100%;
 		margin-right: 15px;
 
 		.select-date {
@@ -233,9 +230,9 @@ $BaseHeight: 56px;
 	.time-line {
 		display: flex;
 		align-items: center;
+		height: 100%;
 		flex: 1;
 		.left {
-			margin-bottom: 10px;
 			width: 16px;
 			height: 16px;
 			background: url(@/assets/imagesWater/left.png);
@@ -243,7 +240,6 @@ $BaseHeight: 56px;
 			cursor: pointer;
 		}
 		.right {
-			margin-bottom: 10px;
 			width: 16px;
 			height: 16px;
 			background: url(@/assets/imagesWater/right.png);
@@ -252,7 +248,7 @@ $BaseHeight: 56px;
 		}
 		.line {
 			margin-left: 2px;
-			padding-left: 50px;
+			padding-left: 70px;
 			position: relative;
 			display: flex;
 			align-items: center;
@@ -263,13 +259,13 @@ $BaseHeight: 56px;
 			overflow-y: hidden;
 
 			&::-webkit-scrollbar {
-				width: 8px;
-				height: 8px;
+				width: 0px;
+				height: 0px;
 				background: rgba(11, 29, 58, 0.9);
 			}
 
 			&::-webkit-scrollbar-thumb {
-				border-radius: 8px;
+				border-radius: 0px;
 				background-color: #475a7a;
 			}
 
@@ -277,8 +273,8 @@ $BaseHeight: 56px;
 				position: relative;
 				display: flex;
 				align-items: center;
-				min-width: 71px;
-				height: $BaseHeight;
+				min-width: 90px;
+				height: 56px;
 
 				.round {
 					width: 10px;
@@ -313,13 +309,17 @@ $BaseHeight: 56px;
 					}
 				}
 			}
+
+			.maxItem {
+				min-width: 150px;
+			}
 			.end {
 				width: 16px;
 			}
 			.currentRound {
 				position: absolute;
 				top: 50%;
-				margin-left: 50px;
+				margin-left: 70px;
 				left: 0;
 				width: 10px;
 				height: 10px;

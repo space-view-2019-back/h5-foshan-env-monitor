@@ -11,7 +11,7 @@ import VectorSource from 'ol/source/Vector'
 // import { time } from '@/utils/clock'
 import { commonStore } from './common'
 import CommonUtil from '@/utils/common'
-import MapToGIF from '@/utils/gif/MapToGIF'
+// import MapToGIF from '@/utils/gif/MapToGIF'
 
 interface Layers {
 	// isShp: boolean
@@ -292,12 +292,12 @@ export const MapLayersStore = defineStore('mapLayer', {
 								}, 250)
 							}
 
-							if (this.generateGIF && clockStore.isPlay) {
-								if (!MapUtility.instance().MapToGIF) {
-									MapUtility.instance().MapToGIF = new MapToGIF(MapUtility.instance().MapControl!)
-								}
-								MapUtility.instance().MapToGIF?.CaptureMap()
-							}
+							// if (this.generateGIF && clockStore.isPlay) {
+							// 	if (!MapUtility.instance().MapToGIF) {
+							// 		MapUtility.instance().MapToGIF = new MapToGIF(MapUtility.instance().MapControl!)
+							// 	}
+							// 	MapUtility.instance().MapToGIF?.CaptureMap()
+							// }
 						} catch {
 							// 没有找到数据时返回false，界面发出相应警告
 							window.$message.warning('没有找到相应的图层信息，请尝试选择其它时间！')

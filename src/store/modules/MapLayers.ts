@@ -29,7 +29,7 @@ interface Layers {
 	generateGIF: boolean
 }
 
-const host = 'http://qijiang.gisfinal.com/api/sdss/gis/wms?'
+const host = 'http://124.70.208.204/geoserver/w440600/wms?'
 // const host = '/api/sdss/gis/wms?'
 let token = ''
 const clockStore = timeStore()
@@ -254,56 +254,54 @@ export const MapLayersStore = defineStore('mapLayer', {
 					}
 					const config: any = this.ConstructRequestConfig(lyer)
 					let success = true
-					await Service.post(config).then((res) => {
-						try {
-							const info = res.data.info
-							const options = this.ConstructOptions(lyer.layerType!, info)
-							lyer.layer = MapUtility.instance().addWmsLayer(options)
-							lyer.collectTime = new Date(info.time)
-							if (!clockStore.isPlay && this.mapType < 2) {
-								Bus.$emit('setCurrentTime', lyer.collectTime.getTime())
-								clockStore.setRefreshTime({
-									time: lyer.collectTime.getTime(),
-									index: clockStore.refreshTime.index + 1,
-								})
-								if (
-									lyer.collectTime.getTime() > clockStore.timeLine.end ||
-									lyer.collectTime.getTime() < clockStore.timeLine.start
-								) {
-									const ds = new Date(lyer.collectTime)
-									ds.setHours(ds.getHours() - 24)
-									const de = new Date(lyer.collectTime)
-									de.setHours(de.getHours() + 6)
-									const param: number[] = []
-									param.push(ds.getTime())
-									param.push(de.getTime())
-									Bus.$emit('setStartTime', param)
-								}
-							}
-							MapUtility.instance().updateStyle(
-								lyer.key,
-								CommonUtil.DateTimeFormat(lyer.collectTime)
-							)
-							lyer.inputTime = clockStore.currentDateTime
-							lyer.layerName = options.layerName
-							if (lastLayer) {
-								setTimeout(() => {
-									MapUtility.instance().MapControl?.removeLayer(lastLayer)
-								}, 250)
-							}
+					// await Service.post(config).then((res) => {
+					// try {
+					// const info = res.data.info
+					// const options = this.ConstructOptions(lyer.layerType!, info)
+					const options = this.getOptions(lyer)
+					lyer.layer = MapUtility.instance().addWmsLayer(options)
+					// lyer.collectTime = new Date(info.time)
+					// if (!clockStore.isPlay && this.mapType < 2) {
+					// 	Bus.$emit('setCurrentTime', lyer.collectTime.getTime())
+					// 	clockStore.setRefreshTime({
+					// 		time: lyer.collectTime.getTime(),
+					// 		index: clockStore.refreshTime.index + 1,
+					// 	})
+					// 	if (
+					// 		lyer.collectTime.getTime() > clockStore.timeLine.end ||
+					// 		lyer.collectTime.getTime() < clockStore.timeLine.start
+					// 	) {
+					// 		const ds = new Date(lyer.collectTime)
+					// 		ds.setHours(ds.getHours() - 24)
+					// 		const de = new Date(lyer.collectTime)
+					// 		de.setHours(de.getHours() + 6)
+					// 		const param: number[] = []
+					// 		param.push(ds.getTime())
+					// 		param.push(de.getTime())
+					// 		Bus.$emit('setStartTime', param)
+					// 	}
+					// }
+					// MapUtility.instance().updateStyle(lyer.key, CommonUtil.DateTimeFormat(lyer.collectTime))
+					lyer.inputTime = clockStore.currentDateTime
+					lyer.layerName = options.layerName
+					if (lastLayer) {
+						setTimeout(() => {
+							MapUtility.instance().MapControl?.removeLayer(lastLayer)
+						}, 250)
+					}
 
-							// if (this.generateGIF && clockStore.isPlay) {
-							// 	if (!MapUtility.instance().MapToGIF) {
-							// 		MapUtility.instance().MapToGIF = new MapToGIF(MapUtility.instance().MapControl!)
-							// 	}
-							// 	MapUtility.instance().MapToGIF?.CaptureMap()
-							// }
-						} catch {
-							// 没有找到数据时返回false，界面发出相应警告
-							window.$message.warning('没有找到相应的图层信息，请尝试选择其它时间！')
-							success = false
-						}
-					})
+					// if (this.generateGIF && clockStore.isPlay) {
+					// 	if (!MapUtility.instance().MapToGIF) {
+					// 		MapUtility.instance().MapToGIF = new MapToGIF(MapUtility.instance().MapControl!)
+					// 	}
+					// 	MapUtility.instance().MapToGIF?.CaptureMap()
+					// }
+					// } catch {
+					// 	// 没有找到数据时返回false，界面发出相应警告
+					// 	window.$message.warning('没有找到相应的图层信息，请尝试选择其它时间！')
+					// 	success = false
+					// }
+					// })
 					if (!success) {
 						this.currentAirNode!.active = true
 						if (this.currentAirNode?.layer) {
@@ -331,6 +329,28 @@ export const MapLayersStore = defineStore('mapLayer', {
 				}
 			}
 			return false
+		},
+		getOptions(lyer: LayerNode, dateTime: Date) {
+			const prefix = 'w440600:H_440600'
+			switch (lyer.layerType) {
+				case 0:
+					if (this.mapType == 2) {
+						return {}
+					} else {
+						const layername = prefix + '_' + this.getCurrentTime_UTC() + '_' + lyer.key
+						return {
+							host,
+							styles: layername,
+							layerName: layername,
+							index: 2,
+						}
+					}
+					break
+				case 1:
+					return {}
+				default:
+					break
+			}
 		},
 		ConstructRequestConfig(lyer: LayerNode) {
 			switch (lyer.layerType) {

@@ -123,6 +123,7 @@ declare global {
 		tk?: string
 		layerType?: number
 		odr?: number
+		index?: number
 	}
 
 	declare interface OptionType {

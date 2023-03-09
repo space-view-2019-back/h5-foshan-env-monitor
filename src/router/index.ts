@@ -27,6 +27,11 @@ const routes: Array<RouteRecordRaw> = [
 		name: 'map',
 		component: () => import('@/views/app/components/Map.vue'),
 	},
+	{
+		path: '/GEP',
+		name: 'GEP',
+		component: () => import('@/views/GEP/index.vue'),
+	},
 ]
 
 const router = createRouter({

@@ -19,6 +19,10 @@ const jumpViews = [
 		label: '生态环境监控',
 		value: '/ecology',
 	},
+	{
+		label: 'GEP一张图',
+		value: '/GEP',
+	},
 ]
 
 const currentView = jumpViews.find((item) => window.location.href.indexOf(item.value) > -1)

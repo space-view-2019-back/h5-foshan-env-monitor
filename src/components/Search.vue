@@ -46,7 +46,7 @@
 					<div class="search-record">
 						<img style="height: 3rem; width: 3rem" src="@/assets/images/search-location.svg" />
 						<div class="search-text">
-							<span class="title ">{{ tip.name }} </span>
+							<span class="title">{{ tip.name }} </span>
 							<span class="info text-overflow" style="display: block">{{ tip.district }}</span>
 						</div>
 					</div>
@@ -163,7 +163,7 @@ function search() {
 			params: {
 				key: gaodeWebserviceApi_Key,
 				keywords: keywords.value,
-				city: '500000', //仅限重庆
+				city: '440600', //仅限佛山
 				citylimit: true,
 				datatype: 'all',
 				output: 'JSON',

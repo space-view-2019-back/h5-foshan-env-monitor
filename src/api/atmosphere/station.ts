@@ -1,34 +1,32 @@
 import Service from '@/service'
 import { Feature } from 'ol'
+import { GeoJSON } from 'ol/format'
 import { Geometry, Point } from 'ol/geom'
 
 enum Api {
-	stationUrl = '/station/list',
+	stationUrl = 'http://localhost:5000/stations.json',
 }
 
 export async function getAirStations() {
-	let features: Feature[] = []
-	await Service.post({
+	return await Service.post({
+		baseURL: '',
 		url: Api.stationUrl,
 		data: {
 			type: 1,
 		},
 	}).then((res) => {
-		const records = res.data.info.records
-		for (let i = 0; i < records.length; i++) {
-			const feature = new Feature(new Point([records[i].longitude, records[i].latitude]))
-			feature.set('id', records[i].id)
-			feature.set('name', records[i].name)
-			feature.set('code', records[i].code)
-			feature.set('altitude', records[i].altitude)
-			feature.set('type', records[i].type)
-			feature.set('level', records[i].level)
-			feature.set('siteId', records[i].siteId)
-			feature.set('layerName', 'microStation')
+		// const records = res.data.info.records
+		console.log(res)
+		const features: Feature<Geometry>[] = []
+		res.data.forEach((element) => {
+			const feature = new Feature(new Point([element['lng'], element['lat']]))
+			feature.set('name', element['name'])
+			feature.set('bh', element['bh'])
 			features.push(feature)
-		}
+		})
+
+		return features
 	})
-	return features
 }
 
 export async function getRiverSections(type: number) {

@@ -24,6 +24,7 @@ import MapUtility from '@/utils/MapUtility'
 import VectorLayer from 'ol/layer/Vector'
 import VectorSource from 'ol/source/Vector'
 import { Map, MapBrowserEvent, Overlay } from 'ol'
+import { Tile as TileLayer } from 'ol/layer'
 import { Coordinate } from 'ol/coordinate'
 import Bus from '@/utils/eventbus'
 import { timeStore } from '@/store/modules/time'
@@ -32,6 +33,7 @@ import { reactive } from 'vue'
 import Service from '@/service'
 import { commonStore } from '@/store/modules/common'
 import CommonUtil from '@/utils/common'
+import { BingMaps } from 'ol/source'
 
 const storeCommon = commonStore()
 const layersStore = MapLayersStore()
@@ -86,14 +88,29 @@ async function initMap() {
 	//
 	map = MapUtility.instance().MapControl
 	//图层顺序：天地图影像->高分二影像->行政区划->周边行政区划->遮罩->默认大气指数(AQI)->微站
-	MapUtility.instance().addTianditu('img')
-	MapUtility.instance().addXyzLayer(
-		'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'
+	// MapUtility.instance().addTianditu('img')
+	MapUtility.instance().MapControl?.addLayer(
+		new TileLayer({
+			source: new BingMaps({
+				key: 'AhzYGR4UaEPxePcDcG1g8ZpvUV4xoespdD_LydN9oh0S9XAgMfE8jEzrem1WxTxU',
+				imagerySet: 'Aerial',
+			}),
+			preload: Infinity,
+		})
 	)
+	// MapUtility.instance().addXyzLayer(
+	// 	'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'
+	// )
+	const host = 'http://124.70.208.204/geoserver/w440600/wms'
+	MapUtility.instance().addWmsLayer({
+		host,
+		layerName: 'bound',
+		index: 0,
+	})
 	MapUtility.instance().regionLineColor = 'rgba(76,242,218,0.3)'
-	await MapUtility.instance().addRegion()
-	await MapUtility.instance().addSaroundRegion()
-	await MapUtility.instance().addShade()
+	// await MapUtility.instance().addRegion()
+	// await MapUtility.instance().addSaroundRegion()
+	// await MapUtility.instance().addShade()
 
 	await MapUtility.instance()
 		.addMicrostation()
@@ -166,6 +183,9 @@ function showLayerTip(position: Coordinate) {
 watch(
 	() => clockSotre.currentDateTime,
 	async (newValue, oldValue) => {
+		if (oldValue.getHours() === newValue.getHours()) {
+			return
+		}
 		layersStore.SelectLayer(layersStore.airLayers, layersStore.currentAirNode?.key!)
 		if (layersStore.keyObjectLayers[2].active) {
 			MapUtility.instance().MapControl?.removeLayer(toRaw(layersStore.keyObjectLayers[2].layer))

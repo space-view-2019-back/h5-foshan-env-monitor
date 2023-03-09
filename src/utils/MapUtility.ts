@@ -143,7 +143,7 @@ export default class MapUtility {
 				// center: fromLonLat([106.7561064, 28.85]),
 				center: storeCommon.center,
 				zoom: storeCommon.zoom,
-				maxZoom: 18.5,
+				// maxZoom: 18.5,
 			}),
 		})
 
@@ -187,11 +187,12 @@ export default class MapUtility {
 			preload: Infinity,
 			extent: option.extent,
 		})
-		const index = option.layerType == 0 ? 5 : 2
+		// const index = option.layerType == 0 ? 5 : 2
 		this.MapControl?.getLayers().insertAt(
-			this.MapControl?.getLayers().getLength() - index,
+			this.MapControl?.getLayers().getLength() - option.index!,
 			wmsLayer
 		)
+		// this.MapControl?.addLayer(wmsLayer)
 		return wmsLayer
 	}
 
@@ -462,11 +463,11 @@ export default class MapUtility {
 		if (circle) {
 			layer.layer = this.generateCircle(features)
 		}
-		const nationalStation: any = features.find((f) => {
-			return f.get('level') === 2
-		})
-		nationalStation['ol_uid'] = '9999'
-		myAirStore.nationalStationName = nationalStation.get('name')
+		// const nationalStation: any = features.find((f) => {
+		// 	return f.get('level') === 2
+		// })
+		// nationalStation['ol_uid'] = '9999'
+		// myAirStore.nationalStationName = nationalStation.get('name')
 		const src = new VectorSource({
 			features,
 		})
@@ -485,6 +486,15 @@ export default class MapUtility {
 		return vecLayer
 	}
 	public async updateStyle(key: string, dateTime: string) {
+		this.airStationLayer?.setStyle(
+			new Style({
+				image: new Icon({
+					src: microstationIcon,
+					// scale: 1.5,
+				}),
+			})
+		)
+		return
 		await Service.post({
 			url: '/atmosphere/getLastPramValue',
 			data: {

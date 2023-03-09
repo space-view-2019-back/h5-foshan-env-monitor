@@ -5,7 +5,7 @@
 			<div class="pop">
 				<div class="content" v-show="popContentVisible">
 					<span v-if="pointAirInfo.charger !== '---'">负责人：{{ pointAirInfo.charger }}</span>
-					<span>所属街镇：{{ pointAirInfo.street }}</span>
+					<!-- <span>所属街镇：{{ pointAirInfo.street }}</span> -->
 					<span>{{ pointAirInfo.type + '指数：' + pointAirInfo.value }}</span>
 					<span>采集时间：{{ pointAirInfo.collectTime }}</span>
 					<span>经纬度：{{ pointAirInfo.locationStr }}</span>
@@ -33,7 +33,7 @@ import { reactive } from 'vue'
 import Service from '@/service'
 import { commonStore } from '@/store/modules/common'
 import CommonUtil from '@/utils/common'
-import { BingMaps } from 'ol/source'
+import { BingMaps, XYZ } from 'ol/source'
 
 const storeCommon = commonStore()
 const layersStore = MapLayersStore()
@@ -75,12 +75,11 @@ MapUtility.instance().airClickFunc = (e: MapBrowserEvent<any>) => {
 			hitTolerance: 1,
 			layerFilter,
 		})
-		if (features!.length > 0 && features![0].get('level') == 2) {
-			Bus.$emit('curveChart')
+		if (features!.length > 0) {
+			Bus.$emit('curveChart', { name: features![0].get('name') })
 		}
 	} else {
-		const location = map!.getCoordinateFromPixel(e.pixel)
-		refreshPop(location)
+		refreshPop(e.coordinate)
 	}
 }
 async function initMap() {
@@ -89,18 +88,27 @@ async function initMap() {
 	map = MapUtility.instance().MapControl
 	//图层顺序：天地图影像->高分二影像->行政区划->周边行政区划->遮罩->默认大气指数(AQI)->微站
 	// MapUtility.instance().addTianditu('img')
-	MapUtility.instance().MapControl?.addLayer(
-		new TileLayer({
-			source: new BingMaps({
-				key: 'AhzYGR4UaEPxePcDcG1g8ZpvUV4xoespdD_LydN9oh0S9XAgMfE8jEzrem1WxTxU',
-				imagerySet: 'Aerial',
-			}),
-			preload: Infinity,
-		})
-	)
+	//Bing 影像底图
+	// MapUtility.instance().MapControl?.addLayer(
+	// 	new TileLayer({
+	// 		source: new BingMaps({
+	// 			key: 'AhzYGR4UaEPxePcDcG1g8ZpvUV4xoespdD_LydN9oh0S9XAgMfE8jEzrem1WxTxU',
+	// 			imagerySet: 'Aerial',
+	// 		}),
+	// 		preload: Infinity,
+	// 	})
+	// )
 	// MapUtility.instance().addXyzLayer(
 	// 	'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'
 	// )
+	//ArcGIS
+	MapUtility.instance().MapControl?.addLayer(
+		new TileLayer({
+			source: new XYZ({
+				url: 'http://map.geoq.cn/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
+			}),
+		})
+	)
 	const host = 'http://124.70.208.204/geoserver/w440600/wms'
 	MapUtility.instance().addWmsLayer({
 		host,
@@ -131,27 +139,38 @@ async function initMap() {
 	})
 
 	map?.on('singleclick', MapUtility.instance().airClickFunc)
+
+	const foshanDate = new Date(2022, 11, 29, 19)
+	const ds = new Date(2022, 11, 29, 18)
+	const de = new Date(2022, 11, 30, 18)
+	Bus.$emit('setStartTime', [ds, de])
+	Bus.$emit('setCurrentTime', foshanDate.getTime())
+	clockSotre.currentDateTime = foshanDate
 }
 
 function refreshPop(location: number[]) {
+	const resolution = map?.getView().getResolution()
+	const url = layersStore.currentAirNode?.layer
+		.getSource()
+		.getFeatureInfoUrl(location, resolution, 'EPSG:4326', {
+			INFO_FORMAT: 'application/json',
+			QUERY_LAYERS: layersStore.currentAirNode?.layer.getSource().getParams().layers,
+		})
 	// setLoading()
-	Service.post({
-		url: '/atmosphere/getFeatureInfo',
-		data: {
-			lng: location[0],
-			lat: location[1],
-			layers: layersStore.currentAirNode?.layerName,
-		},
+	Service.get({
+		url,
+		baseURL: '',
 	}).then((res) => {
-		if (res.data.info) {
+		console.log(res)
+		if (res.data) {
 			showLayerTip(location)
 			pointAirInfo.locationStr = `E${location[0].toFixed(6)}  N${location[1].toFixed(6)}`
 			pointAirInfo.location = location
 			pointAirInfo.type = layersStore.currentAirNode!.name
 
-			pointAirInfo.value = res.data.info.value
-			pointAirInfo.street = res.data.info.region
-			pointAirInfo.collectTime = CommonUtil.DateTimeFormat(layersStore.currentAirNode?.collectTime!)
+			pointAirInfo.value = res.data.features[0].properties.GRAY_INDEX.toFixed(2)
+			// pointAirInfo.street = res.data.info.region
+			pointAirInfo.collectTime = CommonUtil.DateTimeFormat(clockSotre.currentDateTime)
 			// popContentVisible.value = true
 		} else {
 			layerTipVisibility.value = false
@@ -282,7 +301,7 @@ onUnmounted(() => {
 }
 .pop {
 	color: rgba(255, 255, 255, 0.626);
-	width: 258px;
+	// width: 258px;
 	background-image: url('@/assets/images/pop.png');
 	background-size: 100% 100%;
 	position: relative;
@@ -290,9 +309,10 @@ onUnmounted(() => {
 	.content {
 		display: flex;
 		flex-direction: column;
-		// margin-top: 200px;
+		margin-top: 20px;
 		margin-left: 22.5px;
 		margin-bottom: 15px;
+		margin-right: 20px;
 		span {
 			display: inline-block;
 			height: 34px;
@@ -300,6 +320,7 @@ onUnmounted(() => {
 		}
 	}
 	.close {
+		font-size: 1.5rem;
 		position: absolute;
 		right: 0;
 		top: 0;

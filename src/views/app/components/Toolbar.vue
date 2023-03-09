@@ -254,7 +254,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed, watch } from 'vue'
+import { ref, onMounted, computed, watch, nextTick } from 'vue'
 import { NModal, NCard, NDatePicker } from 'naive-ui'
 import Button from '@/components/Button.vue'
 import FunctionBox from '@/components/FunctionBox.vue'
@@ -331,6 +331,11 @@ onMounted(() => {
 			curveChartTimeType.value = type
 		}
 		cuveChartVisbel.value = true
+		nextTick(() => {
+			if (type.name != undefined) {
+				Bus.$emit('monitorChange', type.name)
+			}
+		})
 	})
 })
 

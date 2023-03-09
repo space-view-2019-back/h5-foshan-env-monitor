@@ -45,6 +45,7 @@ import Select from '@/components/Select.vue'
 import { timeStore } from '@/store/modules/time'
 import { asyncData } from '@/store/modules/asyncData'
 import { defaultParamValue } from '@/config/index'
+import Bus from '@/utils/eventbus'
 
 type EChartsOption = echarts.EChartsOption
 
@@ -91,6 +92,9 @@ const monitorChange = (value: string) => {
 	monitor.value = value
 	change()
 }
+Bus.$on('monitorChange', (value: string) => {
+	monitorChange(value)
+})
 const getMonitorId = (value: string) => {
 	return asData.airData.monitorOptions.find((item) => item.value === value)?.id || '1373A'
 }

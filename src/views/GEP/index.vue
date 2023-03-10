@@ -4,6 +4,7 @@
 		<CurrentWeather />
 		<Map />
 		<Toolbar />
+		<Status />
 	</div>
 </template>
 <script lang="ts" setup>
@@ -12,6 +13,7 @@ import Header from '@/components/header.vue'
 import CurrentWeather from '@/components/CurrentWeather.vue'
 import Map from './components/Map.vue'
 import Toolbar from './components/Toolbar.vue'
+import Status from './components/Status.vue'
 </script>
 
 <style lang="scss" scoped></style>

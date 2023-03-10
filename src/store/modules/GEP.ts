@@ -2,11 +2,9 @@ import { defineStore } from 'pinia'
 
 interface GEP {
 	substanceBtns: OptionType[]
-	substance: OptionType
+	currentType: OptionType
 	adjustBtns: OptionType[]
-	adjust: OptionType
 	cultureBtns: OptionType[]
-	culture: OptionType
 	defaultValue: OptionType
 }
 
@@ -15,25 +13,13 @@ export const gepStore = defineStore('GEP', {
 		return {
 			substanceBtns,
 			// 默认 | 选中的物质产品
-			substance: {
+			currentType: {
 				id: '',
 				label: '农业',
 				value: '农业',
 			},
 			adjustBtns,
-			// 默认 | 选中的调节服务
-			adjust: {
-				id: '',
-				label: '水源涵养',
-				value: '水源涵养',
-			},
 			cultureBtns,
-			// 默认 | 选中的文化服务
-			culture: {
-				id: '',
-				label: '',
-				value: '',
-			},
 			defaultValue: {
 				id: '',
 				label: '',
@@ -42,18 +28,18 @@ export const gepStore = defineStore('GEP', {
 		}
 	},
 	actions: {
-		setSubstance(substance: OptionType): void {
-			const equals = this.substance.value === substance.value
-			this.substance = equals ? this.defaultValue : substance
+		setCurrentType(currentType: OptionType): void {
+			const equals = this.currentType.value === currentType.value
+			this.currentType = equals ? this.defaultValue : currentType
 		},
-		setAdjust(adjust: OptionType): void {
-			const equals = this.adjust.value === adjust.value
-			this.adjust = equals ? this.defaultValue : adjust
-		},
-		setCulture(culture: OptionType): void {
-			const equals = this.culture.value === culture.value
-			this.culture = equals ? this.defaultValue : culture
-		},
+		// setAdjust(adjust: OptionType): void {
+		// 	const equals = this.adjust.value === adjust.value
+		// 	this.adjust = equals ? this.defaultValue : adjust
+		// },
+		// setCulture(culture: OptionType): void {
+		// 	const equals = this.culture.value === culture.value
+		// 	this.culture = equals ? this.defaultValue : culture
+		// },
 	},
 })
 
@@ -114,8 +100,8 @@ const adjustBtns = [
 	},
 	{
 		id: '',
-		label: '固氮释氧',
-		value: '固氮释氧',
+		label: '固碳释氧',
+		value: '固碳释氧',
 	},
 	{
 		id: '',

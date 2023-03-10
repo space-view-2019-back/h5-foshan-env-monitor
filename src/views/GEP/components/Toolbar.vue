@@ -4,9 +4,9 @@
 			<FunctionBox align="center" title="物质产品" type="atmosphere">
 				<Button
 					v-for="(item, index) in GEP.substanceBtns"
-					:active="GEP.substance.value === item.value"
+					:active="GEP.currentType.value === item.value"
 					:disabled="item.disabled"
-					@click="GEP.setSubstance(item)"
+					@click="GEP.setCurrentType(item)"
 					:key="index"
 				>
 					{{ item.value }}
@@ -17,9 +17,9 @@
 			<FunctionBox align="center" title="调节服务" type="atmosphere">
 				<Button
 					v-for="(item, index) in GEP.adjustBtns"
-					:active="GEP.adjust.value === item.value"
+					:active="GEP.currentType.value === item.value"
 					:disabled="item.disabled"
-					@click="GEP.setAdjust(item)"
+					@click="GEP.setCurrentType(item)"
 					:key="index"
 				>
 					{{ item.value }}
@@ -30,9 +30,9 @@
 			<FunctionBox align="center" title="物质产品" type="atmosphere">
 				<Button
 					v-for="(item, index) in GEP.cultureBtns"
-					:active="GEP.culture.value === item.value"
+					:active="GEP.currentType.value === item.value"
 					:disabled="item.disabled"
-					@click="GEP.setCulture(item)"
+					@click="GEP.setCurrentType(item)"
 					:key="index"
 				>
 					{{ item.value }}

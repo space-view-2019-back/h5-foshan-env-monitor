@@ -149,6 +149,8 @@ async function initMap() {
 }
 
 function refreshPop(location: number[]) {
+	console.log(window.Cesium.Viewer)
+
 	const resolution = map?.getView().getResolution()
 	const url = layersStore.currentAirNode?.layer
 		.getSource()
@@ -163,6 +165,9 @@ function refreshPop(location: number[]) {
 	}).then((res) => {
 		console.log(res)
 		if (res.data) {
+			if (res.data.features[0].properties.GRAY_INDEX <= 0) {
+				return
+			}
 			showLayerTip(location)
 			pointAirInfo.locationStr = `E${location[0].toFixed(6)}  N${location[1].toFixed(6)}`
 			pointAirInfo.location = location
@@ -309,10 +314,7 @@ onUnmounted(() => {
 	.content {
 		display: flex;
 		flex-direction: column;
-		margin-top: 20px;
-		margin-left: 22.5px;
-		margin-bottom: 15px;
-		margin-right: 20px;
+		margin: 20px;
 		span {
 			display: inline-block;
 			height: 34px;

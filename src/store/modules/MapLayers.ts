@@ -29,7 +29,7 @@ interface Layers {
 	generateGIF: boolean
 }
 
-const host = 'http://124.70.208.204/geoserver/w440600/wms?'
+const host = '/geoserver/w440600/wms?'
 // const host = '/api/sdss/gis/wms?'
 let token = ''
 const clockStore = timeStore()

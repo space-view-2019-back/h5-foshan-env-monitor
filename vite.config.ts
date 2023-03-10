@@ -19,7 +19,10 @@ export default defineConfig({
 				target: 'http://124.70.208.204/',
 				changeOrigin: true,
 			},
-			'/geoserver': 'http://183.66.154.42:8080/',
+			'/geoserver': {
+				target: 'http://124.70.208.204/',
+				changeOrigin: true,
+			},
 			'/wms': 'http://10.67.206.4:8088/geoserver',
 			'/api': 'http://qijiang.gisfinal.com/',
 		},

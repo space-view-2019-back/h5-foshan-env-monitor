@@ -6,7 +6,7 @@ import type {
 	FunctionalComponent,
 	PropType as VuePropType,
 } from 'vue'
-
+import type * as Cesium from 'cesium'
 declare global {
 	const __APP_INFO__: {
 		pkg: {
@@ -16,11 +16,6 @@ declare global {
 			devDependencies: Recordable<string>
 		}
 		lastBuildTime: string
-	}
-	declare interface Window {
-		// Global vue app instance
-		// __APP__: App<Element>;
-		Cesium: any
 	}
 
 	// vue
@@ -140,6 +135,14 @@ declare global {
 		value: string
 		layer?: Layer
 	}
+
+	// declare interface Window {
+	// 	// Global vue app instance
+	// 	// __APP__: App<Element>;
+	// 	Cesium: typeof Cesium
+	// 	CESIUM_BASE_URL: string
+	// }
+	// window.Cesium = Cesium
 }
 
 declare module 'vue' {

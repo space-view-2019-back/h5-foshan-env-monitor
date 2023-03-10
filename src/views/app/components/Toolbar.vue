@@ -15,6 +15,9 @@
 						{{ node.name }}</SystemCheckBox
 					>
 				</div>
+				<div class="switch">
+					<SystemCheckBox :active="store.is3d" @click="store.is3d = !store.is3d">3D</SystemCheckBox>
+				</div>
 			</FunctionBox>
 		</div>
 		<div class="site">

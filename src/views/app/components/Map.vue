@@ -86,6 +86,7 @@ async function initMap() {
 	MapUtility.instance().InitMap('map')
 	//
 	map = MapUtility.instance().MapControl
+
 	//图层顺序：天地图影像->高分二影像->行政区划->周边行政区划->遮罩->默认大气指数(AQI)->微站
 	// MapUtility.instance().addTianditu('img')
 	//Bing 影像底图
@@ -105,7 +106,7 @@ async function initMap() {
 	MapUtility.instance().MapControl?.addLayer(
 		new TileLayer({
 			source: new XYZ({
-				url: 'http://map.geoq.cn/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
+				url: '/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
 			}),
 		})
 	)
@@ -263,6 +264,12 @@ watch(
 				// layersStore.GenerateGIF(layersStore.currentAirNode?.key!)
 			})
 		}
+	}
+)
+watch(
+	() => layersStore.is3d,
+	() => {
+		layersStore.SelectLayer(layersStore.airLayers, layersStore.currentAirNode?.key!)
 	}
 )
 

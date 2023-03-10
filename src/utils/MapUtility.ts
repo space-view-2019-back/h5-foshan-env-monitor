@@ -495,49 +495,6 @@ export default class MapUtility {
 			})
 		)
 		return
-		await Service.post({
-			url: '/atmosphere/getLastPramValue',
-			data: {
-				paramType: key,
-				startTime: dateTime,
-			},
-		}).then((res) => {
-			if (res.data.info) {
-				let icon = ''
-				switch (res.data.info.level) {
-					case '优':
-						icon = stationLevel1
-						break
-					case '良':
-						icon = stationLevel2
-						break
-					case '轻度污染':
-						icon = stationLevel3
-						break
-					case '中度污染':
-						icon = stationLevel4
-						break
-					case '重度污染':
-						icon = stationLevel5
-						break
-					case '严重污染':
-						icon = stationLevel6
-						break
-					default:
-						break
-				}
-				this.airStationLayer?.setStyle((f) => {
-					const scale = f.get('level') == 1 ? 1 : 1.3
-					const iconSrc = f.get('level') == 1 ? microstationIcon : icon
-					return new Style({
-						image: new Icon({
-							src: iconSrc,
-							scale,
-						}),
-					})
-				})
-			}
-		})
 	}
 
 	public async GetFeatures(host: string, namespace: string, layername: string) {

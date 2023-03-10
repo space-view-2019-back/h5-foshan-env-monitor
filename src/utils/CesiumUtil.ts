@@ -1,0 +1,82 @@
+import * as Cesium from 'cesium'
+import Service from '../service'
+
+const host = '/geoserver/w440600/wms'
+
+export default class CesiumMapUtil {
+	static m_util
+	public viewer: Cesium.Viewer | undefined
+	static instance(): CesiumMapUtil {
+		if (!this.m_util) {
+			this.m_util = new CesiumMapUtil()
+		}
+		return this.m_util
+	}
+	public Init(containerId: string) {
+		const viewer = new Cesium.Viewer('map-container', {
+			baseLayerPicker: false,
+			fullscreenButton: false,
+			geocoder: false,
+			homeButton: false,
+			timeline: false,
+			vrButton: false,
+			navigationHelpButton: false,
+			animation: false,
+			infoBox: false,
+			// terrainProvider: Cesium.createWorldTerrain(),
+		})
+		// 去除logo
+		//@ts-ignore
+		viewer.cesiumWidget.creditContainer.style.display = 'none'
+		viewer.camera.flyTo({
+			destination: Cesium.Cartesian3.fromDegrees(112.807, 23.107, 200000),
+			orientation: {
+				heading: Cesium.Math.toRadians(0.0),
+				pitch: Cesium.Math.toRadians(-90.0),
+			},
+			duration: 0,
+		})
+		this.viewer = viewer
+	}
+	public addWmsLayer(option: AddLayerOptions) {
+		const wmsProvider = new Cesium.WebMapServiceImageryProvider({
+			url: option.host,
+			layers: option.layerName,
+			parameters: {
+				FORMAT: 'image/png',
+				layers: option.layerName,
+				STYLES: option.styles,
+				tiled: true,
+				SRS: 'EPSG:4326',
+				TRANSPARENT: true,
+			},
+		})
+		return this.viewer?.imageryLayers.addImageryProvider(wmsProvider)
+	}
+
+	public addXyzLayer(url: string) {
+		const custom = new Cesium.UrlTemplateImageryProvider({
+			// url: 'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png',
+			url,
+		})
+		this.viewer?.imageryLayers.addImageryProvider(custom)
+	}
+
+	public setTerrain() {
+		const terrainProvider = new Cesium.CesiumTerrainProvider({
+			url: 'http://localhost:9003/terrain/yybEw3Fx',
+		})
+
+		this.viewer!.terrainProvider = terrainProvider
+		// this.viewer!.scene.globe.terrainExaggeration = 2
+	}
+
+	public addRegion() {
+		this.addWmsLayer({
+			host,
+			layerName: 'bound',
+			styles: '',
+			format: 'png',
+		})
+	}
+}

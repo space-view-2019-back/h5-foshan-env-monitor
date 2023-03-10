@@ -12,6 +12,8 @@ import VectorSource from 'ol/source/Vector'
 import { commonStore } from './common'
 import CommonUtil from '@/utils/common'
 // import MapToGIF from '@/utils/gif/MapToGIF'
+import CesiumMapUtil from '@/utils/CesiumUtil'
+import { ImageryLayer } from 'cesium'
 
 interface Layers {
 	// isShp: boolean
@@ -27,6 +29,7 @@ interface Layers {
 	// sarroundingRegionLayer?: Layer
 	isPicLayerChecked: boolean
 	generateGIF: boolean
+	is3d: boolean
 }
 
 const host = '/geoserver/w440600/wms?'
@@ -230,6 +233,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 			currentAirNode: AirLayers[0],
 			isPicLayerChecked: false,
 			generateGIF: false,
+			is3d: false,
 		}
 	},
 	getters: {},
@@ -246,7 +250,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 				let lyer = layers[i]
 				if (lyer.key === key) {
 					//当前没有加载图层时，或者有不同请求时间时，重新获取图层
-					let lastLayer: Layer
+					let lastLayer: any
 					if (lyer.layer) {
 						lastLayer = toRaw(lyer.layer)
 						// MapUtility.instance().MapControl?.removeLayer(toRaw(lyer.layer))
@@ -259,7 +263,11 @@ export const MapLayersStore = defineStore('mapLayer', {
 					// const info = res.data.info
 					// const options = this.ConstructOptions(lyer.layerType!, info)
 					const options = this.getOptions(lyer)
-					lyer.layer = MapUtility.instance().addWmsLayer(options)
+					if (this.is3d) {
+						lyer.layer = CesiumMapUtil.instance().addWmsLayer(options)
+					} else {
+						lyer.layer = MapUtility.instance().addWmsLayer(options)
+					}
 					// lyer.collectTime = new Date(info.time)
 					// if (!clockStore.isPlay && this.mapType < 2) {
 					// 	Bus.$emit('setCurrentTime', lyer.collectTime.getTime())
@@ -283,10 +291,14 @@ export const MapLayersStore = defineStore('mapLayer', {
 					// }
 					// MapUtility.instance().updateStyle(lyer.key, CommonUtil.DateTimeFormat(lyer.collectTime))
 					lyer.inputTime = clockStore.currentDateTime
-					lyer.layerName = options.layerName
+					lyer.layerName = options!.layerName
 					if (lastLayer) {
 						setTimeout(() => {
-							MapUtility.instance().MapControl?.removeLayer(lastLayer)
+							if (lastLayer instanceof ImageryLayer) {
+								CesiumMapUtil.instance().viewer?.imageryLayers.remove(lastLayer)
+							} else {
+								MapUtility.instance().MapControl?.removeLayer(lastLayer!)
+							}
 						}, 250)
 					}
 
@@ -313,7 +325,11 @@ export const MapLayersStore = defineStore('mapLayer', {
 					this.currentAirNode = lyer
 				} else {
 					if (lyer.layer) {
-						lyer.layer.setVisible(false)
+						if (lyer.layer.setVisible != undefined) {
+							lyer.layer.setVisible(false)
+						} else {
+							lyer.layer.show = false
+						}
 						lyer.active = false
 					}
 				}
@@ -324,7 +340,11 @@ export const MapLayersStore = defineStore('mapLayer', {
 				const element = layers[i]
 				if (element.key == key && element.active) {
 					element.active = !element.active
-					element.layer.setVisible(element.active)
+					if (this.is3d) {
+						element.layer.show = element.active
+					} else {
+						element.layer.setVisible(element.active)
+					}
 					return true
 				}
 			}

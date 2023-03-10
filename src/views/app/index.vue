@@ -2,7 +2,8 @@
 	<div id="EnvMonitor" class="air">
 		<Notice />
 		<Header title="佛山大气环境“天眼”监控系统" />
-		<Map />
+		<span v-show="!mapStore.is3d"><Map /></span>
+		<span v-show="mapStore.is3d"><CesiumMap /></span>
 		<ToolBar />
 		<Information />
 		<ContaminationStatus class="StatusBar" />
@@ -30,8 +31,9 @@
 	</div>
 </template>
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import Map from './components/Map.vue'
+import CesiumMap from './components/CesiumMap.vue'
 import ContaminationStatus from '@/components/ContaminationStatus.vue'
 import Header from '@/components/header.vue'
 import ToolBar from './components/Toolbar.vue'
@@ -46,7 +48,8 @@ import MonthBar from '@/components/MonthBar.vue'
 import Notice from '@/components/Notice.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
 import SearchVue from '@/components/Search.vue'
-import { AirLayers } from "./hooks/const";
+import { AirLayers } from './hooks/const'
+import Bus from '@/utils/eventbus'
 
 const clockStore = timeStore()
 const Store = airStore()
@@ -55,6 +58,10 @@ const mapStore = MapLayersStore()
 const dataStore = asyncData()
 dataStore.initIndexOptions(AirLayers)
 
+const is3d = ref(false)
+Bus.$on('set3d', (value: boolean) => {
+	is3d.value = value
+})
 useGetTimeLineData()
 
 const { data: monthData } = getMonthData()

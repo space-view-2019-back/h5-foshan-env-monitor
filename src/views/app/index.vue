@@ -15,7 +15,7 @@
 				<Animation />
 			</div>
 			<div :class="{ hide: mapStore.mapType !== 2 }">
-				<!-- <MonthBar /> -->
+				<MonthBar :data="times"  @chang-time="water.setSearchTime" />
 			</div>
 		</div>
 		<SearchVue />
@@ -30,7 +30,7 @@
 	</div>
 </template>
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import Map from './components/Map.vue'
 import ContaminationStatus from '@/components/ContaminationStatus.vue'
 import Header from '@/components/header.vue'
@@ -46,20 +46,30 @@ import MonthBar from '@/components/MonthBar.vue'
 import Notice from '@/components/Notice.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
 import SearchVue from '@/components/Search.vue'
-import { AirLayers } from "./hooks/const";
+import { getWaterTimeListModal } from '@/api/waterEnv/modal/basicModal'
+import { AirLayers } from './hooks/const'
+import { getWaterTimeList } from '@/api/waterEnv/index'
+import { waterStore } from '@/store/modules/water'
 
 const clockStore = timeStore()
 const Store = airStore()
 const mapStore = MapLayersStore()
+const water = waterStore()
 
 const dataStore = asyncData()
 dataStore.initIndexOptions(AirLayers)
 
 useGetTimeLineData()
 
-const { data: monthData } = getMonthData()
-onMounted(() => {
-	console.log(mapStore, 'mapStore')
+// const { data: monthData } = getMonthData()
+// onMounted(() => {
+// 	console.log(mapStore, 'mapStore')
+// })
+
+const times = ref<getWaterTimeListModal[]>()
+onMounted(async () => {
+	const res = await getWaterTimeList()
+	times.value = [...res.data.data, ...res.data.data]
 })
 </script>
 

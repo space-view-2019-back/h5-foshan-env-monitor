@@ -355,7 +355,7 @@ const setLocation = (index: number) => {
 	if (index === 1) {
 		air.setPosition(false)
 	}
-	store.mapType = index
+	// store.mapType = index
 }
 
 const clickWarning = () => {

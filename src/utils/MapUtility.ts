@@ -161,6 +161,21 @@ export default class MapUtility {
 			storeCommon.zoom = this.MapControl?.getView().getZoom()!
 			storeCommon.isShp = storeCommon.zoom < 13
 		})
+
+		//ArcGIS
+		this.MapControl?.addLayer(
+			new TileLayer({
+				source: new XYZ({
+					url: '/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
+				}),
+			})
+		)
+		const host = 'http://124.70.208.204/geoserver/w440600/wms'
+		this.addWmsLayer({
+			host,
+			layerName: 'bound',
+			index: 0,
+		})
 	}
 	/**
 	 * Add a wms layer to map with giving url and layer name

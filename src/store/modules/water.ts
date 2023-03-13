@@ -29,7 +29,7 @@ export const waterStore = defineStore('water', {
 			rankingLoading: false,
 			rankingType: '街镇', // 排名类型
 			position: '绝对值', //  相对值 绝对值
-			searchTime: '',
+			searchTime: '2022-09-01',
 			// 检测点
 			waterParamOptions: [
 				{

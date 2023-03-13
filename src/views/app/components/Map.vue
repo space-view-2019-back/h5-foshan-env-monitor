@@ -102,20 +102,6 @@ async function initMap() {
 	// MapUtility.instance().addXyzLayer(
 	// 	'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'
 	// )
-	//ArcGIS
-	MapUtility.instance().MapControl?.addLayer(
-		new TileLayer({
-			source: new XYZ({
-				url: '/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
-			}),
-		})
-	)
-	const host = 'http://124.70.208.204/geoserver/w440600/wms'
-	MapUtility.instance().addWmsLayer({
-		host,
-		layerName: 'bound',
-		index: 0,
-	})
 	MapUtility.instance().regionLineColor = 'rgba(76,242,218,0.3)'
 	// await MapUtility.instance().addRegion()
 	// await MapUtility.instance().addSaroundRegion()

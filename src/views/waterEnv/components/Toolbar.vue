@@ -171,7 +171,7 @@ const showInfo = () => {
 const setPosition = (position: string) => {
 	water.setPosition(position)
 	// layersStore.isRelative = position == '相对值'
-	layersStore.mapType = position == '相对值' ? 0 : 1
+	// layersStore.mapType = position == '相对值' ? 0 : 1
 }
 watch(
 	() => layersStore.mapType,

@@ -37,8 +37,25 @@ const water = waterStore()
 
 const times = ref<getWaterTimeListModal[]>()
 onMounted(async () => {
-	const res = await getWaterTimeList()
-	times.value = [...res.data.data, ...res.data.data]
+	// const res = await getWaterTimeList()
+	// times.value = [...res.data.data, ...res.data.data]
+
+	times.value = [
+		{
+			id: '1593071005201154051',
+			type: 2,
+			time: '2022-03-01 00:00:00',
+			label: '2022-03-01',
+			insertTime: '2022-11-17T10:38:20.122',
+		},
+		{
+			id: '1593071005201154052',
+			type: 2,
+			time: '2022-09-01 00:00:00',
+			label: '2022-09-01',
+			insertTime: '2022-11-17T10:38:20.122',
+		},
+	]
 })
 </script>
 

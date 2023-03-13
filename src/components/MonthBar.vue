@@ -17,7 +17,7 @@
 				>
 					<div class="round" @click="setIndex(index)"></div>
 					<div class="round-line" v-if="index < maxLength - 1"></div>
-					<div class="text" @click="setIndex(index)">{{ item.sj.split(' ')[0] }}</div>
+					<div class="text" @click="setIndex(index)">{{ item.label }}</div>
 				</div>
 
 				<!-- 当前指向圆点  -->

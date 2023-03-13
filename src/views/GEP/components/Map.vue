@@ -53,13 +53,13 @@ async function initMap() {
 	//
 	map = MapUtility.instance().MapControl
 	//图层顺序：天地图影像->高分二影像->行政区划->周边行政区划->遮罩->默认大气指数(AQI)->微站
-	MapUtility.instance().addTianditu('img')
+	// MapUtility.instance().addTianditu('img')
 
-	MapUtility.instance().regionLineColor = 'rgba(76,242,218,0.3)'
-	await MapUtility.instance().addRegion()
-	await MapUtility.instance().addSaroundRegion()
-	await MapUtility.instance().addShade()
-	await MapUtility.instance().addChangedRes()
+	// MapUtility.instance().regionLineColor = 'rgba(76,242,218,0.3)'
+	// await MapUtility.instance().addRegion()
+	// await MapUtility.instance().addSaroundRegion()
+	// await MapUtility.instance().addShade()
+	// await MapUtility.instance().addChangedRes()
 	Bus.$emit('loadEnvLayers')
 	const layerFilter = (layer: any) => {
 		return layer.get('name') == 'change' || layer.get('name') == 'picture'

@@ -50,18 +50,24 @@ let pointWaterInfo = reactive({
 })
 async function initMap() {
 	MapUtility.instance().InitMap('map')
-	MapUtility.instance().addTianditu('img')
-	MapUtility.instance().addXyzLayer(
-		'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'
-	)
-	MapUtility.instance().regionLineColor = 'transparent'
-	await MapUtility.instance().addRegion()
-	await MapUtility.instance().addSaroundRegion()
-	await MapUtility.instance().addShade()
-	await MapUtility.instance().addWaterResLayers()
-	await MapUtility.instance().addRiverSection()
-	layersStore.mapType = 1
-	await layersStore.SelectLayer(layersStore.waterLayers, 'WQI')
+	// MapUtility.instance().addTianditu('img')
+	// MapUtility.instance().addXyzLayer(
+	// 	'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'
+	// )
+	// MapUtility.instance().regionLineColor = 'transparent'
+	// await MapUtility.instance().addRegion()
+	// await MapUtility.instance().addSaroundRegion()
+	// await MapUtility.instance().addShade()
+	// await MapUtility.instance().addWaterResLayers()
+	// await MapUtility.instance().addRiverSection()
+	MapUtility.instance().addWmsLayer({
+		host: '/geoserver/w440600/wms?',
+		// styles: 'Base_foshan_202205',
+		layerName: 'Base_foshan_202205',
+		index: 1,
+	})
+	// layersStore.mapType = 1
+	await layersStore.SelectLayer(layersStore.waterLayers, 'CODMn')
 	//
 	MapUtility.instance().MapControl?.on('pointermove', (e) => {
 		const hit = MapUtility.instance().MapControl?.hasFeatureAtPixel(e.pixel, {
@@ -176,6 +182,12 @@ watch(
 		if (layerTipVisibility.value) {
 			refreshPop(pointWaterInfo.street, pointWaterInfo.location)
 		}
+	}
+)
+watch(
+	() => myWaterStore.searchTime,
+	() => {
+		layersStore.SelectLayer(layersStore.waterLayers, layersStore.currentAirNode?.key!)
 	}
 )
 </script>

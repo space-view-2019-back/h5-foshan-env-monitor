@@ -14,6 +14,7 @@ import CommonUtil from '@/utils/common'
 // import MapToGIF from '@/utils/gif/MapToGIF'
 import CesiumMapUtil from '@/utils/CesiumUtil'
 import { ImageryLayer } from 'cesium'
+import { waterStore } from './water'
 
 interface Layers {
 	// isShp: boolean
@@ -37,6 +38,7 @@ const host = '/geoserver/w440600/wms?'
 let token = ''
 const clockStore = timeStore()
 const storeCommon = commonStore()
+const water = waterStore()
 const KeyObjectLayers: LayerNode[] = [
 	{
 		id: 0,
@@ -206,7 +208,7 @@ const WaterLayers: LayerNode[] = [
 	},
 	{
 		id: 10,
-		key: 'TURB',
+		key: 'Turb',
 		name: '浊度',
 		active: false,
 		layerType: 1,
@@ -351,13 +353,13 @@ export const MapLayersStore = defineStore('mapLayer', {
 			return false
 		},
 		getOptions(lyer: LayerNode, dateTime: Date) {
-			const prefix = 'w440600:H_440600'
+			const prefix = 'w440600:'
 			switch (lyer.layerType) {
 				case 0:
 					if (this.mapType == 2) {
 						return {}
 					} else {
-						const layername = prefix + '_' + this.getCurrentTime_UTC() + '_' + lyer.key
+						const layername = prefix + 'H_440600_' + this.getCurrentTime_UTC() + '_' + lyer.key
 						return {
 							host,
 							styles: layername,
@@ -367,7 +369,19 @@ export const MapLayersStore = defineStore('mapLayer', {
 					}
 					break
 				case 1:
-					return {}
+					const date = new Date(water.searchTime)
+					const layername =
+						prefix +
+						date.getFullYear() +
+						CommonUtil.ZeroDecimal(date.getMonth() + 1) +
+						'_' +
+						lyer.key
+					return {
+						host,
+						styles: layername,
+						layerName: layername,
+						index: 1,
+					}
 				default:
 					break
 			}

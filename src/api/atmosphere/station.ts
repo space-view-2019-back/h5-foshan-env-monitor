@@ -4,7 +4,7 @@ import { GeoJSON } from 'ol/format'
 import { Geometry, Point } from 'ol/geom'
 
 enum Api {
-	stationUrl = 'http://localhost:5000/stations.json',
+	stationUrl = '/stations.json',
 }
 
 export async function getAirStations() {

@@ -1,5 +1,5 @@
 <template>
-	<div class="check-box">
+	<div class="check-box" :class="[{ prohibit: props.disable }]" ref="checkBox">
 		<span class="check" :class="{ active: props.active }"></span>
 		<span class="text textLen">
 			<slot></slot>
@@ -12,6 +12,7 @@ import { ref, defineProps, withDefaults, watch, defineEmits, onMounted } from 'v
 type PropsType = {
 	active?: boolean
 	size?: string
+	disable?: boolean
 }
 
 const props = withDefaults(defineProps<PropsType>(), {
@@ -26,6 +27,7 @@ const props = withDefaults(defineProps<PropsType>(), {
 	cursor: pointer;
 	user-select: none;
 	font-size: 12px;
+	border: 1px solid red;
 
 	.check {
 		display: inline-block;

@@ -1,8 +1,13 @@
 <template>
 	<div class="tool-bar">
 		<div class="region">
-			<FunctionBox>
-				<div class="switch" v-for="node in layerNods.keyObjectLayers.value" :key="node.id">
+			<FunctionBox align="center" type="medium">
+				<div
+					class="switch"
+					v-for="node in layerNods.keyObjectLayers.value"
+					:key="node.id"
+					:class="{ prohibit: true }"
+				>
 					<SystemCheckBox
 						:active="node.active"
 						@click="
@@ -91,7 +96,7 @@
 									</div>
 								</Select>
 							</div>
-							<div class="btn" @click="showSetting" v-if="user.userInfo.role === 'admin'">设置</div>
+							<div class="btn" @click="showSetting">设置</div>
 						</div>
 					</div>
 				</div>
@@ -454,7 +459,7 @@ const Measure = () => {
 
 	.region {
 		width: 100%;
-		height: 96px;
+		height: 125px;
 		padding-top: 5px;
 		font-size: 12px;
 		.switch {

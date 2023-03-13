@@ -1,7 +1,7 @@
 <template>
 	<div class="cuve-chart-body">
 		<div class="title">
-			<div>綦江市</div>
+			<div>佛山市</div>
 			<div>区监测点</div>
 		</div>
 		<div class="centent">

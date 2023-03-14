@@ -1,15 +1,26 @@
 <template>
 	<div class="GEP-toolbar">
+		<div class="total-gep">
+			<FunctionBox align="center" title="" type="atmosphere">
+				<Button
+					:active="GEP.currentType.value === GEP.totalGep.value"
+					:disabled="GEP.totalGep.disabled"
+					@click="ItemClick(GEP.totalGep)"
+				>
+					{{ GEP.totalGep.label }}
+				</Button>
+			</FunctionBox>
+		</div>
 		<div class="substance">
 			<FunctionBox align="center" title="物质产品" type="atmosphere">
 				<Button
 					v-for="(item, index) in GEP.substanceBtns"
 					:active="GEP.currentType.value === item.value"
 					:disabled="item.disabled"
-					@click="GEP.setCurrentType(item)"
+					@click="ItemClick(item)"
 					:key="index"
 				>
-					{{ item.value }}
+					{{ item.label }}
 				</Button>
 			</FunctionBox>
 		</div>
@@ -19,10 +30,10 @@
 					v-for="(item, index) in GEP.adjustBtns"
 					:active="GEP.currentType.value === item.value"
 					:disabled="item.disabled"
-					@click="GEP.setCurrentType(item)"
+					@click="ItemClick(item)"
 					:key="index"
 				>
-					{{ item.value }}
+					{{ item.label }}
 				</Button>
 			</FunctionBox>
 		</div>
@@ -32,22 +43,76 @@
 					v-for="(item, index) in GEP.cultureBtns"
 					:active="GEP.currentType.value === item.value"
 					:disabled="item.disabled"
-					@click="GEP.setCurrentType(item)"
+					@click="ItemClick(item)"
 					:key="index"
 				>
-					{{ item.value }}
+					{{ item.label }}
 				</Button>
 			</FunctionBox>
 		</div>
 	</div>
 </template>
 <script lang="ts" setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, toRaw } from 'vue'
 import FunctionBox from '@/components/FunctionBox.vue'
 import Button from '@/components/Button.vue'
 import { gepStore } from '@/store/modules/GEP'
+import Service from '@/service'
+import MapUtility from '@/utils/MapUtility'
+import { Layer } from 'ol/layer'
 
 const GEP = gepStore()
+
+const host = '/geoserver/w440600/wms?'
+const ItemClick = (item: any) => {
+	if (item.value == GEP.currentType.value) {
+		removeAll()
+		GEP.currentType = {
+			id: '',
+			label: '',
+			value: '',
+		}
+		return
+	}
+	Service.get({
+		url: '/gmd',
+		params: {
+			name: item.value,
+		},
+	}).then((res) => {
+		console.log(res)
+
+		if (res.data.code === 1) {
+			removeAll()
+			item.layer = MapUtility.instance().addWmsLayer({
+				host,
+				layerName: res.data.data.element,
+				styles: res.data.data.element + '_2020',
+				index: 0,
+			})
+		}
+	})
+
+	GEP.setCurrentType(item)
+}
+const removeAll = () => {
+	removeLayer(GEP.adjustBtns)
+	removeLayer(GEP.cultureBtns)
+	removeLayer(GEP.substanceBtns)
+}
+const removeLayer = (list: any) => {
+	for (let i = 0; i < list.length; i++) {
+		if (list[i].layer) {
+			const layer = toRaw(list[i].layer)
+			MapUtility.instance().MapControl?.removeLayer(layer)
+			list[i].layer = null
+		}
+	}
+}
+
+onMounted(() => {
+	ItemClick(GEP.totalGep)
+})
 </script>
 
 <style lang="scss" scoped>
@@ -68,6 +133,7 @@ const GEP = gepStore()
 		border-radius: 10px;
 	}
 
+	.total-gep,
 	.substance,
 	.adjust,
 	.culture {
@@ -83,6 +149,12 @@ const GEP = gepStore()
 					font-size: 12px;
 				}
 			}
+		}
+	}
+	.total-gep {
+		height: 60px;
+		.function-box {
+			background-image: url(@/assets/images/atmosphere-small.png);
 		}
 	}
 	.adjust {

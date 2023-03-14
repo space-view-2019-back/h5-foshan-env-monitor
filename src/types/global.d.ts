@@ -129,6 +129,7 @@ declare global {
 		prohibit?: boolean
 		disabled?: boolean
 		id: string
+		layer?: any
 	}
 	declare interface swipeOptionNode {
 		label: string

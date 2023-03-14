@@ -142,6 +142,7 @@ const WaterLayers: LayerNode[] = [
 		name: 'WQI',
 		active: false,
 		layerType: 1,
+		disabled: true,
 	},
 	{
 		id: 1,
@@ -177,6 +178,7 @@ const WaterLayers: LayerNode[] = [
 		name: 'BOD5',
 		active: false,
 		layerType: 1,
+		disabled: true,
 	},
 	{
 		id: 6,
@@ -184,6 +186,7 @@ const WaterLayers: LayerNode[] = [
 		name: 'COD',
 		active: false,
 		layerType: 1,
+		disabled: true,
 	},
 	{
 		id: 7,
@@ -205,6 +208,7 @@ const WaterLayers: LayerNode[] = [
 		name: '电导率',
 		active: false,
 		layerType: 1,
+		disabled: true,
 	},
 	{
 		id: 10,
@@ -219,6 +223,7 @@ const WaterLayers: LayerNode[] = [
 		name: '叶绿素a',
 		active: false,
 		layerType: 1,
+		disabled: true,
 	},
 ]
 

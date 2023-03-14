@@ -27,6 +27,7 @@
 						:active="item.active"
 						@click="waterLayerClicked(layersStore.waterLayers, item.key, item.name)"
 						:key="item.id"
+						:disabled="item.disabled"
 						>{{ item.name }}</Button
 					>
 				</div>
@@ -38,7 +39,11 @@
 				<Button @click="setPosition('相对值')" :active="water.position === '相对值'">
 					相对值
 				</Button>
-				<Button @click="setPosition('绝对值')" :active="water.position === '绝对值'">
+				<Button
+					:disabled="true"
+					@click="setPosition('绝对值')"
+					:active="water.position === '绝对值'"
+				>
 					绝对值
 				</Button>
 			</FunctionBox>
@@ -51,7 +56,7 @@
 						<Button>报告</Button>
 					</div>
 					<div>
-						<Button type="watch" align="left" @click="showInfo">监测点</Button>
+						<Button type="watch" align="left" @click="showInfo" :disabled="true">监测点</Button>
 					</div>
 					<div class="prohibit">
 						<Button class="prohibit">河长排名</Button>

@@ -1,3 +1,4 @@
+import { transformExtentWithOptions } from 'ol/format/Feature'
 import { defineStore } from 'pinia'
 
 interface GEP {
@@ -6,6 +7,7 @@ interface GEP {
 	adjustBtns: OptionType[]
 	cultureBtns: OptionType[]
 	defaultValue: OptionType
+	totalGep: OptionType
 }
 
 export const gepStore = defineStore('GEP', {
@@ -15,8 +17,8 @@ export const gepStore = defineStore('GEP', {
 			// 默认 | 选中的物质产品
 			currentType: {
 				id: '',
-				label: '农业',
-				value: '农业',
+				label: '',
+				value: '',
 			},
 			adjustBtns,
 			cultureBtns,
@@ -25,12 +27,14 @@ export const gepStore = defineStore('GEP', {
 				label: '',
 				value: '',
 			},
+			totalGep,
 		}
 	},
 	actions: {
 		setCurrentType(currentType: OptionType): void {
 			const equals = this.currentType.value === currentType.value
 			this.currentType = equals ? this.defaultValue : currentType
+			this.adjustBtns.length
 		},
 		// setAdjust(adjust: OptionType): void {
 		// 	const equals = this.adjust.value === adjust.value
@@ -58,6 +62,7 @@ const substanceBtns = [
 		id: '',
 		label: '生态能源',
 		value: '生态能源',
+		disabled: true,
 	},
 	{
 		id: '',
@@ -113,7 +118,14 @@ const adjustBtns = [
 const cultureBtns = [
 	{
 		id: '',
-		label: '旅游休息',
-		value: '旅游休息',
+		label: '旅游休憩',
+		value: '旅游休憩',
+		disabled: true,
 	},
 ]
+
+const totalGep = {
+	id: '',
+	label: 'GEP总值',
+	value: '全域空间',
+}

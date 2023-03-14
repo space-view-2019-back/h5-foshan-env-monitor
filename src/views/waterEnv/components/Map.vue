@@ -196,6 +196,7 @@ watch(
 #map {
 	height: 100vh;
 	width: 100vw;
+	background-color: rgb(0, 25, 46);
 }
 
 .layer-tip {

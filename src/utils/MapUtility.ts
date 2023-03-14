@@ -170,7 +170,7 @@ export default class MapUtility {
 				}),
 			})
 		)
-		const host = 'http://124.70.208.204/geoserver/w440600/wms'
+		const host = '/geoserver/w440600/wms'
 		this.addWmsLayer({
 			host,
 			layerName: 'bound',

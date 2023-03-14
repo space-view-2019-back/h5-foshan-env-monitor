@@ -2,7 +2,7 @@
 	<button
 		:disabled="props.disabled"
 		class="button"
-		:class="[props.align, { active: props.active, text: !props.type, disabled: props.disabled }]"
+		:class="[props.align, { active: props.active, text: !props.type, prohibit: props.disabled }]"
 	>
 		<span class="img">
 			<img v-if="props.type === 'observation'" src="@/assets/images/observation.png" alt="微站" />
@@ -45,7 +45,7 @@ const props = withDefaults(defineProps<propsType>(), {
 	padding: 0;
 	width: 73px;
 	height: 33px;
-	line-height: 33px;
+	line-height: 28px;
 	font-weight: bold;
 	color: #fff;
 	border: 0;
@@ -95,7 +95,7 @@ const props = withDefaults(defineProps<propsType>(), {
 	&:active,
 	&:hover {
 		background: unset;
-		cursor: default;
+		cursor: no-drop;
 	}
 }
 .text {

@@ -146,7 +146,7 @@
 							</div>
 							<div class="btn type" :style="{ width: selectDate ? '12rem' : '6.2rem' }">
 								<div>{{ selectDate ? getDateFormat() : '时间选择' }}</div>
-								<div class="selectDate">
+								<div class="selectDate" @click="usePicker">
 									<NDatePicker v-model:value="selectDate" type="daterange" />
 								</div>
 							</div>
@@ -285,6 +285,7 @@ import SelectDate from '@/components/selectDate.vue'
 import { getSystemSelect } from '@/api/atmosphere/index'
 import { useDatetimerange } from '@/hooks/useDate'
 import * as MeasureUtil from '@/utils/Measure'
+import { useDataPicker } from '@/hooks/useDatePicker'
 
 const store = MapLayersStore()
 const air = airStore()
@@ -292,6 +293,7 @@ const layerNods = storeToRefs(store)
 const showModal = ref<boolean>(false)
 const { airData, setWarningMonitorType } = asyncData()
 const user = userStore()
+const usePicker = useDataPicker()
 
 const {
 	showWarning,

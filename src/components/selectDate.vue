@@ -169,6 +169,7 @@ import { NDatePicker } from 'naive-ui'
 import Select from './Select.vue'
 import { format } from '@/utils/Date'
 import { airStore } from '@/store/modules/air'
+import { useDataPicker } from '@/hooks/useDatePicker'
 
 type propsType = {
 	type: string
@@ -188,6 +189,7 @@ const props = withDefaults(defineProps<propsType>(), {
 })
 
 const air = airStore()
+const usePicker = useDataPicker()
 
 const Emits = defineEmits(['openChange', 'change', 'changeConvenient'])
 
@@ -207,6 +209,7 @@ const datetimerange = ref('datetimerange')
 const domId = 'datetimerange' + String(Date.now())
 const showDateSelect = () => {
 	if (!props.isOpen) return
+	usePicker()
 	const ipt: any = document.getElementById(domId)?.getElementsByTagName('input')
 	console.log(domId)
 

@@ -1,7 +1,12 @@
 <template>
 	<div class="animation">
 		<div class="select-date" @click="showDatePicker">
-			<NDatePicker v-model:value="selectDate" type="daterange" id="datePicker" />
+			<NDatePicker
+				v-model:value="selectDate"
+				type="daterange"
+				id="datePicker"
+				@change="dateChange"
+			/>
 		</div>
 		<!-- <div class="shift-down" @click="shiftDown"></div> -->
 		<div class="pause" @click="playOrPause" :class="{ play: isPlay }"></div>
@@ -20,12 +25,14 @@ import ClockViewModel from './CesiumTimeLine/ClockViewModel.js'
 import MyClock from '../utils/clock'
 import EvenBus from '@/utils/eventbus'
 import { timeStore } from '@/store/modules/time'
+import { useDataPicker } from '@/hooks/useDatePicker'
 
 const clockStore = timeStore()
 let clockModel = MyClock
 
 const animation = ref()
 const clockViewModel = ref()
+const usePicker = useDataPicker()
 
 const Emits = defineEmits(['changeTime'])
 
@@ -41,9 +48,14 @@ const showDatePicker = () => {
 	try {
 		const [startTime, endTime] = [...(ipt as any)]
 		startTime.click()
+		usePicker()
 	} catch (error) {
 		console.log(error)
 	}
+}
+
+const dateChange = (data) => {
+	// console.log(data, 'data')
 }
 
 let changeTimeAnimationFrame = 0
@@ -207,6 +219,31 @@ onUnmounted(() => {
 	.play {
 		background: url(@/assets/images/play.png) no-repeat;
 		background-size: 100% 100%;
+	}
+}
+</style>
+
+<style lang="scss">
+.hideMonth {
+	height: 0;
+	overflow: hidden;
+}
+
+.showMonth {
+	height: auto;
+	overflow: auto;
+}
+.month-year-mask {
+	position: relative !important;
+	&::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 1000;
+		border: 1px solid red;
 	}
 }
 </style>

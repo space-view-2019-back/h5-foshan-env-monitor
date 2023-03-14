@@ -15,6 +15,7 @@ import CommonUtil from '@/utils/common'
 import CesiumMapUtil from '@/utils/CesiumUtil'
 import { ImageryLayer } from 'cesium'
 import { waterStore } from './water'
+import { wmsHost as host } from '@/service/request/config'
 
 interface Layers {
 	// isShp: boolean
@@ -33,7 +34,6 @@ interface Layers {
 	is3d: boolean
 }
 
-const host = '/geoserver/w440600/wms?'
 // const host = '/api/sdss/gis/wms?'
 let token = ''
 const clockStore = timeStore()

@@ -35,6 +35,8 @@ import { storeToRefs } from 'pinia'
 import Service from '@/service'
 import 'ol-ext/dist/ol-ext.min.css'
 import Swipe from 'ol-ext/control/Swipe'
+import { timeList } from '../hooks/const'
+import { wmsHost as host } from '@/service/request/config'
 
 const store = swipeStroe()
 const storeRef = storeToRefs(store)
@@ -50,29 +52,32 @@ function handleUpdateValue(value: string, option: swipeOptionNode, right: boolea
 		MapUtility.instance().swipeCtr?.addLayer(l, right)
 	}
 }
+
 function loadSelect() {
-	Service.get({
-		url: '/ecology/timeList',
-	}).then((data) => {
-		if (data.data.info) {
-			const list = data.data.info
-			store.options = []
-			for (let i = 0; i < list.length; i++) {
-				const expInfo = JSON.parse(list[i].expInfo)
-				const layer = MapUtility.instance().addXyzLayer(expInfo.layer)
-				layer.set('name', list[i].label)
-				store.options.push({
-					label: list[i].label,
-					value: list[i].label,
-					layer,
-				})
-			}
-			if (list.length > 1) {
-				store.leftValue = list[list.length - 2].label
-				store.rightVaue = list[list.length - 1].label
-			}
+	const list = timeList
+	store.options = []
+	for (let i = 0; i < list.length; i++) {
+		let layer
+		if (list[i].url) {
+			layer = MapUtility.instance().addXyzLayer(list[i].url!, 1)
+		} else {
+			layer = MapUtility.instance().addWmsLayer({
+				host,
+				layerName: list[i].layerName!,
+				index: 1,
+			})
 		}
-	})
+		layer.set('name', list[i].label)
+		store.options.push({
+			label: list[i].label,
+			value: list[i].label,
+			layer,
+		})
+	}
+	if (list.length > 1) {
+		store.leftValue = list[list.length - 2].label
+		store.rightVaue = list[list.length - 1].label
+	}
 }
 
 function addToSwipe() {

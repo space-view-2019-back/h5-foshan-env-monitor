@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import Header from '@/components/header.vue'
 import CurrentWeather from '@/components/CurrentWeather.vue'
 import InformationBar from './components/InformationBar.vue'
@@ -38,10 +38,13 @@ import SelectDateSwipe from './components/SelectDateSwipe.vue'
 import SearchVue from '@/components/Search.vue'
 import { useGetTimeList } from './hooks/index'
 import PictureDialogVue from './components/PictureDialog.vue'
+import { timeList } from './hooks/const'
 
 const ecology = ecologyStore()
-
-const data = useGetTimeList()
+const data = ref()
+onMounted(() => {
+	data.value = timeList
+})
 </script>
 
 <style lang="scss" scoped>

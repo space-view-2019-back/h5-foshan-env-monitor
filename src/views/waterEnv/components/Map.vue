@@ -34,6 +34,7 @@ import Bus from '@/utils/eventbus'
 import { waterStore } from '@/store/modules/water'
 import { commonStore } from '@/store/modules/common'
 import CommonUtil from '@/utils/common'
+import { wmsHost as host } from '@/service/request/config'
 
 const storeCommon = commonStore()
 const layersStore = MapLayersStore()
@@ -61,7 +62,7 @@ async function initMap() {
 	// await MapUtility.instance().addWaterResLayers()
 	// await MapUtility.instance().addRiverSection()
 	MapUtility.instance().addWmsLayer({
-		host: '/geoserver/w440600/wms?',
+		host,
 		// styles: 'Base_foshan_202205',
 		layerName: 'Base_foshan_202205',
 		index: 1,

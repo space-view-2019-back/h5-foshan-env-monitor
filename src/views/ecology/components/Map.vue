@@ -32,6 +32,11 @@ import { reactive } from 'vue'
 import { Layer } from 'ol/layer'
 import { swipeStroe } from '@/store/modules/swipeOption'
 import { Point } from 'ol/geom'
+import Service from '@/service'
+import { GeoJSON } from 'ol/format'
+import VectorLayer from 'ol/layer/Vector'
+import VectorSource from 'ol/source/Vector'
+import { Fill, Stroke, Style } from 'ol/style'
 
 const layersStore = MapLayersStore()
 const clockSotre = timeStore()
@@ -61,6 +66,9 @@ async function initMap() {
 	// await MapUtility.instance().addShade()
 	// await MapUtility.instance().addChangedRes()
 	// Bus.$emit('loadEnvLayers')
+	addChangesLayer('/buildingadded.json', 'red')
+	addChangesLayer('/buildingremoved.json', 'rgb(232,86,174)')
+	addChangesLayer('/trafficuse.json', 'rgb(80,93,208)')
 	const layerFilter = (layer: any) => {
 		return layer.get('name') == 'change' || layer.get('name') == 'picture'
 	}
@@ -143,7 +151,32 @@ function showLayerTip(position: Coordinate) {
 		map?.addOverlay(layerTip)
 	}
 }
-
+const addChangesLayer = (url: string, color: string) => {
+	Service.get({
+		baseURL: '',
+		url,
+	}).then((res) => {
+		// console.log(res)
+		const features = new GeoJSON().readFeatures(res.data)
+		// console.log(features)
+		map?.addLayer(
+			new VectorLayer({
+				source: new VectorSource({
+					features,
+				}),
+				style: new Style({
+					fill: new Fill({
+						color: 'transparent',
+					}),
+					stroke: new Stroke({
+						color,
+						width: 2,
+					}),
+				}),
+			})
+		)
+	})
+}
 onMounted(initMap)
 onUnmounted(() => {
 	layersStore.$reset()

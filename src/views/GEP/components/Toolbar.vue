@@ -60,10 +60,10 @@ import { gepStore } from '@/store/modules/GEP'
 import Service from '@/service'
 import MapUtility from '@/utils/MapUtility'
 import { Layer } from 'ol/layer'
+import { wmsHost as host } from '@/service/request/config'
 
 const GEP = gepStore()
 
-const host = '/geoserver/w440600/wms?'
 const ItemClick = (item: any) => {
 	if (item.value == GEP.currentType.value) {
 		removeAll()

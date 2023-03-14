@@ -1,7 +1,6 @@
 import * as Cesium from 'cesium'
 import Service from '../service'
-
-const host = '/geoserver/w440600/wms'
+import { wmsHost as host } from '@/service/request/config'
 
 export default class CesiumMapUtil {
 	static m_util

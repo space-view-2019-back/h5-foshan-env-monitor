@@ -71,6 +71,20 @@
 
 		<div class="contaminationStatus"></div>
 	</div>
+	<div class="change-legend">
+		<div class="item">
+			<div class="color-p pink"></div>
+			<span>拆除房屋用地</span>
+		</div>
+		<div class="item">
+			<div class="color-p light-blue"></div>
+			<span>交通建设</span>
+		</div>
+		<div class="item">
+			<div class="color-p"></div>
+			<span>新建房屋用地</span>
+		</div>
+	</div>
 </template>
 
 <script setup lang="ts">
@@ -331,6 +345,37 @@ onUnmounted(() => {
 		padding-top: 5px;
 		button {
 			margin-bottom: 12px;
+		}
+	}
+}
+
+.change-legend {
+	position: absolute;
+	padding: 10px;
+	right: 50px;
+	bottom: 70px;
+	// height: 100px;
+	// width: 200px;
+	border: 2px solid white;
+	border-radius: 5px;
+	display: flex;
+	flex-direction: column;
+	.item {
+		margin: auto 5px;
+		display: flex;
+		color: white;
+		font-size: 1rem;
+		.color-p {
+			height: 20px;
+			width: 50px;
+			background-color: red;
+			margin: auto 10px auto 0;
+		}
+		.pink {
+			background-color: rgb(232, 86, 174);
+		}
+		.light-blue {
+			background-color: rgb(80, 93, 208);
 		}
 	}
 }

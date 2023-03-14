@@ -33,6 +33,7 @@ import markerIcon from '@/assets/images/local.png'
 import { gcj02towgs84 } from './Gc02toWGS84'
 import MapToGIF from './gif/MapToGIF'
 import gcj02Mecator from '@/utils/gcj02Proj'
+import { wmsHost as host } from '@/service/request/config'
 // https://v0.yiketianqi.com/free/day?appid=86866854&appsecret=LVfB3XTg&cityid=CN101043300
 const storeCommon = commonStore()
 const myAirStore = airStore()
@@ -170,7 +171,6 @@ export default class MapUtility {
 				}),
 			})
 		)
-		const host = '/geoserver/w440600/wms'
 		this.addWmsLayer({
 			host,
 			layerName: 'bound',
@@ -252,7 +252,10 @@ export default class MapUtility {
 		if (!index || index < 0) {
 			this.MapControl?.addLayer(xyzLayer)
 		} else {
-			this.MapControl?.getLayers().insertAt(index, xyzLayer)
+			this.MapControl?.getLayers().insertAt(
+				this.MapControl?.getLayers().getLength() - index,
+				xyzLayer
+			)
 		}
 		return xyzLayer
 	}

@@ -411,7 +411,7 @@ export default class MapUtility {
 	 * 为行政区域添加背景遮罩
 	 */
 	public async addRegion() {
-		//綦江行政区划
+		//行政区划
 		return await Service.post({
 			url: '/geomRegion/getGeoJson',
 			params: {
@@ -434,7 +434,7 @@ export default class MapUtility {
 		})
 	}
 	public async addSaroundRegion() {
-		//綦江周边区划
+		//周边区划
 		return await Service.post({
 			url: '/geomRegion/getGeoJson',
 			params: {

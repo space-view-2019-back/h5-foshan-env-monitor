@@ -1,7 +1,7 @@
 <template>
 	<div class="watchTable">
 		<div class="item">测点名称：滩子口</div>
-		<div class="item">具体位置：綦江区职教中心培训楼楼顶</div>
+		<div class="item">具体位置：佛山市职教中心培训楼楼顶</div>
 		<div class="item">所属区域：城区</div>
 		<div class="item">所属功能区域：2级</div>
 		<div class="item">相对高度：15m</div>
@@ -14,7 +14,7 @@
 <script setup lang="ts">
 const data = {
 	key1: '滩子口',
-	key2: '綦江区职教中心培训楼楼顶',
+	key2: '佛山市职教中心培训楼楼顶',
 	key3: '城区',
 	key4: '2级',
 	key5: '15m',

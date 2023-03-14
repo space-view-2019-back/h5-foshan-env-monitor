@@ -19,7 +19,7 @@ const GEP = gepStore()
 	height: 31px;
 	text-align: center;
 	font-size: 12px;
-	background-color: rgba($color: #000000, $alpha: 0.2);
+	background-color: rgba($color: #000000, $alpha: 0);
 	background-size: cover;
 	flex-wrap: nowrap;
 }

@@ -277,13 +277,6 @@ export const RankingData = {
 			longitude: 0,
 		},
 		{
-			city: '綦江河2',
-			value: '2.232763',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
-		{
 			city: '扶欢河',
 			value: '2.232753',
 			level: 'II类',
@@ -307,20 +300,6 @@ export const RankingData = {
 		{
 			city: '郭扶河2',
 			value: '2.231136',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
-		{
-			city: '綦江河1',
-			value: '2.230464',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
-		{
-			city: '綦江河5',
-			value: '2.230066',
 			level: 'II类',
 			latitude: 0,
 			longitude: 0,
@@ -354,13 +333,6 @@ export const RankingData = {
 			longitude: 0,
 		},
 		{
-			city: '綦江河4',
-			value: '2.22245',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
-		{
 			city: '松坎河2',
 			value: '2.222186',
 			level: 'II类',
@@ -384,13 +356,6 @@ export const RankingData = {
 		{
 			city: '桥河',
 			value: '2.218629',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
-		{
-			city: '綦江河3',
-			value: '2.218189',
 			level: 'II类',
 			latitude: 0,
 			longitude: 0,
@@ -591,13 +556,6 @@ export const RankingData = {
 			latitude: 0,
 			longitude: 0,
 		},
-		{
-			city: '綦江河6',
-			value: '2.153182',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
 	],
 	水库: [
 		{
@@ -764,13 +722,6 @@ export const RankingData = {
 		{
 			city: '清水口水库北渡水厂水源地',
 			value: '2.253914',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
-		{
-			city: '綦江河松藻煤矿水厂水源地',
-			value: '2.251661',
 			level: 'II类',
 			latitude: 0,
 			longitude: 0,
@@ -986,13 +937,6 @@ export const RankingData = {
 			longitude: 0,
 		},
 		{
-			city: '綦江河大安村饮水工程水源地',
-			value: '2.224199',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
-		{
 			city: '生期岗水库大榜村水厂水源地',
 			value: '2.222167',
 			level: 'II类',
@@ -1070,7 +1014,7 @@ export const RankingData = {
 			longitude: 0,
 		},
 		{
-			city: '綦江河松藻煤矿水厂水源地',
+			city: '松藻煤矿水厂水源地',
 			value: '2.21163',
 			level: 'II类',
 			latitude: 0,
@@ -1224,13 +1168,6 @@ export const RankingData = {
 			longitude: 0,
 		},
 		{
-			city: '綦江河三江水厂水源地',
-			value: '2.208076',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
-		{
 			city: '小桥子水库风门村水厂水源地',
 			value: '2.208001',
 			level: 'II类',
@@ -1247,13 +1184,6 @@ export const RankingData = {
 		{
 			city: '东丁河东溪水厂水源地',
 			value: '2.20662',
-			level: 'II类',
-			latitude: 0,
-			longitude: 0,
-		},
-		{
-			city: '綦江河三江水厂水源地',
-			value: '2.206461',
 			level: 'II类',
 			latitude: 0,
 			longitude: 0,
@@ -1290,7 +1220,7 @@ export const RankingData = {
 			longitude: 106.74988,
 		},
 		{
-			country: '重庆地吉建材',
+			country: '地吉建材',
 			value: '98.33692',
 			level: '良',
 			mtime: '2023030300',
@@ -1298,7 +1228,7 @@ export const RankingData = {
 			longitude: 106.932511,
 		},
 		{
-			country: '重庆鼎程达建材有限公司',
+			country: '鼎程达建材有限公司',
 			value: '101.50828',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1314,7 +1244,7 @@ export const RankingData = {
 			longitude: 106.848532,
 		},
 		{
-			country: '重庆鸿鹄建材有限公司',
+			country: '鸿鹄建材有限公司',
 			value: '101.59928',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1338,7 +1268,7 @@ export const RankingData = {
 			longitude: 106.854204,
 		},
 		{
-			country: '重庆德昂制造',
+			country: '德昂制造',
 			value: '101.720436',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1346,7 +1276,7 @@ export const RankingData = {
 			longitude: 106.840587,
 		},
 		{
-			country: '綦江银渤有限责任公司',
+			country: '银渤有限责任公司',
 			value: '101.82516',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1362,7 +1292,7 @@ export const RankingData = {
 			longitude: 106.839362,
 		},
 		{
-			country: '綦江新世纪建材有限公司',
+			country: '新世纪建材有限公司',
 			value: '102.83986',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1378,7 +1308,7 @@ export const RankingData = {
 			longitude: 106.493566,
 		},
 		{
-			country: '重庆锦旗碳素有限公司',
+			country: '锦旗碳素有限公司',
 			value: '107.41962',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1386,7 +1316,7 @@ export const RankingData = {
 			longitude: 106.571853,
 		},
 		{
-			country: '重庆旗能电铝有限公司',
+			country: '旗能电铝有限公司',
 			value: '107.51279',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1402,7 +1332,7 @@ export const RankingData = {
 			longitude: 106.593773,
 		},
 		{
-			country: '重庆业臻建材有限公司',
+			country: '业臻建材有限公司',
 			value: '108.369446',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1474,7 +1404,7 @@ export const waterParam = [
 		name: '南海气象局',
 		type: '自动监测',
 		detail:
-			'{"addr":"綦江区古南街道花坝村一社（北渡大桥下游约600米）","desc":水温、溶解氧、PH、浊度、电导率(1H/次)高锰酸盐指数、氨氮、总磷、总氮(4H/次)}',
+			'{"addr":"古南街道花坝村一社（北渡大桥下游约600米）","desc":水温、溶解氧、PH、浊度、电导率(1H/次)高锰酸盐指数、氨氮、总磷、总氮(4H/次)}',
 		wqi: '--',
 		codmn: '--',
 		nh3n: '--',
@@ -1529,7 +1459,7 @@ export const waterParam = [
 	{
 		name: '顺德苏岗',
 		type: '手动监测',
-		detail: '{"addr":"长江-綦江河","level":Ⅲ类}',
+		detail: '{"addr":"长江-未知河","level":Ⅲ类}',
 		wqi: '--',
 		codmn: '--',
 		nh3n: '--',

@@ -1381,7 +1381,7 @@ export const RankingData = {
 			longitude: 106.74988,
 		},
 		{
-			country: '重庆地吉建材',
+			country: '地吉建材',
 			value: '98.33692',
 			level: '良',
 			mtime: '2023030300',
@@ -1389,7 +1389,7 @@ export const RankingData = {
 			longitude: 106.932511,
 		},
 		{
-			country: '重庆鼎程达建材有限公司',
+			country: '鼎程达建材有限公司',
 			value: '101.50828',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1405,7 +1405,7 @@ export const RankingData = {
 			longitude: 106.848532,
 		},
 		{
-			country: '重庆鸿鹄建材有限公司',
+			country: '鸿鹄建材有限公司',
 			value: '101.59928',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1429,7 +1429,7 @@ export const RankingData = {
 			longitude: 106.854204,
 		},
 		{
-			country: '重庆德昂制造',
+			country: '德昂制造',
 			value: '101.720436',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1437,7 +1437,7 @@ export const RankingData = {
 			longitude: 106.840587,
 		},
 		{
-			country: '綦江银渤有限责任公司',
+			country: '银渤有限责任公司',
 			value: '101.82516',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1453,7 +1453,7 @@ export const RankingData = {
 			longitude: 106.839362,
 		},
 		{
-			country: '綦江新世纪建材有限公司',
+			country: '新世纪建材有限公司',
 			value: '102.83986',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1469,7 +1469,7 @@ export const RankingData = {
 			longitude: 106.493566,
 		},
 		{
-			country: '重庆锦旗碳素有限公司',
+			country: '锦旗碳素有限公司',
 			value: '107.41962',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1477,7 +1477,7 @@ export const RankingData = {
 			longitude: 106.571853,
 		},
 		{
-			country: '重庆旗能电铝有限公司',
+			country: '旗能电铝有限公司',
 			value: '107.51279',
 			level: '轻度污染',
 			mtime: '2023030300',
@@ -1493,7 +1493,7 @@ export const RankingData = {
 			longitude: 106.593773,
 		},
 		{
-			country: '重庆业臻建材有限公司',
+			country: '业臻建材有限公司',
 			value: '108.369446',
 			level: '轻度污染',
 			mtime: '2023030300',

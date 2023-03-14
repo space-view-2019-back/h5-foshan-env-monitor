@@ -58,8 +58,8 @@
 					<div>
 						<Button type="watch" align="left" @click="showInfo" :disabled="true">监测点</Button>
 					</div>
-					<div class="prohibit">
-						<Button class="prohibit">河长排名</Button>
+					<div >
+						<Button :disabled="true">河长排名</Button>
 					</div>
 				</div>
 			</FunctionBox>

@@ -27,7 +27,6 @@ const props = withDefaults(defineProps<PropsType>(), {
 	cursor: pointer;
 	user-select: none;
 	font-size: 12px;
-	border: 1px solid red;
 
 	.check {
 		display: inline-block;

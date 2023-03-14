@@ -151,10 +151,16 @@ onMounted(() => {
 			}
 		}
 	}
+
+	.substance {
+		height: 255px;
+	}
+
 	.total-gep {
 		height: 60px;
 		.function-box {
-			background-image: url(@/assets/images/atmosphere-small.png);
+			padding-top: 15px;
+			background-image: url(@/assets/ecology/min-border.png);
 		}
 	}
 	.adjust {

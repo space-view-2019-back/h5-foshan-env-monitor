@@ -13,7 +13,7 @@ const GEP = gepStore()
 	position: fixed;
 	display: flex;
 	align-items: center;
-	bottom: 52px;
+	bottom: 22px;
 	right: 50px;
 	width: 340px;
 	height: 31px;

@@ -20,6 +20,7 @@
 		"cesium": "^1.103.0",
 		"echarts": "^5.4.0",
 		"file-saver": "^2.0.5",
+		"gcoord": "^1.0.5",
 		"gif-encoder-2": "^1.0.5",
 		"js-base64": "^3.7.2",
 		"mersenne-twister": "1.1.0",

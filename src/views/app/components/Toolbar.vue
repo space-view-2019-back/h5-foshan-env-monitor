@@ -6,7 +6,7 @@
 					class="switch"
 					v-for="node in layerNods.keyObjectLayers.value"
 					:key="node.id"
-					:class="{ prohibit: true }"
+					:class="{ prohibit: node.disabled }"
 				>
 					<SystemCheckBox
 						:active="node.active"
@@ -51,8 +51,12 @@
 		<div class="location">
 			<FunctionBox align="center" type="medium">
 				<Button :active="store.mapType == 0" @click="setLocation(0)"> 相对值 </Button>
-				<Button :active="store.mapType == 1" @click="setLocation(1)"> 绝对值 </Button>
-				<Button :active="store.mapType == 2" @click="setLocation(2)"> 热点网格 </Button>
+				<Button :disabled="true" :active="store.mapType == 1" @click="setLocation(1)">
+					绝对值
+				</Button>
+				<Button :disabled="true" :active="store.mapType == 2" @click="setLocation(2)">
+					热点网格
+				</Button>
 			</FunctionBox>
 		</div>
 

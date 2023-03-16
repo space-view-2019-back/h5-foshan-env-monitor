@@ -5,12 +5,13 @@
 			<div class="pop">
 				<div class="content" v-show="popContentVisible">
 					<span>所属范围：{{ changedRangeInfo.street }}</span>
-					<span
+					<!-- <span
 						>变化描述：从<span class="span-from-to">{{ changedRangeInfo.from }}</span
 						>到<span class="span-from-to">{{ changedRangeInfo.to }}</span></span
-					>
+					> -->
+					<span>变化类型：{{ changedRangeInfo.type }}</span>
 					<span>变化面积：{{ changedRangeInfo.area }}</span>
-					<span>时间范围：{{ changedRangeInfo.timeRange }}</span>
+					<!-- <span>时间范围：{{ changedRangeInfo.timeRange }}</span> -->
 				</div>
 				<div class="close" @click="layerTipVisibility = false">×</div>
 				<div class="loading" v-show="!popContentVisible">加载中……</div>
@@ -31,12 +32,13 @@ import { MapLayersStore } from '@/store/modules/MapLayers'
 import { reactive } from 'vue'
 import { Layer } from 'ol/layer'
 import { swipeStroe } from '@/store/modules/swipeOption'
-import { Point } from 'ol/geom'
+import { MultiPolygon, Point } from 'ol/geom'
 import Service from '@/service'
 import { GeoJSON } from 'ol/format'
 import VectorLayer from 'ol/layer/Vector'
 import VectorSource from 'ol/source/Vector'
 import { Fill, Stroke, Style } from 'ol/style'
+import { getArea } from 'ol/sphere'
 
 const layersStore = MapLayersStore()
 const clockSotre = timeStore()
@@ -51,6 +53,7 @@ let changedRangeInfo = reactive({
 	to: '',
 	timeRange: '',
 	area: '',
+	type: '',
 })
 
 async function initMap() {
@@ -66,18 +69,23 @@ async function initMap() {
 	// await MapUtility.instance().addShade()
 	// await MapUtility.instance().addChangedRes()
 	// Bus.$emit('loadEnvLayers')
-	addChangesLayer('/buildingadded.json', 'red')
-	addChangesLayer('/buildingremoved.json', 'rgb(232,86,174)')
-	addChangesLayer('/trafficuse.json', 'rgb(80,93,208)')
+	addChangesLayer()
 	const layerFilter = (layer: any) => {
 		return layer.get('name') == 'change' || layer.get('name') == 'picture'
 	}
 	map?.on('pointermove', (e) => {
 		const hit = map?.hasFeatureAtPixel(e.pixel, {
-			layerFilter,
+			layerFilter: changesLayerFilter,
 		})
 		map!.getTargetElement().style.cursor = hit ? 'pointer' : ''
 	})
+	const changesLayerFilter = (layer: any) => {
+		return (
+			changesLayerList.findIndex((p) => {
+				return p.name === layer.get('name')
+			}) > -1
+		)
+	}
 	function getFilter(layerName: string) {
 		const clickLayerFilter = (layer: any) => {
 			return layer.get('name') == layerName
@@ -109,20 +117,27 @@ async function initMap() {
 		//实拍数据未勾选时，拾取变化检测对象，并弹出冒泡
 		else {
 			const hit = map?.hasFeatureAtPixel(e.pixel, {
-				layerFilter: getFilter('change'),
+				layerFilter: changesLayerFilter,
 			})
 			if (hit) {
-				const features = map?.getFeaturesAtPixel(e.pixel, {
-					hitTolerance: 1,
-					layerFilter: getFilter('change'),
+				map?.forEachFeatureAtPixel(e.pixel, (fet, layer) => {
+					if (
+						changesLayerList.findIndex((p) => {
+							return p.name === layer.get('name')
+						}) > -1
+					) {
+						changedRangeInfo.type = layer.get('nameCN')
+						const geo = (fet.getGeometry() as MultiPolygon)
+							.clone()
+							.transform('EPSG:4326', 'EPSG:3857')
+						changedRangeInfo.area =
+							getArea(geo, {
+								projection: 'EPSG:3857',
+							}) + '㎡'
+						changedRangeInfo.timeRange = fet.get('ZQ')
+						showLayerTip(map?.getCoordinateFromPixel(e.pixel)!)
+					}
 				})
-				const fet = features![0]
-				changedRangeInfo.street = fet.get('SSZJ')
-				changedRangeInfo.from = fet.get('BHX')
-				changedRangeInfo.to = fet.get('BHH')
-				changedRangeInfo.area = fet.get('MJ') + '㎡'
-				changedRangeInfo.timeRange = fet.get('ZQ')
-				showLayerTip(map?.getCoordinateFromPixel(e.pixel)!)
 			} else {
 				layerTipVisibility.value = false
 			}
@@ -130,6 +145,26 @@ async function initMap() {
 	})
 }
 
+const changesLayerList = [
+	{
+		name: 'added',
+		nameCN: '新建房屋用地',
+		url: '/buildingadded.json',
+		color: 'red',
+	},
+	{
+		name: 'removed',
+		nameCN: '拆除房屋用地',
+		url: '/buildingremoved.json',
+		color: 'rgb(232,86,174)',
+	},
+	{
+		name: 'traffic',
+		nameCN: '交通建设',
+		url: '/trafficuse.json',
+		color: 'rgb(80,93,208)',
+	},
+]
 const layerTipVisibility = ref(false)
 let layerTip: Overlay
 function showLayerTip(position: Coordinate) {
@@ -151,16 +186,16 @@ function showLayerTip(position: Coordinate) {
 		map?.addOverlay(layerTip)
 	}
 }
-const addChangesLayer = (url: string, color: string) => {
-	Service.get({
-		baseURL: '',
-		url,
-	}).then((res) => {
-		// console.log(res)
-		const features = new GeoJSON().readFeatures(res.data)
-		// console.log(features)
-		map?.addLayer(
-			new VectorLayer({
+const addChangesLayer = () => {
+	changesLayerList.forEach((element) => {
+		Service.get({
+			baseURL: '',
+			url: element.url,
+		}).then((res) => {
+			// console.log(res)
+			const features = new GeoJSON().readFeatures(res.data)
+			// console.log(features)
+			const layer = new VectorLayer({
 				source: new VectorSource({
 					features,
 				}),
@@ -169,12 +204,15 @@ const addChangesLayer = (url: string, color: string) => {
 						color: 'transparent',
 					}),
 					stroke: new Stroke({
-						color,
+						color: element.color,
 						width: 2,
 					}),
 				}),
 			})
-		)
+			layer.set('name', element.name)
+			layer.set('nameCN', element.nameCN)
+			map?.addLayer(layer)
+		})
 	})
 }
 onMounted(initMap)

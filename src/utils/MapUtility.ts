@@ -169,6 +169,7 @@ export default class MapUtility {
 				source: new XYZ({
 					url: '/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
 				}),
+				preload: Infinity,
 			})
 		)
 		this.addWmsLayer({
@@ -196,6 +197,7 @@ export default class MapUtility {
 					STYLES: option.styles,
 					tiled: true,
 					SRS: 'EPSG:4326',
+					VERSION: '1.1.1',
 				},
 				crossOrigin: 'anonymous',
 			}),

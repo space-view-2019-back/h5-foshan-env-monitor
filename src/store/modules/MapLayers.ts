@@ -45,6 +45,7 @@ const KeyObjectLayers: LayerNode[] = [
 		key: 'ParkArea',
 		name: '工业园区',
 		active: false,
+		disabled: true,
 	},
 	{
 		id: 1,
@@ -57,6 +58,7 @@ const KeyObjectLayers: LayerNode[] = [
 		key: 'WindField',
 		name: '气象风场',
 		active: false,
+		disabled: true,
 	},
 ]
 
@@ -121,6 +123,7 @@ const FuncLayers: LayerNode[] = [
 		key: 'waterHotMap',
 		name: '水质热力图',
 		active: false,
+		disabled: true,
 	},
 	{
 		id: 1,
@@ -133,6 +136,7 @@ const FuncLayers: LayerNode[] = [
 		key: 'region',
 		name: '街镇区划',
 		active: false,
+		disabled: true,
 	},
 ]
 const WaterLayers: LayerNode[] = [
@@ -263,7 +267,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 						// MapUtility.instance().MapControl?.removeLayer(toRaw(lyer.layer))
 						// lyer.layer.setVisible(false)
 					}
-					const config: any = this.ConstructRequestConfig(lyer)
+					// const config: any = this.ConstructRequestConfig(lyer)
 					let success = true
 					// await Service.post(config).then((res) => {
 					// try {
@@ -271,9 +275,9 @@ export const MapLayersStore = defineStore('mapLayer', {
 					// const options = this.ConstructOptions(lyer.layerType!, info)
 					const options = this.getOptions(lyer)
 					if (this.is3d) {
-						lyer.layer = CesiumMapUtil.instance().addWmsLayer(options)
+						lyer.layer = CesiumMapUtil.instance().addWmsLayer(options!, 1)
 					} else {
-						lyer.layer = MapUtility.instance().addWmsLayer(options)
+						lyer.layer = MapUtility.instance().addWmsLayer(options!)
 					}
 					// lyer.collectTime = new Date(info.time)
 					// if (!clockStore.isPlay && this.mapType < 2) {
@@ -357,12 +361,15 @@ export const MapLayersStore = defineStore('mapLayer', {
 			}
 			return false
 		},
-		getOptions(lyer: LayerNode, dateTime: Date) {
+		getOptions(lyer: LayerNode) {
 			const prefix = 'w440600:'
 			switch (lyer.layerType) {
 				case 0:
 					if (this.mapType == 2) {
-						return {}
+						return {
+							host: '',
+							layerName: '',
+						}
 					} else {
 						const layername = prefix + 'H_440600_' + this.getCurrentTime_UTC() + '_' + lyer.key
 						return {
@@ -491,12 +498,20 @@ export const MapLayersStore = defineStore('mapLayer', {
 						if (key === 'WindField') {
 							layers[i].layer = await MapUtility.instance().loadWindLayer(this.getCurrentTime_UTC())
 						} else if (key === 'CIA') {
-							layers[i].layer = MapUtility.instance().addAmap_Cia_Roadnet()
+							if (this.is3d) {
+								layers[i].layer = CesiumMapUtil.instance().addAmap_Cia_Roadnet()
+							} else {
+								layers[i].layer = MapUtility.instance().addAmap_Cia_Roadnet()
+							}
 						} else if (key === 'ParkArea') {
 							layers[i].layer = await MapUtility.instance().addParkArea()
 						}
 					}
-					layers[i].layer?.setVisible(checked)
+					if (layers[i].layer instanceof ImageryLayer) {
+						layers[i].layer.show = checked
+					} else {
+						layers[i].layer?.setVisible(checked)
+					}
 				}
 			}
 		},

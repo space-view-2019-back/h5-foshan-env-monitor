@@ -17,6 +17,7 @@ specifiers:
   cross-env: ^7.0.3
   echarts: ^5.4.0
   file-saver: ^2.0.5
+  gcoord: ^1.0.5
   gif-encoder-2: ^1.0.5
   js-base64: ^3.7.2
   mersenne-twister: 1.1.0
@@ -56,6 +57,7 @@ dependencies:
   cesium: 1.103.0
   echarts: 5.4.1
   file-saver: 2.0.5
+  gcoord: 1.0.5
   gif-encoder-2: 1.0.5
   js-base64: 3.7.4
   mersenne-twister: 1.1.0
@@ -1816,6 +1818,11 @@ packages:
     engines: {node: '>= 4.0.0'}
     dependencies:
       globule: 1.3.4
+    dev: false
+
+  /gcoord/1.0.5:
+    resolution: {integrity: sha512-IJjyWd7Q57K36SzoEAZ5LEnhFVXVR3996WJp/3NlleXVBzb/GcORfNhCw8JuZPvSGloHgG0yhPFK4Aqf0t/ohg==}
+    engines: {node: '>=16.11.0'}
     dev: false
 
   /geotiff/2.0.4:

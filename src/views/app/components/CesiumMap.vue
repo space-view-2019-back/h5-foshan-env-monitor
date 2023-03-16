@@ -3,7 +3,6 @@
 </template>
 <script lang="ts" setup>
 import CesiumMapUtil from '@/utils/CesiumUtil'
-import * as Cesium from 'cesium'
 import 'cesium/Build/Cesium/Widgets/widgets.css'
 import { onMounted } from 'vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'

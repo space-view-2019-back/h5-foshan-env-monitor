@@ -1,6 +1,7 @@
 import * as Cesium from 'cesium'
 import Service from '../service'
 import { wmsHost as host } from '@/service/request/config'
+import { GaoDeImageryProvider } from './GaodeTileProvider'
 
 export default class CesiumMapUtil {
 	static m_util
@@ -12,6 +13,10 @@ export default class CesiumMapUtil {
 		return this.m_util
 	}
 	public Init(containerId: string) {
+		const arcgis = new Cesium.UrlTemplateImageryProvider({
+			// url: 'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png',
+			url: '/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
+		})
 		const viewer = new Cesium.Viewer('map-container', {
 			baseLayerPicker: false,
 			fullscreenButton: false,
@@ -23,6 +28,7 @@ export default class CesiumMapUtil {
 			animation: false,
 			infoBox: false,
 			// terrainProvider: Cesium.createWorldTerrain(),
+			// imageryProvider: arcgis,
 		})
 		// 去除logo
 		//@ts-ignore
@@ -36,8 +42,13 @@ export default class CesiumMapUtil {
 			duration: 0,
 		})
 		this.viewer = viewer
+		this.addWmsLayer({
+			host,
+			layerName: 'Base_foshan_202205',
+			styles: '',
+		})
 	}
-	public addWmsLayer(option: AddLayerOptions) {
+	public addWmsLayer(option: AddLayerOptions, layerIndex?: number) {
 		const wmsProvider = new Cesium.WebMapServiceImageryProvider({
 			url: option.host,
 			layers: option.layerName,
@@ -50,7 +61,11 @@ export default class CesiumMapUtil {
 				TRANSPARENT: true,
 			},
 		})
-		return this.viewer?.imageryLayers.addImageryProvider(wmsProvider)
+		const index = layerIndex == undefined ? 0 : layerIndex
+		return this.viewer?.imageryLayers.addImageryProvider(
+			wmsProvider,
+			this.viewer.imageryLayers.length - index
+		)
 	}
 
 	public addXyzLayer(url: string) {
@@ -77,5 +92,12 @@ export default class CesiumMapUtil {
 			styles: '',
 			format: 'png',
 		})
+	}
+
+	public addAmap_Cia_Roadnet() {
+		return this.viewer?.imageryLayers.addImageryProvider(
+			new GaoDeImageryProvider(),
+			this.viewer.imageryLayers.length - 2
+		)
 	}
 }

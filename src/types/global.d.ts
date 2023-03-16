@@ -136,14 +136,6 @@ declare global {
 		value: string
 		layer?: Layer
 	}
-
-	// declare interface Window {
-	// 	// Global vue app instance
-	// 	// __APP__: App<Element>;
-	// 	Cesium: typeof Cesium
-	// 	CESIUM_BASE_URL: string
-	// }
-	// window.Cesium = Cesium
 }
 
 declare module 'vue' {

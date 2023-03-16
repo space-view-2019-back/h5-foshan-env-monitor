@@ -872,6 +872,24 @@ export const ParameterIndexData = [
 export const RankingData = {
 	街镇: [
 		{
+			country: '三水区',
+			city: '佛山市',
+			value: '101.12',
+			level: '轻度污染',
+			mtime: '2023-03-02 11:00:00',
+			latitude: 0,
+			longitude: 0,
+			index: {
+				AQI: '53.99',
+				'PM2.5': '39.92',
+				PM10: '53.15',
+				SO2: '6.36',
+				NO2: '27.21',
+				CO: '0.77',
+				O3: '74.65',
+			},
+		},
+		{
 			country: '南海区',
 			city: '佛山市',
 			value: '101.12',
@@ -925,24 +943,7 @@ export const RankingData = {
 				O3: '84.13',
 			},
 		},
-		{
-			country: '三水区',
-			city: '佛山市',
-			value: '101.12',
-			level: '轻度污染',
-			mtime: '2023-03-02 11:00:00',
-			latitude: 0,
-			longitude: 0,
-			index: {
-				AQI: '53.99',
-				'PM2.5': '39.92',
-				PM10: '53.15',
-				SO2: '6.36',
-				NO2: '27.21',
-				CO: '0.77',
-				O3: '74.65',
-			},
-		},
+
 		{
 			country: '顺德区',
 			city: '佛山市',

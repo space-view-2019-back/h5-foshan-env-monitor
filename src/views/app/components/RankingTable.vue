@@ -26,8 +26,9 @@
 			field="country"
 			:title="getTitle()"
 			show-overflow
+			
 		>
-			<template #default="{ row }">
+			<template #default="{ row }" >
 				<span class="btn" quaternary @click="flyToStreet(row.country)"> {{ row.country }} </span>
 			</template>
 		</vxe-column>

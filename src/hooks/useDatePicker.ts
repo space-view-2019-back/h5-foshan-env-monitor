@@ -7,8 +7,6 @@ export const useDataPicker = () => {
 
 	return () => {
 		try {
-      console.log('来了');
-      
 			clearTimeout(timer.value)
 			timer.value = setTimeout(() => {
 				document.querySelectorAll('.n-date-panel-month__month-year').forEach((node) => {

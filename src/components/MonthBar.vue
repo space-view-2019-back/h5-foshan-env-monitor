@@ -121,7 +121,7 @@ const hideDom = () => {
 
 // 获取目前每个节点有多大
 const getItemWidth = () => {
-	itemWidth.value = document.querySelector('.item')?.getBoundingClientRect().width || 0
+	itemWidth.value = document.querySelector('.item-0')?.getBoundingClientRect().width || 0
 	if (!itemWidth.value) {
 		setTimeout(() => {
 			getItemWidth()
@@ -165,6 +165,10 @@ onMounted(() => {
 	hideDom()
 	getItemWidth()
 	toTarget()
+
+	setTimeout(() => {
+		console.log(itemWidth.value)
+	}, 1000)
 })
 </script>
 

@@ -199,7 +199,7 @@ export default class MapUtility {
 					SRS: 'EPSG:4326',
 					VERSION: '1.1.1',
 				},
-				crossOrigin: 'anonymous',
+				// crossOrigin: 'anonymous',
 			}),
 			preload: Infinity,
 			extent: option.extent,

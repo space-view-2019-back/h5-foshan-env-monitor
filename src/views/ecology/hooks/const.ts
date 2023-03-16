@@ -4403,6 +4403,18 @@ export const changeDetail = {
 
 export const timeList = [
 	{
+		id: '1593071005201154051',
+		type: 3,
+		label: '2016年11月-12月',
+		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu2016/tiles/{z}/{x}/{y}.png',
+	},
+	{
+		id: '1593071005201154052',
+		type: 3,
+		label: '2019年12月',
+		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu2019/tiles/{z}/{x}/{y}.png',
+	},
+	{
 		label: '2021年5月',
 		layerName: 'Base_foshan_202105',
 	},
@@ -4410,16 +4422,24 @@ export const timeList = [
 		label: '2022年5月',
 		layerName: 'Base_foshan_202205',
 	},
-	// {
-	// 	id: '1593071005201154051',
-	// 	type: 3,
-	// 	label: '2016年11月-12月',
-	// 	url: 'https://tiles.qxsjcloud.com/services/nanhaiqu2016/tiles/{z}/{x}/{y}.png',
-	// },
-	// {
-	// 	id: '1593071005201154052',
-	// 	type: 3,
-	// 	label: '2019年12月',
-	// 	url: 'https://tiles.qxsjcloud.com/services/nanhaiqu2019/tiles/{z}/{x}/{y}.png',
-	// },
+]
+export const changesLayerList = [
+	{
+		name: 'added',
+		nameCN: '新建房屋用地',
+		url: 'buildingadded',
+		color: 'red',
+	},
+	{
+		name: 'removed',
+		nameCN: '拆除房屋用地',
+		url: 'buildingremoved',
+		color: 'rgb(232,86,174)',
+	},
+	{
+		name: 'traffic',
+		nameCN: '交通建设',
+		url: 'trafficuse',
+		color: 'rgb(80,93,208)',
+	},
 ]

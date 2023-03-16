@@ -2,19 +2,24 @@
 	<div class="tool-bar">
 		<div class="siteType s-width">
 			<FunctionBox>
-				<SystemCheckBox
+				<div
+					class="switch"
 					v-for="node in siteType"
 					:key="node.label"
-					:active="node.value"
-					@click="
-						() => {
-							checkLayer(node, !node.value)
-							node.value = !node.value
-						}
-					"
+					:class="{ prohibit: node.prohibit }"
 				>
-					<span class="f11 textLen"> {{ node.label }}</span>
-				</SystemCheckBox>
+					<SystemCheckBox
+						:active="node.value"
+						@click="
+							() => {
+								checkLayer(node, !node.value)
+								node.value = !node.value
+							}
+						"
+					>
+						<span class="f11 textLen"> {{ node.label }}</span>
+					</SystemCheckBox>
+				</div>
 			</FunctionBox>
 		</div>
 		<div class="data-type s-width">
@@ -85,20 +90,36 @@
 			<span>新建房屋用地</span>
 		</div>
 	</div>
+	<div class="change-select">
+		<div class="font">
+			<div style="width: 50px">图斑：</div>
+		</div>
+		<n-select
+			v-model:value="selectedChange"
+			:options="changesOptions"
+			@update:value="changeUpdate"
+		/>
+	</div>
 </template>
 
 <script setup lang="ts">
-import { ref, onUnmounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import Button from '@/components/Button.vue'
 import FunctionBox from '@/components/FunctionBox.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
 import { ecologyStore } from '@/store/modules/ecology'
 import MapUtility from '@/utils/MapUtility'
 import Bus from '@/utils/eventbus'
-import { Icon, Style } from 'ol/style'
+import { Fill, Icon, Stroke, Style } from 'ol/style'
 import waterIcon from '@/assets/imagesWater/map-water.png'
 import airIcon from '@/assets/imagesWater/map-air.png'
 import SystemCheckBox from '@/components/SystemCheckBox.vue'
+import { NSelect } from 'naive-ui'
+import { changesLayerList } from '@/views/ecology/hooks/const'
+import Service from '@/service'
+import { GeoJSON } from 'ol/format'
+import VectorLayer from 'ol/layer/Vector'
+import VectorSource from 'ol/source/Vector'
 
 const ecology = ecologyStore()
 const layersStore = MapLayersStore()
@@ -109,11 +130,13 @@ const siteType = ref([
 		value: true,
 		layer: null as any,
 		regionLayer: null as any,
+		prohibit: true,
 	},
 	{
 		label: '空气站',
 		value: true,
 		layer: null,
+		prohibit: true,
 	},
 	{
 		label: '影像注记',
@@ -124,6 +147,7 @@ const siteType = ref([
 		label: '饮用水保护地',
 		value: true,
 		layer: null,
+		prohibit: true,
 	},
 ])
 
@@ -159,7 +183,7 @@ const checkDataLayer = (node: any, checked: boolean) => {
 	}
 }
 // onMounted(loadLayers)
-Bus.$on('loadEnvLayers', loadLayers)
+// Bus.$on('loadEnvLayers', loadLayers)
 async function loadLayers() {
 	const style1 = new Style({
 		image: new Icon({
@@ -197,9 +221,77 @@ async function loadLayers() {
 		}
 	}
 }
-onUnmounted(() => {
-	Bus.$off('loadEnvLayers')
+onMounted(() => {
+	// Bus.$off('loadEnvLayers')
+	changeUpdate('21_22', changesOptions[2])
 })
+interface option {
+	label: string
+	value: string
+	layers?: any
+	configList?: any
+}
+const selectedChange = ref('21_22')
+const changesOptions: option[] = [
+	{
+		label: '2016年-2019年',
+		value: '16_19',
+		layers: [],
+		// configList: changesLayerList,
+	},
+	{
+		label: '2019年-2021年',
+		value: '19_21',
+		layers: [],
+		// configList: changesLayerList,
+	},
+	{
+		label: '2021年-2022年',
+		value: '21_22',
+		layers: [],
+		// configList: changesLayerList,
+	},
+]
+const changeUpdate = (value, option) => {
+	console.log('Selected value changed!!!!!!!!!!==========')
+
+	changesOptions.forEach((element) => {
+		element.layers.forEach((layer) => {
+			layer.setVisible(false)
+		})
+	})
+	if (!option.layers.length) {
+		// option.layer = MapUtility.
+		changesLayerList.forEach((element) => {
+			Service.get({
+				baseURL: '',
+				url: `/changes/${element.url}${option.value}.json`,
+			}).then((res) => {
+				// console.log(res)
+				const features = new GeoJSON().readFeatures(res.data)
+				// console.log(features)
+				const layer = new VectorLayer({
+					source: new VectorSource({
+						features,
+					}),
+					style: new Style({
+						fill: new Fill({
+							color: 'transparent',
+						}),
+						stroke: new Stroke({
+							color: element.color,
+							width: 2,
+						}),
+					}),
+				})
+				layer.set('name', element.name)
+				layer.set('nameCN', element.nameCN)
+				MapUtility.instance().MapControl?.addLayer(layer)
+				option.layers.push(layer)
+			})
+		})
+	}
+}
 </script>
 
 <style lang="scss" scoped>
@@ -377,6 +469,20 @@ onUnmounted(() => {
 		.light-blue {
 			background-color: rgb(80, 93, 208);
 		}
+	}
+}
+.change-select {
+	position: absolute;
+	color: white;
+	font-size: 1.2rem;
+	right: 270px;
+	bottom: 70px;
+	display: flex;
+	background-color: rgba(16, 87, 173, 0.647);
+	width: 300px;
+	.font {
+		width: 100px;
+		margin: auto 0 auto 20px;
 	}
 }
 </style>

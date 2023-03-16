@@ -96,6 +96,11 @@ const ItemClick = (item: any) => {
 	GEP.setCurrentType(item)
 }
 const removeAll = () => {
+	if (GEP.totalGep.layer) {
+		const layer = toRaw(GEP.totalGep.layer)
+		MapUtility.instance().MapControl?.removeLayer(layer)
+		GEP.totalGep.layer = null
+	}
 	removeLayer(GEP.adjustBtns)
 	removeLayer(GEP.cultureBtns)
 	removeLayer(GEP.substanceBtns)

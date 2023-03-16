@@ -14,5 +14,5 @@ const ws = 'ws://10.67.206.5:8231/socket/message'
 // const ws = 'ws://116.205.233.38:7031/socket/message'
 
 //创智佛山项目wms服务地址
-const wmsHost = '/geoserver/w440600/wms?'
+const wmsHost = 'http://124.70.208.204/geoserver/w440600/wms?'
 export { BASE_URL, TIME_OUT, ws, wmsHost }

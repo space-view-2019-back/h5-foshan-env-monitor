@@ -39,6 +39,7 @@ import VectorLayer from 'ol/layer/Vector'
 import VectorSource from 'ol/source/Vector'
 import { Fill, Stroke, Style } from 'ol/style'
 import { getArea } from 'ol/sphere'
+import { changesLayerList } from '@/views/ecology/hooks/const'
 
 const layersStore = MapLayersStore()
 const clockSotre = timeStore()
@@ -69,7 +70,7 @@ async function initMap() {
 	// await MapUtility.instance().addShade()
 	// await MapUtility.instance().addChangedRes()
 	// Bus.$emit('loadEnvLayers')
-	addChangesLayer()
+	// addChangesLayer()
 	const layerFilter = (layer: any) => {
 		return layer.get('name') == 'change' || layer.get('name') == 'picture'
 	}
@@ -126,15 +127,10 @@ async function initMap() {
 							return p.name === layer.get('name')
 						}) > -1
 					) {
+						changedRangeInfo.street = fet.get('SSZJ')
 						changedRangeInfo.type = layer.get('nameCN')
-						const geo = (fet.getGeometry() as MultiPolygon)
-							.clone()
-							.transform('EPSG:4326', 'EPSG:3857')
-						changedRangeInfo.area =
-							getArea(geo, {
-								projection: 'EPSG:3857',
-							}) + '㎡'
-						changedRangeInfo.timeRange = fet.get('ZQ')
+						changedRangeInfo.area = fet.get('Area') + '㎡'
+						// changedRangeInfo.timeRange = fet.get('ZQ')
 						showLayerTip(map?.getCoordinateFromPixel(e.pixel)!)
 					}
 				})
@@ -145,26 +141,6 @@ async function initMap() {
 	})
 }
 
-const changesLayerList = [
-	{
-		name: 'added',
-		nameCN: '新建房屋用地',
-		url: '/buildingadded.json',
-		color: 'red',
-	},
-	{
-		name: 'removed',
-		nameCN: '拆除房屋用地',
-		url: '/buildingremoved.json',
-		color: 'rgb(232,86,174)',
-	},
-	{
-		name: 'traffic',
-		nameCN: '交通建设',
-		url: '/trafficuse.json',
-		color: 'rgb(80,93,208)',
-	},
-]
 const layerTipVisibility = ref(false)
 let layerTip: Overlay
 function showLayerTip(position: Coordinate) {

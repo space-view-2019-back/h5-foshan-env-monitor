@@ -168,7 +168,7 @@ export const indexData = [
 		name: 'AQI',
 		active: false,
 		layerType: 0,
-		value: '30.00',
+		value: '56.00',
 	},
 	{
 		id: 1,
@@ -176,7 +176,7 @@ export const indexData = [
 		name: 'PM2.5',
 		active: false,
 		layerType: 0,
-		value: '41.00',
+		value: '42.00',
 	},
 
 	{
@@ -185,7 +185,7 @@ export const indexData = [
 		name: 'PM10',
 		active: false,
 		layerType: 0,
-		value: '45.00',
+		value: '63.00',
 	},
 
 	{
@@ -194,7 +194,7 @@ export const indexData = [
 		name: 'SO2',
 		active: false,
 		layerType: 0,
-		value: '6.00',
+		value: '6.60',
 	},
 
 	{
@@ -203,7 +203,7 @@ export const indexData = [
 		name: 'NO2',
 		active: false,
 		layerType: 0,
-		value: '17.00',
+		value: '32.36',
 	},
 
 	{
@@ -212,7 +212,7 @@ export const indexData = [
 		name: 'CO',
 		active: false,
 		layerType: 0,
-		value: '0.74',
+		value: '0.76',
 	},
 	{
 		id: 6,
@@ -220,7 +220,7 @@ export const indexData = [
 		name: 'O3',
 		active: false,
 		layerType: 0,
-		value: '83.00',
+		value: '80.00',
 	},
 ]
 
@@ -872,6 +872,24 @@ export const ParameterIndexData = [
 export const RankingData = {
 	街镇: [
 		{
+			country: '三水区',
+			city: '佛山市',
+			value: '101.12',
+			level: '轻度污染',
+			mtime: '2023-03-02 11:00:00',
+			latitude: 0,
+			longitude: 0,
+			index: {
+				AQI: '53.99',
+				'PM2.5': '39.92',
+				PM10: '53.15',
+				SO2: '6.36',
+				NO2: '27.21',
+				CO: '0.77',
+				O3: '74.65',
+			},
+		},
+		{
 			country: '南海区',
 			city: '佛山市',
 			value: '101.12',
@@ -925,24 +943,7 @@ export const RankingData = {
 				O3: '84.13',
 			},
 		},
-		{
-			country: '三水区',
-			city: '佛山市',
-			value: '101.12',
-			level: '轻度污染',
-			mtime: '2023-03-02 11:00:00',
-			latitude: 0,
-			longitude: 0,
-			index: {
-				AQI: '53.99',
-				'PM2.5': '39.92',
-				PM10: '53.15',
-				SO2: '6.36',
-				NO2: '27.21',
-				CO: '0.77',
-				O3: '74.65',
-			},
-		},
+
 		{
 			country: '顺德区',
 			city: '佛山市',
@@ -969,7 +970,7 @@ export const RankingData = {
 			time: '2023-03-03 09:28:00',
 			aqiLevel: '轻度污染',
 			errorList: ['PM2.5'],
-			aqi: '109.0000',
+			aqi: '48.0000',
 			pm2_5: {
 				value: '82.0000',
 				iaqi: '108.7500',

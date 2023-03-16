@@ -26,8 +26,9 @@
 			field="country"
 			:title="getTitle()"
 			show-overflow
+			
 		>
-			<template #default="{ row }">
+			<template #default="{ row }" >
 				<span class="btn" quaternary @click="flyToStreet(row.country)"> {{ row.country }} </span>
 			</template>
 		</vxe-column>
@@ -59,6 +60,7 @@ import { MapLayersStore } from '@/store/modules/MapLayers'
 import MapUtility from '@/utils/MapUtility'
 import { useRankingTable } from '../hooks/index'
 import { airStore } from '@/store/modules/air'
+import { indexData } from '../hooks/const'
 
 const air = airStore()
 const layersStore = MapLayersStore()
@@ -108,9 +110,19 @@ const getValue = (row: any) => {
 	if (air.rankingType === '监测站') {
 		return getJCZValue(row)
 	}
-	console.log(row, layersStore.currentAirNode?.name, '111');
-	
-	return row.index[layersStore.currentAirNode?.name || 'api']
+	if (air.rankingType === '街镇') {
+		return row.index[layersStore.currentAirNode?.name || 'api']
+	}
+
+	// ---------------------------------------
+	const value = indexData.find((i) => i.name === layersStore.currentAirNode?.name)?.value || 1
+
+	// 假设要获取的数值为 num
+	const randomRange = value * 0.3 // 计算出数值的30%范围
+	const randomNum = Math.random() * randomRange * 2 - randomRange // 生成随机数
+	const result = (Number(value) + Number(randomNum)).toFixed(3) // 加上随机数得到最终结果
+
+	return result
 }
 
 // 获取监测站值

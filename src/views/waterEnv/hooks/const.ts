@@ -46,7 +46,7 @@ export const RankingData = {
 		{
 			country: '里水镇',
 			city: '佛山市',
-			value: '101.12',
+			value: '56.12',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -55,7 +55,7 @@ export const RankingData = {
 		{
 			country: '九江镇',
 			city: '佛山市',
-			value: '106.61',
+			value: '66.61',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -64,7 +64,7 @@ export const RankingData = {
 		{
 			country: '丹灶镇',
 			city: '佛山市',
-			value: '107.43',
+			value: '44.43',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -73,7 +73,7 @@ export const RankingData = {
 		{
 			country: '大沥镇',
 			city: '佛山市',
-			value: '119.36',
+			value: '46.36',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -82,7 +82,7 @@ export const RankingData = {
 		{
 			country: '狮山镇',
 			city: '佛山市',
-			value: '120.18',
+			value: '53.18',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -91,7 +91,7 @@ export const RankingData = {
 		{
 			country: '西樵镇',
 			city: '佛山市',
-			value: '120.54',
+			value: '43.54',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -100,7 +100,7 @@ export const RankingData = {
 		{
 			country: '陈村镇',
 			city: '佛山市',
-			value: '129.91',
+			value: '63.91',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -109,7 +109,7 @@ export const RankingData = {
 		{
 			country: '均安镇',
 			city: '佛山市',
-			value: '130.98',
+			value: '53.98',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -118,7 +118,7 @@ export const RankingData = {
 		{
 			country: '杏坛镇',
 			city: '佛山市',
-			value: '131.88',
+			value: '45.88',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -127,7 +127,7 @@ export const RankingData = {
 		{
 			country: '龙江镇',
 			city: '佛山市',
-			value: '134.32',
+			value: '52.32',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -136,7 +136,7 @@ export const RankingData = {
 		{
 			country: '乐从镇',
 			city: '佛山市',
-			value: '134.94',
+			value: '51.94',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -145,7 +145,7 @@ export const RankingData = {
 		{
 			country: '北滘镇',
 			city: '佛山市',
-			value: '140.9',
+			value: '43.9',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -154,7 +154,7 @@ export const RankingData = {
 		{
 			country: '芦苞镇',
 			city: '佛山市',
-			value: '141.1',
+			value: '37.1',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -163,7 +163,7 @@ export const RankingData = {
 		{
 			country: '大塘镇',
 			city: '佛山市',
-			value: '142.0',
+			value: '47.0',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -172,7 +172,7 @@ export const RankingData = {
 		{
 			country: '乐平镇',
 			city: '佛山市',
-			value: '142.08',
+			value: '48.08',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -181,7 +181,7 @@ export const RankingData = {
 		{
 			country: '白坭镇',
 			city: '佛山市',
-			value: '142.36',
+			value: '58.36',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -190,7 +190,7 @@ export const RankingData = {
 		{
 			country: '南庄镇',
 			city: '佛山市',
-			value: '143.33',
+			value: '57.33',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -199,7 +199,7 @@ export const RankingData = {
 		{
 			country: '杨和镇',
 			city: '佛山市',
-			value: '145.04',
+			value: '56.04',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -208,7 +208,7 @@ export const RankingData = {
 		{
 			country: '更合镇',
 			city: '佛山市',
-			value: '145.32',
+			value: '47.32',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -217,7 +217,7 @@ export const RankingData = {
 		{
 			country: '明城镇',
 			city: '佛山市',
-			value: '145.41',
+			value: '40.41',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -226,7 +226,7 @@ export const RankingData = {
 		{
 			country: '西樵镇',
 			city: '佛山市',
-			value: '145.66',
+			value: '51.66',
 			level: '轻度污染',
 			mtime: '2023-03-02 11:00:00',
 			latitude: 0,
@@ -611,7 +611,7 @@ export const RankingData = {
 	重点企业排名: [
 		{
 			country: '安稳电厂',
-			value: '96.29737',
+			value: '47.29737',
 			level: '良',
 			mtime: '2023030300',
 			latitude: 28.641466,
@@ -619,7 +619,7 @@ export const RankingData = {
 		},
 		{
 			country: '地吉建材',
-			value: '98.33692',
+			value: '55.33692',
 			level: '良',
 			mtime: '2023030300',
 			latitude: 29.030352,
@@ -627,7 +627,7 @@ export const RankingData = {
 		},
 		{
 			country: '鼎程达建材有限公司',
-			value: '101.50828',
+			value: '59.50828',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.015617,
@@ -635,7 +635,7 @@ export const RankingData = {
 		},
 		{
 			country: '磊矿建材和旭冠建材',
-			value: '101.59928',
+			value: '48.59928',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.012381,
@@ -643,7 +643,7 @@ export const RankingData = {
 		},
 		{
 			country: '鸿鹄建材有限公司',
-			value: '101.59928',
+			value: '51.59928',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.012271,
@@ -651,7 +651,7 @@ export const RankingData = {
 		},
 		{
 			country: '汉盾防火材料有限公司',
-			value: '101.67646',
+			value: '54.67646',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.018386,
@@ -659,7 +659,7 @@ export const RankingData = {
 		},
 		{
 			country: '西南水泥有限公司',
-			value: '101.717125',
+			value: '55.717125',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 28.980414,
@@ -667,7 +667,7 @@ export const RankingData = {
 		},
 		{
 			country: '德昂制造',
-			value: '101.720436',
+			value: '43.720436',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.031292,
@@ -675,7 +675,7 @@ export const RankingData = {
 		},
 		{
 			country: '银渤有限责任公司',
-			value: '101.82516',
+			value: '57.82516',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 28.99612,
@@ -683,7 +683,7 @@ export const RankingData = {
 		},
 		{
 			country: '金泰新型防水材料有限公司',
-			value: '101.83968',
+			value: '53.83968',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.026693,
@@ -691,7 +691,7 @@ export const RankingData = {
 		},
 		{
 			country: '新世纪建材有限公司',
-			value: '102.83986',
+			value: '52.83986',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 28.999991,
@@ -699,7 +699,7 @@ export const RankingData = {
 		},
 		{
 			country: '佛山市新望建材有限公司',
-			value: '102.94958',
+			value: '51.94958',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 28.99541,
@@ -707,7 +707,7 @@ export const RankingData = {
 		},
 		{
 			country: '锦旗碳素有限公司',
-			value: '107.41962',
+			value: '51.41962',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.01702,
@@ -715,7 +715,7 @@ export const RankingData = {
 		},
 		{
 			country: '旗能电铝有限公司',
-			value: '107.51279',
+			value: '50.51279',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.00988,
@@ -723,7 +723,7 @@ export const RankingData = {
 		},
 		{
 			country: '佛山市连城建材有限公司',
-			value: '108.2805',
+			value: '49.2805',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.023543,
@@ -731,7 +731,7 @@ export const RankingData = {
 		},
 		{
 			country: '业臻建材有限公司',
-			value: '108.369446',
+			value: '48.369446',
 			level: '轻度污染',
 			mtime: '2023030300',
 			latitude: 29.051753,

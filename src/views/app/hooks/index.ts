@@ -312,6 +312,9 @@ export const useRankingTable = (loading: Ref) => {
 			id: index + 1,
 		}))
 
+		console.log(data.value);
+		
+
 		loading.value = false
 	}
 

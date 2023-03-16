@@ -42,12 +42,8 @@
 				</div>
 			</div>
 
-			<div
-				class="upload-btn"
-				@click="commitReport"
-				:class="{ prohibit: uploadType === '-1' || !Boolean(fileData) }"
-			>
-				<Button>立即上传</Button>
+			<div class="upload-btn prohibit" :class="{ prohibit: uploadType === '-1' || !Boolean(fileData) }">
+				<Button @click="commitReport"> 立即上传</Button>
 			</div>
 		</div>
 	</div>

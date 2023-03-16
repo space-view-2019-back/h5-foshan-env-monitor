@@ -69,7 +69,6 @@
 			</FunctionBox>
 		</div>
 
-		<div class="contaminationStatus"></div>
 
 		<!-- 报警 -->
 		<NModal
@@ -449,7 +448,7 @@ const Measure = () => {
 	top: 85px;
 	right: 25px;
 	width: 105px;
-	height: calc(100% - 180px);
+	height: calc(100% - 160px);
 	overflow-y: auto;
 	overflow-x: hidden;
 	z-index: 1;

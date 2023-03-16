@@ -102,7 +102,7 @@ onMounted(() => {
 				(item: any) =>
 					`${item.content}， 参数峰值为${item.peakValue}，持续时长约为${getDate(
 						item.scheduledEndTime,
-						item.startTime,
+						item.startTime
 					)}，报警时间： ${item.startTime}`
 			)
 			clearInterval(timer)
@@ -112,6 +112,15 @@ onMounted(() => {
 			}, 0)
 		} catch (error) {}
 	})
+
+	/* ---------------------------------------------------------------------------------- */
+	lists.value = [
+		'实时报警：南海气象局 PM2.5 浓度值为83.0000 ug/m3，为轻度污染',
+		'实时报警：南海气象局 PM10 浓度值为151.0000 ug/m3，为轻度污染，预计将持续至03月01日22:00',
+	]
+	showWarningTimer = setTimeout(() => {
+		init()
+	}, 0)
 })
 </script>
 

@@ -290,6 +290,10 @@ const changeUpdate = (value, option) => {
 				option.layers.push(layer)
 			})
 		})
+	} else {
+		option.layers.forEach((element) => {
+			element.setVisible(true)
+		})
 	}
 }
 </script>

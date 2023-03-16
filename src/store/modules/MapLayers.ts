@@ -58,7 +58,7 @@ const KeyObjectLayers: LayerNode[] = [
 		key: 'WindField',
 		name: '气象风场',
 		active: false,
-		disabled: true,
+		// disabled: true,
 	},
 ]
 

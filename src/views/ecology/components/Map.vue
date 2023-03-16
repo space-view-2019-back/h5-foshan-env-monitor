@@ -71,6 +71,28 @@ async function initMap() {
 	// await MapUtility.instance().addChangedRes()
 	// Bus.$emit('loadEnvLayers')
 	// addChangesLayer()
+	Service.get({
+		url: '/changes/industry.json',
+		baseURL: '',
+	}).then((res) => {
+		const features = new GeoJSON().readFeatures(res.data)
+		// console.log(features)
+		const layer = new VectorLayer({
+			source: new VectorSource({
+				features,
+			}),
+			style: new Style({
+				fill: new Fill({
+					color: 'transparent',
+				}),
+				stroke: new Stroke({
+					color: 'rgba(42,54,121,0.8)',
+					width: 1,
+				}),
+			}),
+		})
+		map?.addLayer(layer)
+	})
 	const layerFilter = (layer: any) => {
 		return layer.get('name') == 'change' || layer.get('name') == 'picture'
 	}

@@ -46,11 +46,24 @@ function setVisible(pVisible: boolean) {
 	visible.value = pVisible
 }
 function handleUpdateValue(value: string, option: swipeOptionNode, right: boolean) {
+	console.log(option.layer)
+
 	if (option.layer) {
 		const l = toRaw(option.layer)
+		console.log(l)
+
 		MapUtility.instance().swipeCtr?.removeLayer(l)
 		MapUtility.instance().swipeCtr?.addLayer(l, right)
+
+		showSwipeLayers()
 	}
+}
+
+const showSwipeLayers = () => {
+	store.options.forEach((element) => {
+		const layerName = element.layer?.get('name')
+		element.layer.setVisible(layerName == store.leftValue || layerName == store.rightVaue)
+	})
 }
 
 function loadSelect() {

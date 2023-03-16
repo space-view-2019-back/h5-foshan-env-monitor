@@ -92,7 +92,7 @@
 	</div>
 	<div class="change-select">
 		<div class="font">
-			<div style="width: 50px">图斑：</div>
+			<div style="width: 60px">图斑：</div>
 		</div>
 		<n-select
 			v-model:value="selectedChange"

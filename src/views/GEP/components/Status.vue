@@ -23,6 +23,12 @@ const GEP = gepStore()
 	background-size: cover;
 	flex-wrap: nowrap;
 }
+.全域空间 {
+	width: 314px;
+	height: 30px;
+	background: url(@/assets/GEP/全域空间.png) no-repeat;
+	background-size: cover;
+}
 .畜牧业 {
 	width: 314px;
 	height: 30px;

@@ -50,7 +50,10 @@
 									<div class="name">{{ airData.index[1].label.replaceAll('_', '.') }}</div>
 								</Select>
 							</div>
-							<div class="number">{{ airData.index[1].value }}</div>
+							<!-- <div class="number">{{ airData.index[1].value }}</div> -->
+							<div class="number">
+								{{ indexData.find((i) => i.name === airData.index[1].label)?.value || '00.00' }}
+							</div>
 							<div class="info textLen">
 								质量等级 <span>{{ airData.index[1].level }}</span>
 							</div>

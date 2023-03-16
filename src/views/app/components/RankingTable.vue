@@ -108,7 +108,9 @@ const getValue = (row: any) => {
 	if (air.rankingType === '监测站') {
 		return getJCZValue(row)
 	}
-	return row.value
+	console.log(row, layersStore.currentAirNode?.name, '111');
+	
+	return row.index[layersStore.currentAirNode?.name || 'api']
 }
 
 // 获取监测站值

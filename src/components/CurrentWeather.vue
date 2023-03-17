@@ -34,13 +34,12 @@ import Select from '@/components/Select.vue'
 import { routerStore } from '@/store/modules/router'
 import { getWeatherInfoModal } from '@/api/atmosphere/modal/basicModal'
 
-
 type PropsType = {
 	hideRouter?: boolean
 }
 
 const props = withDefaults(defineProps<PropsType>(), {
-	hideRouter: false
+	hideRouter: false,
 })
 
 const router = routerStore()
@@ -48,12 +47,26 @@ const router = routerStore()
 const weather = ref<getWeatherInfoModal>({})
 
 const getCurrentWeather = async () => {
-	const res = await getWeatherInfo()
-	if (res.data.success) {
-		weather.value = res.data.info || {}
-	} else {
-		weather.value = {}
+	weather.value = {
+		cityid: '101043300',
+		city: '綦江',
+		wea: '多云',
+		tem: '21',
+		win: '西北风',
+		air: '42',
+		updateTime: '14:34',
+		weaImg: 'yun',
+		temDay: '18',
+		temNight: '11',
+		winSpeed: '2级',
+		winMeter: '7km/h',
 	}
+	// const res = await getWeatherInfo()
+	// if (res.data.success) {
+	// 	weather.value = res.data.info || {}
+	// } else {
+	// 	weather.value = {}
+	// }
 }
 
 let timer: any
@@ -121,7 +134,6 @@ onUnmounted(() => {
 			background-size: 100% 100%;
 			white-space: nowrap;
 		}
-
 	}
 }
 </style>

@@ -1405,7 +1405,7 @@ export const RankingData = {
 	],
 	园区排名: [
 		{
-			country: '扶欢组团',
+			country: '佛山国家高新技术产业开发区',
 			city: '佛山市',
 			value: '104.16',
 			level: '轻度污染',
@@ -1414,7 +1414,7 @@ export const RankingData = {
 			longitude: 0,
 		},
 		{
-			country: '北渡组团',
+			country: '佛山创意产业园区',
 			city: '佛山市',
 			value: '107.98',
 			level: '轻度污染',
@@ -1423,7 +1423,7 @@ export const RankingData = {
 			longitude: 0,
 		},
 		{
-			country: '桥河组团',
+			country: '佛山创智谷产业园',
 			city: '佛山市',
 			value: '109.61',
 			level: '轻度污染',

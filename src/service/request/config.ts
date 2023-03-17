@@ -5,7 +5,7 @@ if (process.env.NODE_ENV === 'development') {
 	BASE_URL = '/eepfs'
 } else if (process.env.NODE_ENV == 'production') {
 	// BASE_URL = 'http://10.67.206.5:8231/'
-	BASE_URL = 'http://124.70.208.204/eepfs/'
+	BASE_URL = '/eepfs'
 } else {
 	BASE_URL = 'http://test'
 }

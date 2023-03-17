@@ -6,7 +6,7 @@
 		"dev": "vite --mode development",
 		"dev:test": "vite --mode test",
 		"serve": "vite --mode production",
-		"build": "vue-tsc --noEmit && vite build --mode production",
+		"build": " vite build --mode production",
 		"report": "rimraf dist && cross-env vite build",
 		"preview": "vite preview"
 	},

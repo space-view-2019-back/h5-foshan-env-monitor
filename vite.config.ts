@@ -9,7 +9,7 @@ export default defineConfig({
 	server: {
 		host: '0.0.0.0',
 		https: false,
-		port: 5000,
+		port: 8002,
 		proxy: {
 			//   '^/baseApi': {
 			//     target: 'http://localhost:2307',

@@ -8,7 +8,7 @@ enum Api {
 }
 
 export async function getAirStations() {
-	return await Service.post({
+	return await Service.get({
 		baseURL: '',
 		url: Api.stationUrl,
 		data: {

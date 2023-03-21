@@ -19,8 +19,9 @@ import sectionIcon from '../assets/imagesWater/section.png'
 import autoSectionIcon from '../assets/imagesWater/section_auto.png'
 import { Extent, getTopLeft } from 'ol/extent'
 import WMTSTileGrid from 'ol/tilegrid/WMTS'
-import BaseLayer from 'wind-core'
-import { WindLayer } from 'ol-wind'
+// import BaseLayer from 'wind-core'
+import { WindLayer } from '@/ol-wind'
+// import { WindLayer } from 'ol-wind'
 import pakoUtil from '@/utils/pakoUtil.js'
 import { getAirStations, getRiverSections } from '@/api/atmosphere/station'
 import CircleStyle from 'ol/style/Circle'
@@ -729,7 +730,7 @@ export default class MapUtility {
 		}).then((winddata) => {
 			windLayer = new WindLayer(winddata.data, {
 				windOptions: {
-					velocityScale: 1 / 200,
+					velocityScale: 1 / 250,
 					paths: 5000,
 					// colorScale: [
 					// 	'rgb(36,104, 180)',

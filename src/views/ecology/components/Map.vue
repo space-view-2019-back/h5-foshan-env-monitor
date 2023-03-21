@@ -40,6 +40,7 @@ import VectorSource from 'ol/source/Vector'
 import { Fill, Stroke, Style } from 'ol/style'
 import { getArea } from 'ol/sphere'
 import { changesLayerList } from '@/views/ecology/hooks/const'
+import WebGLLayer from '@/map-ext/WebGLLayer'
 
 const layersStore = MapLayersStore()
 const clockSotre = timeStore()
@@ -72,22 +73,30 @@ async function initMap() {
 	// Bus.$emit('loadEnvLayers')
 	// addChangesLayer()
 
-	const layer = new VectorLayer({
+	const layer = new WebGLLayer({
 		source: new VectorSource({
-			// features,
 			url: '/changes/industry.json',
 			format: new GeoJSON(),
 		}),
-		style: new Style({
-			fill: new Fill({
-				color: 'transparent',
-			}),
-			stroke: new Stroke({
-				color: 'rgba(42,54,121,0.8)',
-				width: 1,
-			}),
-		}),
 	})
+	layer.strokeColor = 'rgba(42,54,121,0.8)'
+
+	// new VectorLayer({
+	// 	source: new VectorSource({
+	// 		// features,
+	// 		url: '/changes/industry.json',
+	// 		format: new GeoJSON(),
+	// 	}),
+	// 	style: new Style({
+	// 		fill: new Fill({
+	// 			color: 'transparent',
+	// 		}),
+	// 		stroke: new Stroke({
+	// 			color: 'rgba(42,54,121,0.8)',
+	// 			width: 1,
+	// 		}),
+	// 	}),
+	// })
 	map?.addLayer(layer)
 	const layerFilter = (layer: any) => {
 		return layer.get('name') == 'change' || layer.get('name') == 'picture'
@@ -249,8 +258,8 @@ onUnmounted(() => {
 }
 .pop {
 	color: rgba(255, 255, 255, 0.626);
-	width: 258px;
-	height: 180px;
+	// width: 258px;
+	// height: 180px;
 	background-image: url('@/assets/images/pop.png');
 	background-size: 100% 100%;
 	position: relative;
@@ -258,8 +267,8 @@ onUnmounted(() => {
 	.content {
 		display: flex;
 		flex-direction: column;
-		margin-top: 15px;
-		margin-left: 22.5px;
+		margin: 22.5px;
+		margin-top: 16px;
 		span {
 			margin-top: 9px;
 		}

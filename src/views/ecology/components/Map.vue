@@ -40,7 +40,6 @@ import VectorSource from 'ol/source/Vector'
 import { Fill, Stroke, Style } from 'ol/style'
 import { getArea } from 'ol/sphere'
 import { changesLayerList } from '@/views/ecology/hooks/const'
-import WebGLLayer from '@/map-ext/WebGLLayer'
 
 const layersStore = MapLayersStore()
 const clockSotre = timeStore()
@@ -73,14 +72,6 @@ async function initMap() {
 	// Bus.$emit('loadEnvLayers')
 	// addChangesLayer()
 
-	const layer = new WebGLLayer({
-		source: new VectorSource({
-			url: '/changes/industry.json',
-			format: new GeoJSON(),
-		}),
-	})
-	layer.strokeColor = 'rgba(42,54,121,0.8)'
-
 	// new VectorLayer({
 	// 	source: new VectorSource({
 	// 		// features,
@@ -97,7 +88,7 @@ async function initMap() {
 	// 		}),
 	// 	}),
 	// })
-	map?.addLayer(layer)
+	// map?.addLayer(layer)
 	const layerFilter = (layer: any) => {
 		return layer.get('name') == 'change' || layer.get('name') == 'picture'
 	}

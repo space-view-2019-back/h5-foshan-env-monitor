@@ -53,13 +53,12 @@
 	</div>
 </template>
 <script lang="ts" setup>
-import { ref, onMounted, toRaw } from 'vue'
+import { ref, onMounted, toRaw, nextTick, onUnmounted } from 'vue'
 import FunctionBox from '@/components/FunctionBox.vue'
 import Button from '@/components/Button.vue'
 import { gepStore } from '@/store/modules/GEP'
 import Service from '@/service'
 import MapUtility from '@/utils/MapUtility'
-import { Layer } from 'ol/layer'
 import { wmsHost as host } from '@/service/request/config'
 
 const GEP = gepStore()
@@ -88,7 +87,7 @@ const ItemClick = (item: any) => {
 				host,
 				layerName: res.data.data.element,
 				styles: res.data.data.element + '_2020',
-				index: 0,
+				index: 1,
 			})
 		}
 	})
@@ -117,6 +116,9 @@ const removeLayer = (list: any) => {
 
 onMounted(() => {
 	ItemClick(GEP.totalGep)
+})
+onUnmounted(() => {
+	GEP.$reset()
 })
 </script>
 

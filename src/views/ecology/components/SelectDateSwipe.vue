@@ -37,6 +37,9 @@ import 'ol-ext/dist/ol-ext.min.css'
 import Swipe from 'ol-ext/control/Swipe'
 import { timeList } from '../hooks/const'
 import { wmsHost as host } from '@/service/request/config'
+import WebGLLayer from '@/map-ext/WebGLLayer'
+import { GeoJSON } from 'ol/format'
+import VectorSource from 'ol/source/Vector'
 
 const store = swipeStroe()
 const storeRef = storeToRefs(store)
@@ -64,8 +67,16 @@ const showSwipeLayers = () => {
 		const layerName = element.layer?.get('name')
 		element.layer.setVisible(layerName == store.leftValue || layerName == store.rightVaue)
 	})
+	PVCeilingLayer.setVisible(store.options[3].layer?.getVisible())
 }
 
+const PVCeilingLayer = new WebGLLayer({
+	source: new VectorSource({
+		url: '/changes/industry.json',
+		format: new GeoJSON(),
+	}),
+})
+PVCeilingLayer.strokeColor = 'rgba(42,54,121,0.8)'
 function loadSelect() {
 	const list = timeList
 	store.options = []
@@ -91,6 +102,8 @@ function loadSelect() {
 		store.leftValue = list[list.length - 2].label
 		store.rightVaue = list[list.length - 1].label
 	}
+	const lyers = MapUtility.instance().MapControl?.getLayers()
+	lyers?.insertAt(lyers.getLength() - 1, PVCeilingLayer)
 }
 
 function addToSwipe() {
@@ -121,6 +134,8 @@ function selectHistory(label: string) {
 			store.options[i].layer.setVisible(store.options[i].value == label)
 		}
 	}
+
+	PVCeilingLayer.setVisible(store.options[3].layer?.getVisible())
 }
 Bus.$on('selectHistory', selectHistory)
 Bus.$on('swipe', addToSwipe)
@@ -134,14 +149,14 @@ Bus.$on('SwipeDataVisible', setVisible)
 	top: 6.5rem;
 	left: 30rem;
 	height: 29px;
-	width: 140px;
+	width: 12.75rem;
 }
 .select-date-compare-right {
 	position: absolute;
 	top: 6.5rem;
 	right: 30rem;
 	height: 29px;
-	width: 140px;
+	width: 12.75rem;
 }
 .n-base-selection {
 	--n-border-radius: 0px !important;

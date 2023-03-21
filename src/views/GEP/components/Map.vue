@@ -60,7 +60,7 @@ async function initMap() {
 	// await MapUtility.instance().addSaroundRegion()
 	// await MapUtility.instance().addShade()
 	// await MapUtility.instance().addChangedRes()
-	Bus.$emit('loadEnvLayers')
+	// Bus.$emit('loadEnvLayers')
 	const layerFilter = (layer: any) => {
 		return layer.get('name') == 'change' || layer.get('name') == 'picture'
 	}

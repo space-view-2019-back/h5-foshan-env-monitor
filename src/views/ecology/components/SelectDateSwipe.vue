@@ -76,7 +76,8 @@ const PVCeilingLayer = new WebGLLayer({
 		format: new GeoJSON(),
 	}),
 })
-PVCeilingLayer.strokeColor = 'rgba(42,54,121,0.8)'
+PVCeilingLayer.strokeColor = 'rgb(73, 207, 189)'
+PVCeilingLayer.strokeWidth = 2
 function loadSelect() {
 	const list = timeList
 	store.options = []
@@ -118,10 +119,9 @@ function addToSwipe() {
 	const layerRight = store.options.find((f) => {
 		return f.value == store.rightVaue
 	})
-	layerLeft?.layer.setVisible(true)
-	layerRight?.layer.setVisible(true)
 	MapUtility.instance().swipeCtr!.addLayer(toRaw(layerLeft?.layer), false)
 	MapUtility.instance().swipeCtr!.addLayer(toRaw(layerRight?.layer), true)
+	showSwipeLayers()
 }
 function removeSwipe() {
 	if (MapUtility.instance().swipeCtr) {

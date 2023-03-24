@@ -35,6 +35,7 @@ import { gcj02towgs84 } from './Gc02toWGS84'
 import MapToGIF from './gif/MapToGIF'
 import gcj02Mecator from '@/utils/gcj02Proj'
 import { wmsHost as host } from '@/service/request/config'
+import { arcgisBasemap } from '@/Service/request/config'
 // https://v0.yiketianqi.com/free/day?appid=86866854&appsecret=LVfB3XTg&cityid=CN101043300
 const storeCommon = commonStore()
 const myAirStore = airStore()
@@ -168,7 +169,8 @@ export default class MapUtility {
 		this.MapControl?.addLayer(
 			new TileLayer({
 				source: new XYZ({
-					url: '/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
+					url: arcgisBasemap,
+					projection: 'EPSG:3857',
 				}),
 				preload: Infinity,
 			})

@@ -82,12 +82,16 @@
 			<span>拆除房屋用地</span>
 		</div>
 		<div class="item">
-			<div class="color-p light-blue"></div>
-			<span>交通建设</span>
-		</div>
-		<div class="item">
 			<div class="color-p"></div>
 			<span>新建房屋用地</span>
+		</div>
+		<div class="item">
+			<div class="color-p light-blue"></div>
+			<span>新建道路用地</span>
+		</div>
+		<div class="item">
+			<div class="color-p green"></div>
+			<span>工业建筑房顶</span>
 		</div>
 	</div>
 	<div class="change-select">
@@ -465,14 +469,21 @@ const changeUpdate = (value, option) => {
 		.color-p {
 			height: 20px;
 			width: 50px;
-			background-color: red;
+			// background-color: red;
+			border: 3px solid red;
 			margin: auto 10px auto 0;
 		}
 		.pink {
-			background-color: rgb(232, 86, 174);
+			// background-color: rgb(232, 86, 174);
+			border: 3px solid rgb(232, 86, 174);
 		}
 		.light-blue {
-			background-color: rgb(80, 93, 208);
+			// background-color: rgb(80, 93, 208);
+			border: 3px solid rgb(80, 93, 208);
+		}
+		.green {
+			// background-color: rgb(80, 93, 208);
+			border: 3px solid rgb(73, 207, 189);
 		}
 	}
 }

@@ -376,7 +376,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 							host,
 							styles: layername,
 							layerName: layername,
-							index: 2,
+							index: 3,
 						}
 					}
 					break
@@ -392,7 +392,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 						host,
 						styles: layername,
 						layerName: layername,
-						index: 1,
+						index: 2,
 					}
 				default:
 					break

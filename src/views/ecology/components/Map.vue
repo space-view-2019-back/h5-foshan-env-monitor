@@ -40,6 +40,7 @@ import VectorSource from 'ol/source/Vector'
 import { Fill, Stroke, Style } from 'ol/style'
 import { getArea } from 'ol/sphere'
 import { changesLayerList } from '@/views/ecology/hooks/const'
+import { timeList } from '@/views/ecology/hooks/const'
 
 const layersStore = MapLayersStore()
 const clockSotre = timeStore()
@@ -58,7 +59,7 @@ let changedRangeInfo = reactive({
 })
 
 async function initMap() {
-	MapUtility.instance().InitMap('map')
+	await MapUtility.instance().InitMap('map')
 	//
 	map = MapUtility.instance().MapControl
 	//图层顺序：天地图影像->高分二影像->行政区划->周边行政区划->遮罩->默认大气指数(AQI)->微站
@@ -157,6 +158,8 @@ async function initMap() {
 			}
 		}
 	})
+	Bus.$emit('loadSelect')
+	Bus.$emit('selectHistory', timeList[timeList.length - 1].label)
 }
 
 const layerTipVisibility = ref(false)

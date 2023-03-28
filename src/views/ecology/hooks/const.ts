@@ -952,6 +952,7 @@ export const timeList = [
 	{
 		label: '2022年5月',
 		layerName: 'Base_foshan_202205',
+		url: 'https://tiles.qxsjcloud.com/services/nanhai_202205/tiles/{z}/{x}/{y}.png',
 	},
 ]
 export const changesLayerList = [

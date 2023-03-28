@@ -27,7 +27,7 @@
 
 <script lang="ts" setup>
 import { NSelect } from 'naive-ui'
-import { onMounted, ref, toRaw } from 'vue'
+import { onMounted, ref, toRaw, onUnmounted } from 'vue'
 import Bus from '@/utils/eventbus'
 import { swipeStroe } from '@/store/modules/swipeOption'
 import MapUtility from '@/utils/MapUtility'
@@ -62,6 +62,23 @@ function handleUpdateValue(value: string, option: swipeOptionNode, right: boolea
 	}
 }
 
+const setSwipeFromChange = (data: any) => {
+	store.leftValue = store.options[data.leftIndex].value
+	store.rightVaue = store.options[data.rightIndex].value
+	if (!visible.value) {
+		return
+	}
+	const l = toRaw(store.options[data.leftIndex].layer)
+	MapUtility.instance().swipeCtr?.removeLayer(l)
+	const r = toRaw(store.options[data.rightIndex].layer)
+	MapUtility.instance().swipeCtr?.removeLayer(r)
+
+	MapUtility.instance().swipeCtr?.addLayer(l, false)
+	MapUtility.instance().swipeCtr?.addLayer(r, true)
+	showSwipeLayers()
+}
+Bus.$on('setSwipeFromChange', setSwipeFromChange)
+
 const showSwipeLayers = () => {
 	store.options.forEach((element) => {
 		const layerName = element.layer?.get('name')
@@ -84,12 +101,12 @@ function loadSelect() {
 	for (let i = 0; i < list.length; i++) {
 		let layer
 		if (list[i].url) {
-			layer = MapUtility.instance().addXyzLayer(list[i].url!, 1)
+			layer = MapUtility.instance().addXyzLayer(list[i].url!, 2)
 		} else {
 			layer = MapUtility.instance().addWmsLayer({
 				host,
 				layerName: list[i].layerName!,
-				index: 1,
+				index: 2,
 			})
 		}
 		layer.set('name', list[i].label)
@@ -104,7 +121,7 @@ function loadSelect() {
 		store.rightVaue = list[list.length - 1].label
 	}
 	const lyers = MapUtility.instance().MapControl?.getLayers()
-	lyers?.insertAt(lyers.getLength() - 1, PVCeilingLayer)
+	lyers?.insertAt(lyers.getLength() - 2, PVCeilingLayer)
 }
 
 function addToSwipe() {
@@ -134,14 +151,21 @@ function selectHistory(label: string) {
 			store.options[i].layer.setVisible(store.options[i].value == label)
 		}
 	}
-
-	PVCeilingLayer.setVisible(store.options[3].layer?.getVisible())
+	// const visibility = store.options[3].layer ? store.options[3].layer?.getVisible() : false
+	if (store.options.length > 2) PVCeilingLayer.setVisible(store.options[3].layer?.getVisible())
 }
 Bus.$on('selectHistory', selectHistory)
 Bus.$on('swipe', addToSwipe)
 Bus.$on('removeSwipe', removeSwipe)
-onMounted(loadSelect)
+Bus.$on('loadSelect', loadSelect)
 Bus.$on('SwipeDataVisible', setVisible)
+onUnmounted(() => {
+	Bus.$off('selectHistory')
+	Bus.$off('swipe')
+	Bus.$off('removeSwipe')
+	Bus.$off('loadSelect')
+	Bus.$off('SwipeDataVisible')
+})
 </script>
 <style lang="scss">
 .select-date-compare {

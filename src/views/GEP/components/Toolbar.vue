@@ -87,7 +87,7 @@ const ItemClick = (item: any) => {
 				host,
 				layerName: res.data.data.element,
 				styles: res.data.data.element + '_2020',
-				index: 1,
+				index: 2,
 			})
 		}
 	})

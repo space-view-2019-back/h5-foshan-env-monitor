@@ -1,6 +1,6 @@
 import { Feature, Map, View } from 'ol'
 import { Layer, Tile as TileLayer, Vector as VectorLayer } from 'ol/layer'
-import { OSM, TileWMS, XYZ, Vector as VectorSource, WMTS } from 'ol/source'
+import { OSM, TileWMS, XYZ, Vector as VectorSource, WMTS, BingMaps } from 'ol/source'
 import { fromLonLat, getTransform, transformExtent, get as getProjection } from 'ol/proj'
 import { WMSCapabilities, GeoJSON, WFS } from 'ol/format'
 import { bbox as bboxStrategy } from 'ol/loadingstrategy'
@@ -136,7 +136,7 @@ export default class MapUtility {
 		this.MapControl?.dispose()
 	}
 
-	public InitMap(mapContainerId: string, options?: InitMapOptions) {
+	public async InitMap(mapContainerId: string, options?: InitMapOptions) {
 		this.Dispose()
 		this.MapControl = new Map({
 			target: mapContainerId,
@@ -164,22 +164,34 @@ export default class MapUtility {
 			storeCommon.zoom = this.MapControl?.getView().getZoom()!
 			storeCommon.isShp = storeCommon.zoom < 13
 		})
-
 		//ArcGIS
-		this.MapControl?.addLayer(
+		// this.MapControl?.addLayer(
+		// 	new TileLayer({
+		// 		source: new XYZ({
+		// 			url: arcgisBasemap,
+		// 			projection: 'EPSG:3857',
+		// 		}),
+		// 		preload: Infinity,
+		// 	})
+		// )
+		//Bing 影像底图
+
+		this.MapControl.addLayer(
 			new TileLayer({
-				source: new XYZ({
-					url: arcgisBasemap,
-					projection: 'EPSG:3857',
+				source: new BingMaps({
+					key: 'AhzYGR4UaEPxePcDcG1g8ZpvUV4xoespdD_LydN9oh0S9XAgMfE8jEzrem1WxTxU',
+					imagerySet: 'Aerial',
 				}),
 				preload: Infinity,
 			})
 		)
-		this.addWmsLayer({
-			host,
-			layerName: 'bound',
-			index: 0,
-		})
+		await this.addRegion()
+		await this.addShade()
+		// this.addWmsLayer({
+		// 	host,
+		// 	layerName: 'bound',
+		// 	index: 0,
+		// })
 	}
 	/**
 	 * Add a wms layer to map with giving url and layer name
@@ -421,17 +433,32 @@ export default class MapUtility {
 	public async addRegion() {
 		//行政区划
 		return await Service.post({
-			url: '/geomRegion/getGeoJson',
-			params: {
-				code: 'QI_JIANG_DTL',
-			},
+			url: '/county.json',
+			baseURL: '',
 		}).then((data) => {
-			const features = this.getFeatures(data)
+			const features = new GeoJSON().readFeatures(data.data)
 			const vecLayer = new VectorLayer({
 				source: new VectorSource({
 					features,
 				}),
-				style: this.regionStyle,
+				style: (f) => {
+					return new Style({
+						fill: new Fill({
+							color: 'transparent',
+						}),
+						stroke: new Stroke({
+							color: 'yellow',
+							width: 3,
+						}),
+						text: new Text({
+							text: f.get('Name'),
+							fill: new Fill({
+								color: 'yellow',
+							}),
+							font: '20px 微软雅黑',
+						}),
+					})
+				},
 			})
 			MapUtility.instance().MapControl?.addLayer(vecLayer)
 			MapUtility.instance().fullExtent = vecLayer.getSource()?.getExtent()
@@ -470,13 +497,19 @@ export default class MapUtility {
 		})
 	}
 	public async addShade() {
-		await Service.post({
-			url: '/geomRegion/getGeoJson',
-			params: {
-				code: 'QI_JIANG',
-			},
+		await Service.get({
+			url: '/fsregion.json',
+			baseURL: '',
 		}).then((json) => {
-			const features = this.getFeatures(json)
+			console.log(json)
+
+			let features
+
+			try {
+				features = new GeoJSON().readFeatures(json.data)
+			} catch {
+				console.error('json字符串转换为Feature对象时出错！')
+			}
 			MapUtility.instance().draw(features)
 		})
 	}
@@ -560,8 +593,8 @@ export default class MapUtility {
 					color: 'rgba(0,0,0,0.7)',
 				}),
 				stroke: new Stroke({
-					color: 'rgba(54,218,242,1)',
-					width: 6,
+					color: 'yellow',
+					width: 2,
 				}),
 			}),
 		})

@@ -50,7 +50,7 @@ let pointWaterInfo = reactive({
 	location: [0, 0],
 })
 async function initMap() {
-	MapUtility.instance().InitMap('map')
+	await MapUtility.instance().InitMap('map')
 	// MapUtility.instance().addTianditu('img')
 	// MapUtility.instance().addXyzLayer(
 	// 	'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'
@@ -65,7 +65,7 @@ async function initMap() {
 		host,
 		// styles: 'Base_foshan_202205',
 		layerName: 'Base_foshan_202205',
-		index: 1,
+		index: 2,
 	})
 	// layersStore.mapType = 1
 	await layersStore.SelectLayer(layersStore.waterLayers, 'CODMn')

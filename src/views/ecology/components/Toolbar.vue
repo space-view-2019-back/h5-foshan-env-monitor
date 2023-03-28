@@ -76,7 +76,7 @@
 
 		<div class="contaminationStatus"></div>
 	</div>
-	<div class="change-legend">
+	<div class="change-legend" v-show="siteType[4].value">
 		<div class="item">
 			<div class="color-p pink"></div>
 			<span>拆除房屋用地</span>
@@ -94,7 +94,7 @@
 			<span>工业建筑房顶</span>
 		</div>
 	</div>
-	<div class="change-select">
+	<div class="change-select" v-show="siteType[4].value">
 		<div class="font">
 			<div style="width: 60px">图斑：</div>
 		</div>
@@ -107,7 +107,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import Button from '@/components/Button.vue'
 import FunctionBox from '@/components/FunctionBox.vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
@@ -153,6 +153,11 @@ const siteType = ref([
 		layer: null,
 		prohibit: true,
 	},
+	{
+		label: '变化图斑',
+		value: false,
+		layer: null,
+	},
 ])
 
 const dataType = ref([
@@ -177,8 +182,10 @@ const report = () => {
 }
 
 const checkLayer = async (node: any, checked: boolean) => {
-	node.layer.setVisible(checked)
-	node.regionLayer.setVisible(checked)
+	if (node.layer) {
+		node.layer.setVisible(checked)
+		node.regionLayer.setVisible(checked)
+	}
 }
 const checkDataLayer = (node: any, checked: boolean) => {
 	if (node.label == '实拍数据') {
@@ -227,31 +234,34 @@ async function loadLayers() {
 }
 onMounted(() => {
 	// Bus.$off('loadEnvLayers')
-	changeUpdate('21_22', changesOptions[2])
 })
 interface option {
 	label: string
 	value: string
 	layers?: any
 	configList?: any
+	source: number[]
 }
 const selectedChange = ref('21_22')
 const changesOptions: option[] = [
 	{
-		label: '2016年-2019年',
+		label: '2016年-2019年(狮山镇)',
 		value: '16_19',
+		source: [0, 1],
 		layers: [],
 		// configList: changesLayerList,
 	},
 	{
-		label: '2019年-2021年',
+		label: '2019年-2021年(狮山镇)',
 		value: '19_21',
+		source: [1, 2],
 		layers: [],
 		// configList: changesLayerList,
 	},
 	{
-		label: '2021年-2022年',
+		label: '2021年-2022年(狮山镇、里水镇)',
 		value: '21_22',
+		source: [2, 3],
 		layers: [],
 		// configList: changesLayerList,
 	},
@@ -300,7 +310,30 @@ const changeUpdate = (value, option) => {
 			element.setVisible(true)
 		})
 	}
+
+	Bus.$emit('setSwipeFromChange', {
+		leftIndex: option.source[0],
+		rightIndex: option.source[1],
+	})
 }
+
+const setChangeVisible = (isVisible) => {
+	if (isVisible && changesOptions[2].layers.length === 0) {
+		changeUpdate('21_22', changesOptions[2])
+		return
+	}
+	changesOptions.forEach((element) => {
+		element.layers.forEach((layer) => {
+			layer.setVisible(element.value == selectedChange.value && isVisible)
+		})
+	})
+}
+watch(
+	() => siteType.value[4].value,
+	(isVisible) => {
+		setChangeVisible(isVisible)
+	}
+)
 </script>
 
 <style lang="scss" scoped>
@@ -453,14 +486,15 @@ const changeUpdate = (value, option) => {
 .change-legend {
 	position: absolute;
 	padding: 10px;
-	right: 50px;
-	bottom: 70px;
+	right: 30px;
+	bottom: 50px;
 	// height: 100px;
 	// width: 200px;
 	border: 2px solid white;
 	border-radius: 5px;
 	display: flex;
 	flex-direction: column;
+	background-color: rgba(0, 25, 46, 0.734);
 	.item {
 		margin: auto 5px;
 		display: flex;
@@ -491,11 +525,11 @@ const changeUpdate = (value, option) => {
 	position: absolute;
 	color: white;
 	font-size: 1.2rem;
-	right: 270px;
-	bottom: 70px;
+	right: 230px;
+	bottom: 50px;
 	display: flex;
 	background-color: rgba(16, 87, 173, 0.647);
-	width: 300px;
+	width: 350px;
 	.font {
 		width: 100px;
 		margin: auto 0 auto 20px;

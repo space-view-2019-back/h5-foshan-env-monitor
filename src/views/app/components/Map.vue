@@ -83,7 +83,7 @@ MapUtility.instance().airClickFunc = (e: MapBrowserEvent<any>) => {
 	}
 }
 async function initMap() {
-	MapUtility.instance().InitMap('map')
+	await MapUtility.instance().InitMap('map')
 	//
 	map = MapUtility.instance().MapControl
 

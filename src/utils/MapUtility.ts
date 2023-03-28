@@ -1,5 +1,5 @@
 import { Feature, Map, View } from 'ol'
-import { Layer, Tile as TileLayer, Vector as VectorLayer } from 'ol/layer'
+import { Layer, WebGLTile as TileLayer, Tile as CanvasTile, Vector as VectorLayer } from 'ol/layer'
 import { OSM, TileWMS, XYZ, Vector as VectorSource, WMTS, BingMaps } from 'ol/source'
 import { fromLonLat, getTransform, transformExtent, get as getProjection } from 'ol/proj'
 import { WMSCapabilities, GeoJSON, WFS } from 'ol/format'
@@ -119,7 +119,7 @@ export default class MapUtility {
 					allLayers[i].getSource().clear()
 				}
 				allLayers[i].getRenderer()?.dispose()
-				allLayers[i].setSource(null)
+				// allLayers[i].setSource(null)
 				this.MapControl.removeLayer(allLayers[i])
 			}
 		}
@@ -259,7 +259,7 @@ export default class MapUtility {
 	 * @returns return the layer added
 	 */
 	public addXyzLayer(url: string, index?: number): Layer {
-		const xyzLayer = new TileLayer({
+		const xyzLayer = new CanvasTile({
 			maxZoom: 18,
 			source: new XYZ({
 				url: url,
@@ -432,7 +432,7 @@ export default class MapUtility {
 	 */
 	public async addRegion() {
 		//行政区划
-		return await Service.post({
+		return await Service.get({
 			url: '/county.json',
 			baseURL: '',
 		}).then((data) => {
@@ -470,7 +470,7 @@ export default class MapUtility {
 	}
 	public async addSaroundRegion() {
 		//周边区划
-		return await Service.post({
+		return await Service.get({
 			url: '/geomRegion/getGeoJson',
 			params: {
 				code: 'QI_JIANG_LJX',

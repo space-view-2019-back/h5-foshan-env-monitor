@@ -522,10 +522,11 @@ watch(
 	}
 }
 .change-select {
+	z-index: 9999;
 	position: absolute;
 	color: white;
 	font-size: 1.2rem;
-	right: 230px;
+	right: 260px;
 	bottom: 50px;
 	display: flex;
 	background-color: rgba(16, 87, 173, 0.647);

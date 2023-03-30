@@ -5,7 +5,7 @@ const routes: Array<RouteRecordRaw> = [
 	{
 		path: '/',
 		name: 'app',
-		component: () => import('@/views/Home.vue'),
+		component: () => import('@/views/app/index.vue'),
 	},
 	{
 		path: '/air',

@@ -100,4 +100,37 @@ export default class CesiumMapUtil {
 			this.viewer.imageryLayers.length - 2
 		)
 	}
+
+	public loadVectorRegion() {
+		const self = this
+		Cesium.GeoJsonDataSource.load('/county.json').then(function (dataSource) {
+			// Add the GeoJSON data to the viewer
+			self.viewer!.dataSources.add(dataSource)
+
+			// Get the entities from the data source
+			var entities = dataSource.entities.values
+			console.log(entities)
+
+			// Loop through the entities and set their properties
+			for (var i = 0; i < entities.length; i++) {
+				var entity = entities[i]
+
+				// Set the polygon properties
+				entity.polygon.material = Cesium.Color.BLUE.withAlpha(0.5)
+				entity.polygon.outlineWidth = 3
+
+				// Set the label properties
+				entity.label.text = entity.name
+				console.log(entity.name)
+
+				entity.label.font = '16px sans-serif'
+				entity.label.fillColor = Cesium.Color.WHITE
+				entity.label.outlineColor = Cesium.Color.BLACK
+				entity.label.outlineWidth = 2
+				entity.label.style = Cesium.LabelStyle.FILL_AND_OUTLINE
+				entity.label.pixelOffset = new Cesium.Cartesian2(0, -30)
+				entity.label.heightReference = Cesium.HeightReference.NONE
+			}
+		})
+	}
 }

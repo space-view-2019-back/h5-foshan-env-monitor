@@ -12,6 +12,7 @@ function init() {
 	// const qjGaofen2ImageUrl = 'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'
 	// CesiumMapUtil.instance().addXyzLayer(qjGaofen2ImageUrl)
 	CesiumMapUtil.instance().addRegion()
+	// CesiumMapUtil.instance().loadVectorRegion()
 	// CesiumMapUtil.instance().setTerrain()
 }
 onMounted(init)

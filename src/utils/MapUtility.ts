@@ -146,7 +146,7 @@ export default class MapUtility {
 				// center: fromLonLat([106.7561064, 28.85]),
 				center: storeCommon.center,
 				zoom: storeCommon.zoom,
-				// maxZoom: 18.5,
+				maxZoom: 18.5,
 			}),
 		})
 
@@ -1139,7 +1139,7 @@ export default class MapUtility {
 	public addAmap_Cia_Roadnet() {
 		const amapUrl =
 			'http://wprd0{1-4}.is.autonavi.com/appmaptile?x={x}&y={y}&z={z}&lang=zh_cn&size=1&scl=1&style=8'
-		const amapLayer = new TileLayer({
+		const amapLayer = new CanvasTile({
 			source: new XYZ({
 				url: amapUrl,
 				//使用自定义投影，纠正火星坐标偏移

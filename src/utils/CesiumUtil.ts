@@ -13,10 +13,6 @@ export default class CesiumMapUtil {
 		return this.m_util
 	}
 	public Init(containerId: string) {
-		const arcgis = new Cesium.UrlTemplateImageryProvider({
-			// url: 'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png',
-			url: '/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}',
-		})
 		const viewer = new Cesium.Viewer('map-container', {
 			baseLayerPicker: false,
 			fullscreenButton: false,
@@ -33,6 +29,23 @@ export default class CesiumMapUtil {
 		// 去除logo
 		//@ts-ignore
 		viewer.cesiumWidget.creditContainer.style.display = 'none'
+		viewer.clock.onTick.addEventListener(function () {
+			if (viewer.camera.pitch > 0) {
+				viewer.scene.screenSpaceCameraController.enableTilt = false
+			}
+		})
+		var mousePosition, startMousePosition
+		var handler = new Cesium.ScreenSpaceEventHandler(viewer.canvas)
+		handler.setInputAction(function (movement) {
+			mousePosition = startMousePosition = Cesium.Cartesian3.clone(movement.position)
+			handler.setInputAction(function (movement) {
+				mousePosition = movement.endPosition
+				var y = mousePosition.y - startMousePosition.y
+				if (y > 0) {
+					viewer.scene.screenSpaceCameraController.enableTilt = true
+				}
+			}, Cesium.ScreenSpaceEventType.MOUSE_MOVE)
+		}, Cesium.ScreenSpaceEventType.RIGHT_DOWN)
 		viewer.camera.flyTo({
 			destination: Cesium.Cartesian3.fromDegrees(112.807, 23.107, 200000),
 			orientation: {
@@ -42,11 +55,11 @@ export default class CesiumMapUtil {
 			duration: 0,
 		})
 		this.viewer = viewer
-		this.addWmsLayer({
-			host,
-			layerName: 'Base_foshan_202205',
-			styles: '',
-		})
+		// this.addWmsLayer({
+		// 	host,
+		// 	layerName: 'Base_foshan_202205',
+		// 	styles: '',
+		// })
 	}
 	public addWmsLayer(option: AddLayerOptions, layerIndex?: number) {
 		const wmsProvider = new Cesium.WebMapServiceImageryProvider({
@@ -76,9 +89,9 @@ export default class CesiumMapUtil {
 		this.viewer?.imageryLayers.addImageryProvider(custom)
 	}
 
-	public setTerrain() {
+	public setTerrain(url: string) {
 		const terrainProvider = new Cesium.CesiumTerrainProvider({
-			url: 'http://localhost:9003/terrain/yybEw3Fx',
+			url,
 		})
 
 		this.viewer!.terrainProvider = terrainProvider
@@ -99,38 +112,5 @@ export default class CesiumMapUtil {
 			new GaoDeImageryProvider(),
 			this.viewer.imageryLayers.length - 2
 		)
-	}
-
-	public loadVectorRegion() {
-		const self = this
-		Cesium.GeoJsonDataSource.load('/county.json').then(function (dataSource) {
-			// Add the GeoJSON data to the viewer
-			self.viewer!.dataSources.add(dataSource)
-
-			// Get the entities from the data source
-			var entities = dataSource.entities.values
-			console.log(entities)
-
-			// Loop through the entities and set their properties
-			for (var i = 0; i < entities.length; i++) {
-				var entity = entities[i]
-
-				// Set the polygon properties
-				entity.polygon.material = Cesium.Color.BLUE.withAlpha(0.5)
-				entity.polygon.outlineWidth = 3
-
-				// Set the label properties
-				entity.label.text = entity.name
-				console.log(entity.name)
-
-				entity.label.font = '16px sans-serif'
-				entity.label.fillColor = Cesium.Color.WHITE
-				entity.label.outlineColor = Cesium.Color.BLACK
-				entity.label.outlineWidth = 2
-				entity.label.style = Cesium.LabelStyle.FILL_AND_OUTLINE
-				entity.label.pixelOffset = new Cesium.Cartesian2(0, -30)
-				entity.label.heightReference = Cesium.HeightReference.NONE
-			}
-		})
 	}
 }

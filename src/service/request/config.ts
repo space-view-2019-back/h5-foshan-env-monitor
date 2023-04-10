@@ -19,4 +19,6 @@ const arcgisBasemap =
 	'http://map.geoq.cn/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}'
 // const wmsHost = '/geoserver/w440600/wms?'
 // const arcgisBasemap = '/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}'
-export { BASE_URL, TIME_OUT, ws, wmsHost, arcgisBasemap }
+const terrainUrl = 'http://116.205.233.38:8002/foshanterrain'
+// const terrainUrl = 'http://localhost:8000/terrain'
+export { BASE_URL, TIME_OUT, ws, wmsHost, arcgisBasemap, terrainUrl }

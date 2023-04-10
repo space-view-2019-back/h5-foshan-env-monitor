@@ -934,24 +934,19 @@ export const changeDetail = {
 
 export const timeList = [
 	{
-		id: '1593071005201154051',
-		type: 3,
 		label: '2016年11月-12月',
-		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu2016/tiles/{z}/{x}/{y}.png',
+		url: 'https://tiles.qxsjcloud.com/services/nanhai20161112/tiles/{z}/{x}/{y}.png',
 	},
 	{
-		id: '1593071005201154052',
-		type: 3,
 		label: '2019年12月',
-		url: 'https://tiles.qxsjcloud.com/services/nanhaiqu2019/tiles/{z}/{x}/{y}.png',
+		url: 'https://tiles.qxsjcloud.com/services/nanhai201912/tiles/{z}/{x}/{y}.png',
 	},
 	{
 		label: '2021年5月',
-		layerName: 'Base_foshan_202105',
+		url: 'https://tiles.qxsjcloud.com/services/nanhai202105/tiles/{z}/{x}/{y}.png',
 	},
 	{
 		label: '2022年5月',
-		layerName: 'Base_foshan_202205',
 		url: 'https://tiles.qxsjcloud.com/services/nanhai_202205/tiles/{z}/{x}/{y}.png',
 	},
 ]

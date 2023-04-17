@@ -4,19 +4,23 @@
 <script lang="ts" setup>
 import CesiumMapUtil from '@/utils/CesiumUtil'
 import 'cesium/Build/Cesium/Widgets/widgets.css'
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 import { MapLayersStore } from '@/store/modules/MapLayers'
 import { terrainUrl } from '@/service/request/config'
+
 const layersStore = MapLayersStore()
-function init() {
+const init = () => {
 	CesiumMapUtil.instance().Init('map-container')
-	// const qjGaofen2ImageUrl = 'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'
-	// CesiumMapUtil.instance().addXyzLayer(qjGaofen2ImageUrl)
 	CesiumMapUtil.instance().addRegion()
-	// CesiumMapUtil.instance().loadVectorRegion()
 	CesiumMapUtil.instance().setTerrain(terrainUrl)
 }
 onMounted(init)
+watch(
+	() => layersStore.showContour,
+	(newvalue) => {
+		CesiumMapUtil.instance().updateMaterial(newvalue)
+	}
+)
 </script>
 <style scoped>
 #map-container {
@@ -24,5 +28,10 @@ onMounted(init)
 	width: 100vw;
 	background-color: darkgrey;
 	color: #4cf2d9fe;
+}
+:deep(.compass) {
+	top: unset;
+	bottom: 30px;
+	right: 21.375rem;
 }
 </style>

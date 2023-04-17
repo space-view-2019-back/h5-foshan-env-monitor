@@ -103,11 +103,11 @@ function loadSelect() {
 		if (list[i].url) {
 			layer = MapUtility.instance().addXyzLayer(list[i].url!, 2)
 		} else {
-			layer = MapUtility.instance().addWmsLayer({
-				host,
-				layerName: list[i].layerName!,
-				index: 2,
-			})
+			// layer = MapUtility.instance().addWmsLayer({
+			// 	host,
+			// 	layerName: list[i].layerName!,
+			// 	index: 2,
+			// })
 		}
 		layer.set('name', list[i].label)
 		store.options.push({

@@ -501,8 +501,6 @@ export default class MapUtility {
 			url: '/fsregion.json',
 			baseURL: '',
 		}).then((json) => {
-			console.log(json)
-
 			let features
 
 			try {

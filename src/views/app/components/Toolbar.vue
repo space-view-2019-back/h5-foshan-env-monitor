@@ -23,6 +23,13 @@
 				<div class="switch">
 					<SystemCheckBox :active="store.is3d" @click="store.is3d = !store.is3d">3D</SystemCheckBox>
 				</div>
+				<div class="switch" v-show="store.is3d">
+					<SystemCheckBox
+						:active="store.showContour"
+						@click="store.showContour = !store.showContour"
+						>等高线</SystemCheckBox
+					>
+				</div>
 			</FunctionBox>
 		</div>
 		<div class="site">
@@ -68,7 +75,6 @@
 				<Button @click="Measure" :active="measureActive">距离量算</Button>
 			</FunctionBox>
 		</div>
-
 
 		<!-- 报警 -->
 		<NModal

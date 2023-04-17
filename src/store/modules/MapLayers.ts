@@ -32,6 +32,7 @@ interface Layers {
 	isPicLayerChecked: boolean
 	generateGIF: boolean
 	is3d: boolean
+	showContour: boolean
 }
 
 // const host = '/api/sdss/gis/wms?'
@@ -245,6 +246,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 			isPicLayerChecked: false,
 			generateGIF: false,
 			is3d: false,
+			showContour: false,
 		}
 	},
 	getters: {},
@@ -487,10 +489,20 @@ export const MapLayersStore = defineStore('mapLayer', {
 				if (layers[i].key === key) {
 					if (key === 'WindField') {
 						if (!checked) {
-							MapUtility.instance().MapControl?.removeLayer(toRaw(layers[i].layer))
+							if (this.is3d) {
+								layers[i].layer.removeLayer()
+							} else {
+								MapUtility.instance().MapControl?.removeLayer(toRaw(layers[i].layer))
+							}
 							layers[i].layer = null
 						} else {
-							layers[i].layer = await MapUtility.instance().loadWindLayer(this.getCurrentTime_UTC())
+							if (this.is3d) {
+								layers[i].layer = await CesiumMapUtil.instance().loadWind()
+							} else {
+								layers[i].layer = await MapUtility.instance().loadWindLayer(
+									this.getCurrentTime_UTC()
+								)
+							}
 						}
 						return
 					}

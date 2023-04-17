@@ -21,4 +21,5 @@ const arcgisBasemap =
 // const arcgisBasemap = '/arcgis/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}'
 const terrainUrl = 'http://116.205.233.38:8002/foshanterrain'
 // const terrainUrl = 'http://localhost:8000/terrain'
+// const terrainUrl = 'http://localhost:9003/terrain/3nStz8US'
 export { BASE_URL, TIME_OUT, ws, wmsHost, arcgisBasemap, terrainUrl }

@@ -14,6 +14,8 @@ specifiers:
   axios: ^0.27.2
   buffer: ^6.0.3
   cesium: ^1.103.0
+  cesium-navigation-es6: ^3.0.8
+  cesium-wind: ^1.0.3
   cross-env: ^7.0.3
   echarts: ^5.4.0
   file-saver: ^2.0.5
@@ -55,6 +57,8 @@ dependencies:
   axios: 0.27.2
   buffer: 6.0.3
   cesium: 1.103.0
+  cesium-navigation-es6: 3.0.8
+  cesium-wind: 1.0.3_cesium@1.103.0
   echarts: 5.4.1
   file-saver: 2.0.5
   gcoord: 1.0.5
@@ -1077,6 +1081,21 @@ packages:
 
   /caseless/0.12.0:
     resolution: {integrity: sha512-4tYFyifaFfGacoiObjJegolkwSU4xQNGbVgUiNYVUxbQ2x2lUsFvY4hVgVzGiIe6WLOPqycWXA40l+PWsxthUw==}
+    dev: false
+
+  /cesium-navigation-es6/3.0.8:
+    resolution: {integrity: sha512-RyoY9T02fE9pRNgXCmOD8QlSV5XJ2LPf+O9IpYEkTcyiUztOIwVQwdeT0heHvk+R1eM8jAG6YnRPvfyDsRonEA==}
+    dependencies:
+      cesium: 1.103.0
+    dev: false
+
+  /cesium-wind/1.0.3_cesium@1.103.0:
+    resolution: {integrity: sha512-2nV+MIfEq57qqs3xIwbIYYQ4lVk2WPGULhv8knsW9TQ510jRRyfRvbNdhCSW52MYtiQ+xSpFWY28eM66Jfs80A==}
+    peerDependencies:
+      cesium: '>1.53.0'
+    dependencies:
+      cesium: 1.103.0
+      wind-core: 1.1.2
     dev: false
 
   /cesium/1.103.0:

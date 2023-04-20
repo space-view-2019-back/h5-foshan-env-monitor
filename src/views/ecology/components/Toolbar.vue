@@ -356,7 +356,7 @@ watch(
 
 	.siteType {
 		width: 100%;
-		height: 132px;
+		height: 162px;
 		font-size: 13px;
 		::v-deep(.function-box) {
 			padding-left: 15px;
@@ -369,7 +369,7 @@ watch(
 		}
 		.switch {
 			margin-top: 5px;
-			margin-bottom: 14px;
+			margin-bottom: 10px;
 
 			::v-deep(.n-checkbox-box-wrapper) {
 				width: 16px;

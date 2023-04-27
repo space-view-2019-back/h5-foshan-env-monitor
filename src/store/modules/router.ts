@@ -16,7 +16,7 @@ const jumpViews = [
 		value: '/water',
 	},
 	{
-		label: '生态环境监控',
+		label: '光伏规划',
 		value: '/ecology',
 	},
 	{

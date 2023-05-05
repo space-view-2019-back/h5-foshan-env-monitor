@@ -202,11 +202,11 @@ export default class CesiumMapUtil {
 	}
 
 	public setTerrain(url: string) {
-		const terrainProvider = new Cesium.CesiumTerrainProvider({
-			url,
-		})
+		// const terrainProvider = new Cesium.CesiumTerrainProvider({
+		// 	url,
+		// })
 
-		// const terrainProvider = Cesium.createWorldTerrain()
+		const terrainProvider = Cesium.createWorldTerrain()
 		this.viewer!.terrainProvider = terrainProvider
 		// this.viewer!.scene.globe.terrainExaggeration = 2
 	}

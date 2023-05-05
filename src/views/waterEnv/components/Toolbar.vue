@@ -58,7 +58,7 @@
 					<div>
 						<Button type="watch" align="left" @click="showInfo" :disabled="true">监测点</Button>
 					</div>
-					<div >
+					<div>
 						<Button :disabled="true">河长排名</Button>
 					</div>
 				</div>
@@ -148,6 +148,14 @@ function waterLayerClicked(layers: LayerNode[], key: string, name: string) {
 		return
 	}
 	layersStore.SelectLayer(layers, key)
+
+	// const host = '/wms'
+	// MapUtility.instance().addWmsLayer({
+	// 	host,
+	// 	layerName: 'FOSHAN:20220409T025551_CDOM',
+	// 	// styles: 'CDOM',
+	// 	index: 0,
+	// })
 }
 function funcChecked(key: string, checked: boolean) {
 	switch (key) {

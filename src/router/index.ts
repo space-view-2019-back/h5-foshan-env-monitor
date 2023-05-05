@@ -23,6 +23,11 @@ const routes: Array<RouteRecordRaw> = [
 		component: () => import('@/views/ecology/index.vue'),
 	},
 	{
+		path: '/PV',
+		name: 'PV',
+		component: () => import('@/views/ecology/index.vue'),
+	},
+	{
 		path: '/map',
 		name: 'map',
 		component: () => import('@/views/app/components/Map.vue'),

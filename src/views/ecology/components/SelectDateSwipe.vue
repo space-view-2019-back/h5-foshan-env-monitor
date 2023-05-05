@@ -27,7 +27,7 @@
 
 <script lang="ts" setup>
 import { NSelect } from 'naive-ui'
-import { onMounted, ref, toRaw, onUnmounted } from 'vue'
+import { ref, toRaw, onUnmounted, watch } from 'vue'
 import Bus from '@/utils/eventbus'
 import { swipeStroe } from '@/store/modules/swipeOption'
 import MapUtility from '@/utils/MapUtility'
@@ -40,9 +40,11 @@ import { wmsHost as host } from '@/service/request/config'
 import WebGLLayer from '@/map-ext/WebGLLayer'
 import { GeoJSON } from 'ol/format'
 import VectorSource from 'ol/source/Vector'
+import { routerStore as RouterStore } from '@/store/modules/router'
 
 const store = swipeStroe()
 const storeRef = storeToRefs(store)
+const routerStore = RouterStore()
 const visible = ref(false)
 
 function setVisible(pVisible: boolean) {
@@ -84,7 +86,10 @@ const showSwipeLayers = () => {
 		const layerName = element.layer?.get('name')
 		element.layer.setVisible(layerName == store.leftValue || layerName == store.rightVaue)
 	})
-	PVCeilingLayer.setVisible(store.options[3].layer?.getVisible())
+	console.log(routerStore.currentView.id)
+	PVCeilingLayer.setVisible(
+		store.options[3].layer?.getVisible() && routerStore.currentView.id == '2'
+	)
 }
 
 const PVCeilingLayer = new WebGLLayer({
@@ -94,7 +99,10 @@ const PVCeilingLayer = new WebGLLayer({
 	}),
 })
 PVCeilingLayer.strokeColor = 'rgb(73, 207, 189)'
-PVCeilingLayer.strokeWidth = 2
+PVCeilingLayer.strokeWidth = 0.5
+const setStrokeWidth = (width: number) => {
+	PVCeilingLayer.strokeWidth = width
+}
 function loadSelect() {
 	const list = timeList
 	store.options = []
@@ -152,20 +160,33 @@ function selectHistory(label: string) {
 		}
 	}
 	// const visibility = store.options[3].layer ? store.options[3].layer?.getVisible() : false
-	if (store.options.length > 2) PVCeilingLayer.setVisible(store.options[3].layer?.getVisible())
+	if (store.options.length > 2)
+		PVCeilingLayer.setVisible(
+			store.options[3].layer?.getVisible() && routerStore.currentView.id == '2'
+		)
 }
 Bus.$on('selectHistory', selectHistory)
 Bus.$on('swipe', addToSwipe)
 Bus.$on('removeSwipe', removeSwipe)
 Bus.$on('loadSelect', loadSelect)
 Bus.$on('SwipeDataVisible', setVisible)
+Bus.$on('setPVCeilingStrokeWidth', setStrokeWidth)
 onUnmounted(() => {
 	Bus.$off('selectHistory')
 	Bus.$off('swipe')
 	Bus.$off('removeSwipe')
 	Bus.$off('loadSelect')
 	Bus.$off('SwipeDataVisible')
+	Bus.$off('setPVCeilingStrokeWidth')
 })
+watch(
+	() => routerStore.currentView.id,
+	(newValue, oldValue) => {
+		PVCeilingLayer.setVisible(
+			store.options[3].layer?.getVisible() && routerStore.currentView.id == '2'
+		)
+	}
+)
 </script>
 <style lang="scss">
 .select-date-compare {

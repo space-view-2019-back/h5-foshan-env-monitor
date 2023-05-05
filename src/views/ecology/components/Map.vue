@@ -60,6 +60,7 @@ let changedRangeInfo = reactive({
 
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
+	await MapUtility.instance().addShade()
 	//
 	map = MapUtility.instance().MapControl
 	//图层顺序：天地图影像->高分二影像->行政区划->周边行政区划->遮罩->默认大气指数(AQI)->微站
@@ -160,6 +161,19 @@ async function initMap() {
 	})
 	Bus.$emit('loadSelect')
 	Bus.$emit('selectHistory', timeList[timeList.length - 1].label)
+
+	MapUtility.instance().MapControl?.on('moveend', (e) => {
+		const zoom = e.map.getView().getZoom()!
+		if (zoom < 11.6) {
+			Bus.$emit('setPVCeilingStrokeWidth', 0.5)
+		} else if (zoom >= 11.6 && zoom < 14.4) {
+			Bus.$emit('setPVCeilingStrokeWidth', 0.8)
+		} else if (zoom >= 14.4 && zoom < 16.2) {
+			Bus.$emit('setPVCeilingStrokeWidth', 1.2)
+		} else if (zoom >= 16.2) {
+			Bus.$emit('setPVCeilingStrokeWidth', 1.8)
+		}
+	})
 }
 
 const layerTipVisibility = ref(false)

@@ -51,6 +51,7 @@ let pointWaterInfo = reactive({
 })
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
+	await MapUtility.instance().addShade(true)
 	// MapUtility.instance().addTianditu('img')
 	// MapUtility.instance().addXyzLayer(
 	// 	'https://tiles.qxsjcloud.com/services/qijiang22/tiles/{z}/{x}/{y}.png'

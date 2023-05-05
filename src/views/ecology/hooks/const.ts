@@ -946,7 +946,7 @@ export const timeList = [
 		url: 'https://tiles.qxsjcloud.com/services/nanhai202105/tiles/{z}/{x}/{y}.png',
 	},
 	{
-		label: '2021年10月',
+		label: '2021年11月',
 		url: 'https://tiles.qxsjcloud.com/services/foshanshi21_22/tiles/{z}/{x}/{y}.png',
 	},
 	{

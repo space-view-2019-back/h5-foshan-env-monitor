@@ -88,7 +88,7 @@ const showSwipeLayers = () => {
 	})
 	console.log(routerStore.currentView.id)
 	PVCeilingLayer.setVisible(
-		store.options[3].layer?.getVisible() && routerStore.currentView.id == '2'
+		store.options[4].layer?.getVisible() && routerStore.currentView.id == '2'
 	)
 }
 
@@ -162,7 +162,7 @@ function selectHistory(label: string) {
 	// const visibility = store.options[3].layer ? store.options[3].layer?.getVisible() : false
 	if (store.options.length > 2)
 		PVCeilingLayer.setVisible(
-			store.options[3].layer?.getVisible() && routerStore.currentView.id == '2'
+			store.options[4].layer?.getVisible() && routerStore.currentView.id == '2'
 		)
 }
 Bus.$on('selectHistory', selectHistory)
@@ -183,7 +183,7 @@ watch(
 	() => routerStore.currentView.id,
 	(newValue, oldValue) => {
 		PVCeilingLayer.setVisible(
-			store.options[3].layer?.getVisible() && routerStore.currentView.id == '2'
+			store.options[4].layer?.getVisible() && routerStore.currentView.id == '2'
 		)
 	}
 )

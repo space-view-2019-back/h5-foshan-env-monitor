@@ -93,7 +93,7 @@
 		</span>
 		<div class="item" v-show="routerStore.currentView.id == '2'">
 			<div class="color-p green"></div>
-			<span>工业建筑房顶</span>
+			<span>光伏规划</span>
 		</div>
 	</div>
 	<div class="change-select" v-show="siteType[4].value && routerStore.currentView.id == '3'">

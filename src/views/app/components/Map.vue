@@ -137,8 +137,6 @@ async function initMap() {
 }
 
 function refreshPop(location: number[]) {
-	console.log(window.Cesium.Viewer)
-
 	const resolution = map?.getView().getResolution()
 	const url = layersStore.currentAirNode?.layer
 		.getSource()

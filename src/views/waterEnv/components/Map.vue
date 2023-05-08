@@ -14,19 +14,50 @@
 			</div>
 		</div>
 	</div>
+	<NModal v-model:show="buoyParamVisible">
+		<div class="buoy-param">
+			<h2>{{ currentBuoy?.no }}参数</h2>
+			<span
+				>大气温度：
+				<h1>{{ currentBuoy?.param?.atmHeat.toFixed(2) }}</h1>
+				℃</span
+			>
+			<span
+				>大气湿度：
+				<h1>{{ currentBuoy?.param?.atmHum.toFixed(2) }}</h1>
+				%</span
+			>
+			<span
+				>大气压力：
+				<h1>{{ currentBuoy?.param?.pressure.toFixed(3) }}</h1>
+				MPa</span
+			>
+			<span
+				>风速：
+				<h1>{{ currentBuoy?.param?.windSpeed.toFixed(2) }}</h1>
+				m/s</span
+			>
+			<span
+				>风向：
+				<h1>{{ currentBuoy?.param?.windDirection.toFixed(2) }}</h1>
+				°</span
+			>
+			<span
+				>水温：
+				<h1>{{ currentBuoy?.param?.waterHeat.toFixed(2) }}</h1>
+				℃</span
+			>
+			<div class="close" @click="buoyParamVisible = false">×</div>
+		</div>
+	</NModal>
 </template>
 
 <script lang="ts" setup>
 import { onUnmounted, onMounted, ref, watch, reactive } from 'vue'
 import 'ol/ol.css'
 import MapUtility from '@/utils/MapUtility'
-import { Layer } from 'ol/layer'
-import { Select } from 'ol/interaction'
-import { Style, Fill, Image, Circle, Stroke, Icon } from 'ol/style'
-import MicrostationIcon from '@/assets/images/microstation.png'
-import VectorLayer from 'ol/layer/Vector'
-import VectorSource from 'ol/source/Vector'
 import { Feature, Overlay } from 'ol'
+import { Point } from 'ol/geom'
 import { Coordinate } from 'ol/coordinate'
 import { MapLayersStore } from '@/store/modules/MapLayers'
 import Service from '@/service'
@@ -35,10 +66,109 @@ import { waterStore } from '@/store/modules/water'
 import { commonStore } from '@/store/modules/common'
 import CommonUtil from '@/utils/common'
 import { wmsHost as host } from '@/service/request/config'
+import { Layer } from 'ol/layer'
+import VectorSource from 'ol/source/Vector'
+import VectorLayer from 'ol/layer/Vector'
+import { Icon, Style } from 'ol/style'
+import buoyIcon from '@/assets/imagesWater/buoy.png'
+import { NModal } from 'naive-ui'
 
 const storeCommon = commonStore()
 const layersStore = MapLayersStore()
 const myWaterStore = waterStore()
+
+const open = () => {
+	console.log('websocket linking to buoy info opened!!!!')
+}
+const close = () => {
+	console.log('websocket linking to buoy closed!!!!')
+}
+const message = (msg) => {
+	console.log(msg.data)
+	const data = JSON.parse(msg.data)
+	if (data.content.no) {
+		updateBuoyLocation([data.content])
+	}
+}
+
+interface BuoyParam {
+	atmHeat: number
+	atmHum: number
+	pressure: number
+	windSpeed: number
+	windDirection: number
+	waterHeat: number
+}
+interface Buoy {
+	no: string
+	lat: number
+	lng: number
+	param?: BuoyParam
+}
+
+let buoySource: VectorSource
+const buoyUrl = 'ws://116.205.233.38:9092/socket/message/10'
+let socket: WebSocket
+const buoyParamVisible = ref(false)
+const currentBuoy = ref<Buoy>()
+
+const updateBuoyLocation = (buoyList: Buoy[]) => {
+	buoySource.clear()
+	const features: Feature[] = []
+	buoyList.forEach((buoy) => {
+		const g = new Point([buoy.lat, buoy.lng])
+		const f = new Feature(g)
+		features.push(f)
+		f.set('no', buoy.no)
+		f.set('lat', buoy.lat)
+		f.set('lng', buoy.lng)
+	})
+	buoySource.addFeatures(features)
+}
+const openBuoyInfo = () => {}
+
+const initBuoy = () => {
+	socket = new WebSocket(buoyUrl)
+	socket.onopen = open
+	socket.onmessage = message
+
+	buoySource = new VectorSource()
+	const buoyLayer = new VectorLayer({
+		source: buoySource,
+		style: new Style({
+			image: new Icon({
+				src: buoyIcon,
+				scale: 0.1,
+			}),
+		}),
+	})
+	buoyLayer.set('name', 'buoy')
+	MapUtility.instance().MapControl?.addLayer(buoyLayer)
+	MapUtility.instance().MapControl?.on('singleclick', (e) => {
+		var features = MapUtility.instance().MapControl?.getFeaturesAtPixel(e.pixel, {
+			hitTolerance: 1,
+			layerFilter: (layer) => {
+				return layer.get('name') == 'buoy'
+			},
+		})
+		if (features!.length > 0) {
+			currentBuoy.value = {
+				no: features![0].get('no'),
+				lat: features![0].get('lat'),
+				lng: features![0].get('lng'),
+			}
+			Service.post({
+				url: 'http://116.205.233.38:9092/testData/buoyData',
+				baseURL: '',
+			}).then((res) => {
+				console.log(res)
+
+				currentBuoy.value!.param = res.data.info
+			})
+			buoyParamVisible.value = true
+		}
+	})
+}
 
 let pointWaterInfo = reactive({
 	charger: 'XXX',
@@ -74,29 +204,31 @@ async function initMap() {
 	MapUtility.instance().MapControl?.on('pointermove', (e) => {
 		const hit = MapUtility.instance().MapControl?.hasFeatureAtPixel(e.pixel, {
 			layerFilter: (layer) => {
-				return layer.get('name') == 'section'
+				return layer.get('name') == 'section' || layer.get('name') == 'buoy'
 			},
 		})
 		MapUtility.instance().MapControl!.getTargetElement().style.cursor = hit ? 'pointer' : ''
 	})
 	//
-	MapUtility.instance().MapControl?.on('singleclick', (e) => {
-		var features = MapUtility.instance().MapControl?.getFeaturesAtPixel(e.pixel, {
-			hitTolerance: 1,
-			layerFilter: (layer) => {
-				return layer.get('name') != 'shade' && layer.get('name') != 'region'
-			},
-		})
+	// MapUtility.instance().MapControl?.on('singleclick', (e) => {
+	// 	var features = MapUtility.instance().MapControl?.getFeaturesAtPixel(e.pixel, {
+	// 		hitTolerance: 1,
+	// 		layerFilter: (layer) => {
+	// 			return layer.get('name') != 'shade' && layer.get('name') != 'region'
+	// 		},
+	// 	})
 
-		if (features!.length > 0 && features![0].get('type')) {
-			Bus.$emit('curveChart')
-			return
-		} else {
-			const river = features?.length! > 0 ? features![0].get('name') : '--'
-			const location = MapUtility.instance().MapControl!.getCoordinateFromPixel(e.pixel)
-			refreshPop(river, location)
-		}
-	})
+	// 	if (features!.length > 0 && features![0].get('type')) {
+	// 		Bus.$emit('curveChart')
+	// 		return
+	// 	} else {
+	// 		const river = features?.length! > 0 ? features![0].get('name') : '--'
+	// 		const location = MapUtility.instance().MapControl!.getCoordinateFromPixel(e.pixel)
+	// 		refreshPop(river, location)
+	// 	}
+	// })
+
+	initBuoy()
 }
 
 const layerTipVisibility = ref(false)
@@ -168,6 +300,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
 	layersStore.$reset()
+	socket.close()
 })
 watch(
 	() => storeCommon.isShp,
@@ -268,5 +401,47 @@ watch(
 		color: yellow;
 		cursor: pointer;
 	}
+}
+
+.buoy-param {
+	// height: 300px;
+	// width: 200px;
+	background-color: #08224b;
+	color: rgba(255, 255, 255, 0.862);
+	font-family: '微软雅黑';
+	font-size: 18px;
+	padding: 20px 30px 30px 30px;
+	border-radius: 10px;
+	span {
+		display: block;
+	}
+	h2 {
+		font-size: 24px;
+		font-family: '黑体';
+		font-weight: bold;
+		color: rgb(240, 240, 162);
+		margin-bottom: 10px;
+	}
+	h1 {
+		display: inline;
+		color: rgb(255, 195, 91);
+		font-size: 20px;
+		font-weight: bold;
+		font-style: italic;
+		margin-right: 10px;
+	}
+}
+.close {
+	width: 25px;
+	z-index: 9999;
+	position: absolute;
+	top: 0px;
+	right: 10px;
+	font-size: 25px;
+	// color: yellow;
+}
+.close:hover {
+	color: red;
+	cursor: pointer;
 }
 </style>

@@ -139,7 +139,7 @@ const initBuoy = () => {
 			return new Style({
 				image: new Icon({
 					src: buoyIcon,
-					scale: 0.1,
+					scale: 0.08,
 				}),
 				text: new Text({
 					text: f.get('no'),
@@ -147,7 +147,7 @@ const initBuoy = () => {
 						color: 'white',
 					}),
 					font: '14px 微软雅黑',
-					offsetY: -35,
+					offsetY: 37,
 					backgroundFill: new Fill({
 						color: 'rgba(59, 56, 79,0.8)',
 					}),

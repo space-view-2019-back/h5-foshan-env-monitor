@@ -69,7 +69,7 @@ import { wmsHost as host } from '@/service/request/config'
 import { Layer } from 'ol/layer'
 import VectorSource from 'ol/source/Vector'
 import VectorLayer from 'ol/layer/Vector'
-import { Icon, Style } from 'ol/style'
+import { Fill, Icon, Style, Text } from 'ol/style'
 import buoyIcon from '@/assets/imagesWater/buoy.png'
 import { NModal } from 'naive-ui'
 
@@ -135,16 +135,32 @@ const initBuoy = () => {
 	buoySource = new VectorSource()
 	const buoyLayer = new VectorLayer({
 		source: buoySource,
-		style: new Style({
-			image: new Icon({
-				src: buoyIcon,
-				scale: 0.1,
-			}),
-		}),
+		style: (f) => {
+			return new Style({
+				image: new Icon({
+					src: buoyIcon,
+					scale: 0.1,
+				}),
+				text: new Text({
+					text: f.get('no'),
+					fill: new Fill({
+						color: 'white',
+					}),
+					font: '14px 微软雅黑',
+					offsetY: -35,
+					backgroundFill: new Fill({
+						color: 'rgba(59, 56, 79,0.8)',
+					}),
+					textAlign: 'center',
+					textBaseline: 'middle',
+				}),
+			})
+		},
 	})
 	buoyLayer.set('name', 'buoy')
 	MapUtility.instance().MapControl?.addLayer(buoyLayer)
 	MapUtility.instance().MapControl?.on('singleclick', (e) => {
+		console.log(e.coordinate)
 		var features = MapUtility.instance().MapControl?.getFeaturesAtPixel(e.pixel, {
 			hitTolerance: 1,
 			layerFilter: (layer) => {
@@ -441,7 +457,7 @@ watch(
 	// color: yellow;
 }
 .close:hover {
-	color: red;
+	color: rgb(59, 56, 79);
 	cursor: pointer;
 }
 </style>

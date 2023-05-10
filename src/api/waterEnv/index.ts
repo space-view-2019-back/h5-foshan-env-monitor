@@ -10,6 +10,7 @@ import {
 	getWaterParamModal,
 	getWaterSiteSzjzQuery,
 	getWaterSiteSzjzModal,
+	geWaterDataListQuery,
 } from './modal/basicModal'
 
 enum Api {
@@ -22,6 +23,29 @@ enum Api {
 	getWaterParam = '/station/waterParam', // 水质监测点参数指标总览
 	getWaterSiteSzjz = '/waterRequest/waterSiteSzjz', // 监测站点水质均值
 	getWaterWaterSzjz = '/waterRequest/waterWaterSzjz', // 水源地水质排名
+	geWaterDataList = '/wateData/list', // 水质数据列表
+	getListExcellistExcel = '/wateData/listExcel', // 水质数据列表导出
+}
+
+// 水质数据列表
+export const getListExcellistExcel = (
+	data: geWaterDataListQuery
+): Promise<BasicModal<getWaterHlzjQualityModal[]>> => {
+	return defHttp.post({
+		url: Api.getListExcellistExcel,
+		data,
+		responseType: 'arraybuffer',
+	})
+}
+
+// 水质数据列表
+export const geWaterDataList = (
+	data: geWaterDataListQuery
+): Promise<BasicModal<getWaterHlzjQualityModal[]>> => {
+	return defHttp.post({
+		url: Api.geWaterDataList,
+		data,
+	})
 }
 
 // 河流曲面统计

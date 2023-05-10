@@ -109,3 +109,10 @@ export type getWaterSiteSzjzQuery = {
 	station: string
 	time: string
 }
+
+
+export type geWaterDataListQuery = {
+	endTime: string
+	startTime: string
+	stationId: string
+}

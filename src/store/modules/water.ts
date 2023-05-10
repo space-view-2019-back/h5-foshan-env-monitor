@@ -16,6 +16,9 @@ interface ClockState {
 	waterParamOptions: OptionType[]
 	waterParam: OptionType
 	searchTime: string
+	systemSelectOptions: OptionType[]
+	ParameterIndexDataType: OptionType
+	exportLoading: boolean
 }
 export const waterStore = defineStore('water', {
 	state: (): ClockState => {
@@ -30,6 +33,13 @@ export const waterStore = defineStore('water', {
 			rankingType: '街镇', // 排名类型
 			position: '绝对值', //  相对值 绝对值
 			searchTime: '2022-09-01',
+			systemSelectOptions: [],
+			exportLoading: false,
+			ParameterIndexDataType: {
+				label: '微站',
+				value: '1',
+				id: '',
+			},
 			// 检测点
 			waterParamOptions: [
 				{
@@ -51,6 +61,17 @@ export const waterStore = defineStore('water', {
 		},
 	},
 	actions: {
+		setExportLoading(isLoading) {
+			this.exportLoading = isLoading
+		},
+		setParameterIndexDataType(dataType: string) {
+			this.ParameterIndexDataType =
+				this.systemSelectOptions.find((item) => item.value === dataType) ||
+				this.systemSelectOptions[0]
+		},
+		setSystemSelectOptions(options: OptionType[]) {
+			this.systemSelectOptions = options
+		},
 		setCurrentIndex(index: currentIndexType): void {
 			this.currentIndex = index
 		},

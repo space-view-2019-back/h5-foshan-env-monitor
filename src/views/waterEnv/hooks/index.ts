@@ -17,6 +17,9 @@ import { rankingTypeENUM } from '../enum/index'
 import { waterStore } from '@/store/modules/water'
 import Emits from '@/utils/eventbus'
 import { PicChartColor, EnumPicChartColorType } from '../enum/index'
+import { exportExcel } from '@/utils/index'
+import { format, plusDay } from '@/utils/Date'
+import { useDatetimerange } from '@/hooks/useDate'
 
 // ---------------------
 import { Monitors } from '../../app/hooks/const'
@@ -197,4 +200,47 @@ export const useGetWaterParamData = (params: useGetWaterParamDataType): Ref => {
 		} catch (error) {}
 	}
 	return paramData
+}
+
+export const useWaterModal = (): {
+	excel: any
+	change: any
+	waterModalDefaultTime: Ref
+	showWaterMonitoringModal: Ref
+	stationId: Ref
+	dateTime: Ref
+} => {
+	const showWaterMonitoringModal = ref<boolean>(false)
+	const stationId = ref<string>('')
+	const { dateTime, change, refresh } = useDatetimerange()
+	// 导出EXcel
+	const excel = () => {
+		Emits.$emit('WaterExportExcel')
+	}
+
+	// 时间选择
+	const defaultsValue = ref([
+		new Date(plusDay(format(Date.now(), 'YYYY-MM-DD HH:mm:ss'), -10)),
+		new Date(format(Date.now(), 'YYYY-MM-DD HH:mm:ss')),
+	])
+
+	onMounted(async () => {
+		Emits.$on('showWaterMonitoringModal', (id: string) => {
+			stationId.value = id
+			showWaterMonitoringModal.value = true
+		})
+	})
+
+	onUnmounted(() => {
+		Emits.$off('curveChart')
+	})
+
+	return {
+		excel,
+		waterModalDefaultTime: defaultsValue,
+		stationId,
+		showWaterMonitoringModal,
+		change,
+		dateTime,
+	}
 }

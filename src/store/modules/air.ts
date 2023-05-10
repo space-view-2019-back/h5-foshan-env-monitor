@@ -121,7 +121,7 @@ export const airStore = defineStore('air', {
 			position: '相对值', //  相对值 绝对值
 			trendLatelyTime: '近48小时', // 大气参数趋势时间段
 			ParameterIndexDataType: {
-				label: '街道',
+				label: '微站',
 				value: '1',
 				id: '',
 			},

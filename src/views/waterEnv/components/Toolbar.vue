@@ -56,9 +56,9 @@
 						<Button>报告</Button>
 					</div>
 					<div>
-						<Button type="watch" align="left" @click="showInfo" :disabled="true">监测点</Button>
+						<Button type="watch" align="left" @click="showInfo">监测点</Button>
 					</div>
-					<div >
+					<div>
 						<Button :disabled="true">河长排名</Button>
 					</div>
 				</div>
@@ -76,7 +76,7 @@
 			<CurveChart :visible="cuveChartVisible" @close="cuveChartVisible = false" />
 		</NModal>
 
-		<!-- modal -->
+		<!-- 监测点 -->
 		<NModal
 			v-model:show="showModal"
 			class="warning-table"
@@ -107,11 +107,63 @@
 				<ParameterIndex />
 			</NCard>
 		</NModal>
+
+		<!-- 水质监测点 -->
+		<NModal
+			v-model:show="showWaterMonitoringModal"
+			class="parameter-index water-monitor"
+			preset="card"
+			size="huge"
+			:bordered="false"
+			style="width: 74.625rem"
+		>
+			<template #header>
+				<div class="title">
+					<div class="mack">
+						<img src="@/assets/images/mack.png" alt="" />
+					</div>
+					<div class="content">
+						<div class="title">水质监测点</div>
+						<div class="btn type">
+							<Select
+								:options="water.systemSelectOptions"
+								@change="water.setParameterIndexDataType"
+								:value="water.ParameterIndexDataType.value"
+							>
+								<span class="text">{{ water.ParameterIndexDataType.label }}</span>
+							</Select>
+						</div>
+						<div class="select date btn">
+							<SelectDate
+								type="datetimerange"
+								format="yyyy-MM-DD HH:mm:ss"
+								@change="change"
+								:show-close="false"
+								:value="waterModalDefaultTime"
+								text-align="left"
+							/>
+						</div>
+						<div class="btn" :class="{ prohibit: water.exportLoading }">
+							<div @click="excel">
+								{{ water.exportLoading ? '正在导出...' : '导出' }}
+							</div>
+						</div>
+					</div>
+				</div>
+			</template>
+			<NCard>
+				<WaterMonitoringStation
+					:dateTime="dateTime"
+					:defaultsTime="waterModalDefaultTime"
+					:stationId="stationId"
+				/>
+			</NCard>
+		</NModal>
 	</div>
 </template>
 
 <script setup lang="ts">
-import { onUnmounted, reactive, ref, watch } from 'vue'
+import { onUnmounted, reactive, ref, watch, onMounted } from 'vue'
 import { NModal, NCard, NCheckbox } from 'naive-ui'
 import CurveChart from './CurveChart.vue'
 import Radio from '@/components/Radio.vue'
@@ -122,25 +174,22 @@ import { MapLayersStore } from '@/store/modules/MapLayers'
 import { storeToRefs } from 'pinia'
 import MapUtility from '@/utils/MapUtility'
 import Bus from '@/utils/eventbus'
+import { format, plusDay } from '@/utils/Date'
 import { waterStore } from '@/store/modules/water'
 import { airStore } from '@/store/modules/air'
 import ParameterIndex from './ParameterIndex.vue'
 import SystemCheckBox from '@/components/SystemCheckBox.vue'
+import WaterMonitoringStation from './WaterMonitoringStation.vue'
+import { asyncData } from '@/store/modules/asyncData'
+import { useDatetimerange } from '@/hooks/useDate'
+import SelectDate from '@/components/selectDate.vue'
+import { useWaterModal } from '../hooks/index'
 
-const air = airStore()
 const layersStore = MapLayersStore()
 const layersRef = storeToRefs(layersStore)
 const water = waterStore()
 
-const radioIndex = ref<string>('0')
-const radioConfig = ['水质热力图', '河道分段', '遥感图层']
-
-const checked = ref(true)
-
 const typeValue = ref<string>('AQI')
-const indexChange = (val: string) => {
-	typeValue.value = val
-}
 
 function waterLayerClicked(layers: LayerNode[], key: string, name: string) {
 	water.setCurrentIndex({ key, label: name })
@@ -171,7 +220,12 @@ const showModal = ref<boolean>(false)
 
 const showInfo = () => {
 	showModal.value = true
+	// Bus.$emit('showWaterMonitoringModal')
 }
+
+// 水质数据列表
+const { excel, stationId, waterModalDefaultTime, showWaterMonitoringModal, dateTime, change } =
+	useWaterModal()
 
 const setPosition = (position: string) => {
 	water.setPosition(position)
@@ -184,6 +238,18 @@ watch(
 		layersStore.SelectLayer(layersStore.waterLayers, layersStore.currentAirNode?.key!)
 	}
 )
+
+const getParameterIndexSelect = async () => {
+	// const res = await getSystemSelect('TOTAL_CENTER_SELECT')
+	// air.setSystemSelectOptions(JSON.parse(res.data.info || '[]'))
+	const res = '[{"label":"微站","value":"1"}]'
+	water.setSystemSelectOptions(JSON.parse(res || '[]'))
+}
+
+onMounted(() => {
+	getParameterIndexSelect()
+})
+
 onUnmounted(() => {
 	Bus.$off('curveChart')
 })

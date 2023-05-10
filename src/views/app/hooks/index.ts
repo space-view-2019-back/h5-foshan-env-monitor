@@ -1,6 +1,6 @@
 import { Ref, watch, ref, onMounted, onUnmounted } from 'vue'
 import { getCurveChartApi, getAtmosphereSiteYaogan } from '@/api/atmosphere/chart'
-import { getTotalInfo } from '@/api/atmosphere/index'
+import { getTotalInfo, totalExcel } from '@/api/atmosphere/index'
 import { getTimeInAnHour, format, plusDay, toBJ_Timestamp } from '@/utils/Date'
 import { timeStore } from '@/store/modules/time'
 import { airStore } from '@/store/modules/air'
@@ -13,7 +13,7 @@ import { getLastPramValue } from '@/api/atmosphere/basic'
 import { IndexType } from '@/utils/const'
 import Emits from '@/utils/eventbus'
 import { getWaterTimeListModal } from '@/api/waterEnv/modal/basicModal'
-import { exportEXcel } from '@/utils/index'
+import { exportExcel } from '@/utils/index'
 
 import { Monitors, RankingData, ParameterIndexData, ReportData, WarningData } from './const'
 
@@ -75,16 +75,20 @@ export const useGetAirLineChart = (): {
 				if (dateType.value === '国控站数据') {
 					// getCurveChart(startTime, endTime)
 					const query = {
-						site_id: '1373A',
-						data_type: 'AQI',
+						siteId: '1373A',
+						paramType: 'AQI',
+						startTime: format(startTime.getTime(), 'YYYY-MM-DD HH:mm:ss'),
+						endTime: format(endTime.getTime(), 'YYYY-MM-DD HH:mm:ss'),
 					}
 					mockData(query)
 				}
 				if (dateType.value === '遥感计算数据') {
 					// getYaoGan(startTime, endTime)
 					const query = {
-						site_id: '1377A',
-						data_type: 'AQI',
+						siteId: '1377A',
+						paramType: 'AQI',
+						startTime: format(startTime.getTime(), 'YYYY-MM-DD HH:mm:ss'),
+						endTime: format(endTime.getTime(), 'YYYY-MM-DD HH:mm:ss'),
 					}
 					mockData(query)
 				}
@@ -94,8 +98,8 @@ export const useGetAirLineChart = (): {
 
 	const mockData = async (query: any) => {
 		const res = await getCurveChartApi(query)
-		if (res.data.code === 1) {
-			const { pred = [], true: current = [] } = res.data[query.data_type]
+		if (res.data.success) {
+			const { pred = [], true: current = [] } = res.data.info
 			charData.value = current
 			console.log(charData.value, 'charData.value ')
 		}
@@ -103,7 +107,7 @@ export const useGetAirLineChart = (): {
 
 	const getQuery = () => {
 		const baseTime = trendLatelyTimeValue[air.trendLatelyTime] || 0
-		const currentTime = new Date(`${time.currentDate} ${time.currentTime}`).getTime()
+		const currentTime = new Date().getTime()
 		const [startTime, endTime] = [
 			getTimeInAnHour(currentTime, -baseTime),
 			getTimeInAnHour(currentTime, baseTime),
@@ -171,9 +175,15 @@ export const useGetAirLineChart = (): {
 
 	onMounted(() => {
 		// ---------------------------------------------------
+
+		const { startTime, endTime } = getQuery()
+
+		// getCurveChart(startTime, endTime)
 		const query = {
-			site_id: '1373A',
-			data_type: 'AQI',
+			siteId: '1373A',
+			paramType: 'AQI',
+			startTime: format(startTime.getTime(), 'YYYY-MM-DD HH:mm:ss'),
+			endTime: format(endTime.getTime(), 'YYYY-MM-DD HH:mm:ss'),
 		}
 		mockData(query)
 		// ---------------------------------------------------
@@ -312,8 +322,7 @@ export const useRankingTable = (loading: Ref) => {
 			id: index + 1,
 		}))
 
-		console.log(data.value);
-		
+		console.log(data.value)
 
 		loading.value = false
 	}
@@ -526,7 +535,6 @@ export const getMonthData = (): {
 }
 
 // 获取统计数据
-
 export const useParameterIndexTableList = (times: Ref) => {
 	const loading = ref<boolean>(false)
 	const tableData = ref()
@@ -538,14 +546,25 @@ export const useParameterIndexTableList = (times: Ref) => {
 			times.value = time
 		})
 
-		Emits.$on('parameterIndexExportExcel', () => {
+		Emits.$on('parameterIndexExportExcel', async () => {
 			if (air.exportLoading) {
 				return
 			}
 			if (tableData.value.length) {
 				air.setExportLoading(true)
+				const query = {
+					startTime: times.value[0],
+					endTime: times.value[1],
+					paramType: air.parameterIndexValue,
+					stationType: Number(air.ParameterIndexDataType.value),
+				}
+				const res = await totalExcel(query)
+				exportExcel(res.data, res, () => {
+					setTimeout(() => {
+						air.setExportLoading(false)
+					}, 1000)
+				})
 			}
-			excel()
 		})
 	})
 
@@ -565,63 +584,21 @@ export const useParameterIndexTableList = (times: Ref) => {
 			stationType: Number(air.ParameterIndexDataType.value),
 		}
 
-		// const res = await getTotalInfo(query)
-		// if (res.data.success) {
-		// 	tableData.value = res.data.info.map((item) => ({
-		// 		...item,
-		// 		errorList: item.errorList?.join(' '),
-		// 	}))
-		// }
+		const res = await getTotalInfo(query)
+		if (res.data.success) {
+			tableData.value = res.data.info.map((item) => ({
+				...item,
+				errorList: item.errorList?.join(' '),
+			}))
+		}
 
-		tableData.value = ParameterIndexData.map((item) => ({
-			...item,
-			errorList: item.errorList?.join(' '),
-		}))
+		// tableData.value = ParameterIndexData.map((item) => ({
+		// 	...item,
+		// 	errorList: item.errorList?.join(' '),
+		// }))
 		loading.value = false
 	}
 
-	const excel = () => {
-		const data = tableData.value.map((item) => {
-			item.maxTime = toBJ_Timestamp(item.maxTime)?.replace('T', ' ')
-			if (Array.isArray(item.errorList)) {
-				item.errorList = item.errorList.join(' ')
-			}
-			return { ...item }
-		})
-		let fields
-		if (air.parameterIndexValue === 'AQI') {
-			fields = {
-				name: air.ParameterIndexDataType.label,
-				errorList: '首要污染物',
-				aqi: '空气质量指数',
-				aqiLevel: '空气质量情况',
-				aqiMax: '最大值',
-				no2: 'No2',
-				o3: 'O3',
-				so2: 'So2',
-				pm2_5: 'Pm2.5',
-				pm10: 'Pm10',
-				co: 'Co',
-				maxTime: '最大污染时间',
-			}
-		} else {
-			fields = {
-				name: air.ParameterIndexDataType.label,
-				avgValue: '平均值',
-				avgLevel: '质量等级',
-				avgIaqiValue: 'IAQI',
-				maxValue: '最大值',
-				maxTime: '最大污染时间',
-			}
-		}
-		const startDate = times.value[0].split(' ')[0].split('-') || []
-		const startTime = times.value[0].split(' ')[1].split(':')[0] || ''
-		const endDate = times.value[1].split(' ')[0].split('-') || []
-		const endTime = times.value[1].split(' ')[1].split(':')[0] || []
-
-		const fileName = `${air.ParameterIndexDataType.label}_${air.parameterIndexValue}_${startDate[1]}${startDate[2]}${startTime}-${endDate[1]}${endDate[2]}${endTime}`
-		exportEXcel(data, fields, fileName)
-	}
 	onUnmounted(() => {
 		Emits.$off('changeParameterIndexTime')
 		Emits.$off('parameterIndexExportExcel')

@@ -228,7 +228,7 @@
 					<div class="content">
 						<div class="title">统计中心</div>
 						<div class="btns">
-							<!-- <div class="btn type">
+							<div class="btn type">
 								<Select
 									:options="air.systemSelectOptions"
 									@change="air.setParameterIndexDataType"
@@ -236,7 +236,7 @@
 								>
 									<span class="text">{{ air.ParameterIndexDataType.label }}</span>
 								</Select>
-							</div> -->
+							</div>
 							<div class="btn index">
 								<Select
 									:options="airData.options"
@@ -295,6 +295,7 @@ import { getSystemSelect } from '@/api/atmosphere/index'
 import { useDatetimerange } from '@/hooks/useDate'
 import * as MeasureUtil from '@/utils/Measure'
 import { useDataPicker } from '@/hooks/useDatePicker'
+import { format, plusDay } from '@/utils/Date'
 
 const store = MapLayersStore()
 const air = airStore()
@@ -409,8 +410,10 @@ const getParameterIndexWidth = () => {
 }
 
 const getParameterIndexSelect = async () => {
-	const res = await getSystemSelect('TOTAL_CENTER_SELECT')
-	air.setSystemSelectOptions(JSON.parse(res.data.info || '[]'))
+	// const res = await getSystemSelect('TOTAL_CENTER_SELECT')
+	const res = '[{"label":"微站","value":"1"}]'
+	// air.setSystemSelectOptions(JSON.parse(res.data.info || '[]'))
+	air.setSystemSelectOptions(JSON.parse(res || '[]'))
 }
 
 onMounted(() => {
@@ -428,7 +431,13 @@ const airLayersClick = (layers: LayerNode[], key: string) => {
 
 // 时间选择
 const paramIndexTimes = ref<string[]>([])
-const { dateTime, change, defaultsValue, refresh } = useDatetimerange()
+
+// 时间选择
+const defaultsValue = ref([
+	new Date(plusDay(format(Date.now(), 'YYYY-MM-DD HH:mm:ss'), -10)),
+	new Date(format(Date.now(), 'YYYY-MM-DD HH:mm:ss')),
+])
+const { dateTime, change, refresh } = useDatetimerange()
 
 watch([() => dateTime.value], () => {
 	Bus.$emit('changeParameterIndexTime', dateTime.value)

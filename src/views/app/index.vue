@@ -51,6 +51,7 @@ import SearchVue from '@/components/Search.vue'
 import { getWaterTimeListModal } from '@/api/waterEnv/modal/basicModal'
 import { AirLayers } from './hooks/const'
 import { getWaterTimeList } from '@/api/waterEnv/index'
+import { getAtmParamType } from '@/api/atmosphere/basic'
 import { waterStore } from '@/store/modules/water'
 import Bus from '@/utils/eventbus'
 
@@ -69,12 +70,17 @@ Bus.$on('set3d', (value: boolean) => {
 useGetTimeLineData()
 
 // const { data: monthData } = getMonthData()
-// onMounted(() => {
-// 	console.log(mapStore, 'mapStore')
-// })
 
 const times = ref<getWaterTimeListModal[]>()
 onMounted(async () => {
+	const paramTypes =  await getAtmParamType()
+	dataStore.initIndexOptions(
+		paramTypes.data.info.map((item: any) => ({
+			label: item.replace('_', '.'),
+			value: item.replace('_', '.'),
+		}))
+	)
+
 	const res = await getWaterTimeList()
 	times.value = [...res.data.data, ...res.data.data]
 })

@@ -1,15 +1,20 @@
 import defHttp from '@/service/index'
 
 enum Api {
-	CurveChartURL = '/atmosphere/forecast',
+	CurveChartURL = '/atmosphere/siteForecast',
 	getAtmosphereSiteYaogan = '/atmosphere/atmosphereSiteYaogan',
 }
 
 // 站点预测
 export const getCurveChartApi = (params: any) => {
-	return defHttp.get({
+	return defHttp.post({
 		url: Api.CurveChartURL,
-		params,
+		data: {
+			...params,
+			queryPred: true,
+			queryYg: true,
+			siteId: '3350A',
+		},
 	})
 }
 

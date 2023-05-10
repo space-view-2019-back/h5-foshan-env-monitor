@@ -35,6 +35,16 @@ enum Api {
 	getAtmosphereQiyeYaogan = '/atmosphere/atmosphereQiyeYaogan', // 获取企业污染排名
 	getTotalInfo = '/atmosphere/totalInfo', // 统计中心
 	getSystemSelect = '/other/getSystemSelect', // 获取系统下拉框
+	totalExcel = '/atmosphere/totalExcel', // 获取系统下拉框
+}
+
+// 统计中心
+export const totalExcel = (data: getTotalInfoQuery): Promise<BasicModal<getTotalInfoModal[]>> => {
+	return defHttp.post({
+		url: Api.totalExcel,
+		data,
+		responseType: 'arraybuffer',
+	})
 }
 
 // 获取系统下拉框

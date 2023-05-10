@@ -186,7 +186,7 @@ export default class MapUtility {
 			})
 		)
 		await this.addRegion()
-		await this.addShade()
+		// await this.addShade()
 		// this.addWmsLayer({
 		// 	host,
 		// 	layerName: 'bound',
@@ -202,7 +202,7 @@ export default class MapUtility {
 	 */
 	public addWmsLayer(option: AddLayerOptions): Layer {
 		option.format = option.format ? option.format : 'PNG'
-		const wmsLayer = new TileLayer({
+		const wmsLayer = new CanvasTile({
 			source: new TileWMS({
 				url: option.host,
 				params: {
@@ -447,15 +447,15 @@ export default class MapUtility {
 							color: 'transparent',
 						}),
 						stroke: new Stroke({
-							color: 'yellow',
-							width: 3,
+							color: 'rgba(255,255,0,0.6)',
+							width: 1,
 						}),
 						text: new Text({
 							text: f.get('Name'),
 							fill: new Fill({
 								color: 'yellow',
 							}),
-							font: '20px 微软雅黑',
+							font: '16px 微软雅黑',
 						}),
 					})
 				},
@@ -496,7 +496,18 @@ export default class MapUtility {
 			return vLyr
 		})
 	}
-	public async addShade() {
+	public async addShade(isWater?: boolean) {
+		if (isWater) {
+			const nanHai = this.streetFeatures.find((p) => {
+				return p.get('Name') == '南海区'
+			})
+			const fs = []
+			//@ts-ignore
+			fs.push(nanHai)
+			this.draw(fs)
+			return
+		}
+
 		await Service.get({
 			url: '/fsregion.json',
 			baseURL: '',
@@ -592,7 +603,7 @@ export default class MapUtility {
 				}),
 				stroke: new Stroke({
 					color: 'yellow',
-					width: 2,
+					width: 0,
 				}),
 			}),
 		})

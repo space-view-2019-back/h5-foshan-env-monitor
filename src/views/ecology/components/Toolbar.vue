@@ -76,25 +76,27 @@
 
 		<div class="contaminationStatus"></div>
 	</div>
-	<div class="change-legend" v-show="siteType[4].value">
-		<div class="item">
-			<div class="color-p pink"></div>
-			<span>拆除房屋用地</span>
-		</div>
-		<div class="item">
-			<div class="color-p"></div>
-			<span>新建房屋用地</span>
-		</div>
-		<div class="item">
-			<div class="color-p light-blue"></div>
-			<span>新建道路用地</span>
-		</div>
-		<div class="item">
+	<div class="change-legend" v-show="siteType[4].value || routerStore.currentView.id == '2'">
+		<span v-show="siteType[4].value && routerStore.currentView.id == '3'">
+			<div class="item">
+				<div class="color-p pink"></div>
+				<span>拆除房屋用地</span>
+			</div>
+			<div class="item">
+				<div class="color-p"></div>
+				<span>新建房屋用地</span>
+			</div>
+			<div class="item">
+				<div class="color-p light-blue"></div>
+				<span>新建道路用地</span>
+			</div>
+		</span>
+		<div class="item" v-show="routerStore.currentView.id == '2'">
 			<div class="color-p green"></div>
-			<span>工业建筑房顶</span>
+			<span>光伏规划</span>
 		</div>
 	</div>
-	<div class="change-select" v-show="siteType[4].value">
+	<div class="change-select" v-show="siteType[4].value && routerStore.currentView.id == '3'">
 		<div class="font">
 			<div style="width: 60px">图斑：</div>
 		</div>
@@ -124,9 +126,11 @@ import Service from '@/service'
 import { GeoJSON } from 'ol/format'
 import VectorLayer from 'ol/layer/Vector'
 import VectorSource from 'ol/source/Vector'
+import { routerStore as RouterStore } from '@/store/modules/router'
 
 const ecology = ecologyStore()
 const layersStore = MapLayersStore()
+const routerStore = RouterStore()
 
 const siteType = ref([
 	{
@@ -157,6 +161,7 @@ const siteType = ref([
 		label: '变化图斑',
 		value: false,
 		layer: null,
+		prohibit: routerStore.currentView.id == '2',
 	},
 ])
 
@@ -294,7 +299,7 @@ const changeUpdate = (value, option) => {
 						}),
 						stroke: new Stroke({
 							color: element.color,
-							width: 2,
+							width: 1,
 						}),
 					}),
 				})
@@ -332,6 +337,15 @@ watch(
 	() => siteType.value[4].value,
 	(isVisible) => {
 		setChangeVisible(isVisible)
+	}
+)
+watch(
+	() => routerStore.currentView.id,
+	(newValue, oldValue) => {
+		siteType.value[4].prohibit = routerStore.currentView.id == '2'
+		if (newValue == '2') {
+			siteType.value[4].value = false
+		}
 	}
 )
 </script>

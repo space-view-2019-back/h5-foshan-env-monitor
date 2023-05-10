@@ -84,6 +84,7 @@ MapUtility.instance().airClickFunc = (e: MapBrowserEvent<any>) => {
 }
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
+	await MapUtility.instance().addShade()
 	//
 	map = MapUtility.instance().MapControl
 
@@ -136,8 +137,6 @@ async function initMap() {
 }
 
 function refreshPop(location: number[]) {
-	console.log(window.Cesium.Viewer)
-
 	const resolution = map?.getView().getResolution()
 	const url = layersStore.currentAirNode?.layer
 		.getSource()

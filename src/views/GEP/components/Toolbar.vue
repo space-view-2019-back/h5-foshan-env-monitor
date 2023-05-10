@@ -38,7 +38,7 @@
 			</FunctionBox>
 		</div>
 		<div class="culture">
-			<FunctionBox align="center" title="物质产品" type="atmosphere">
+			<FunctionBox align="center" title="文化服务" type="atmosphere">
 				<Button
 					v-for="(item, index) in GEP.cultureBtns"
 					:active="GEP.currentType.value === item.value"

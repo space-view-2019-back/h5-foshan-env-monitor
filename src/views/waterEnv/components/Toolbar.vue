@@ -197,6 +197,14 @@ function waterLayerClicked(layers: LayerNode[], key: string, name: string) {
 		return
 	}
 	layersStore.SelectLayer(layers, key)
+
+	// const host = '/wms'
+	// MapUtility.instance().addWmsLayer({
+	// 	host,
+	// 	layerName: 'FOSHAN:20220409T025551_CDOM',
+	// 	// styles: 'CDOM',
+	// 	index: 0,
+	// })
 }
 function funcChecked(key: string, checked: boolean) {
 	switch (key) {

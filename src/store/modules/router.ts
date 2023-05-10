@@ -8,18 +8,27 @@ interface airStoreType {
 
 const jumpViews = [
 	{
+		id: '0',
 		label: '大气监控',
 		value: '/air',
 	},
 	{
+		id: '1',
 		label: '水环境监控',
 		value: '/water',
 	},
 	{
+		id: '2',
 		label: '光伏规划',
+		value: '/PV',
+	},
+	{
+		id: '3',
+		label: '土地利用',
 		value: '/ecology',
 	},
 	{
+		id: '4',
 		label: 'GEP一张图',
 		value: '/GEP',
 	},

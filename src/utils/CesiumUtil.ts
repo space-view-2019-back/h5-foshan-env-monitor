@@ -5,6 +5,9 @@ import { GaoDeImageryProvider } from './GaodeTileProvider'
 import CesiumWind from '@/cesium-wind'
 import CesiumNavigation from 'cesium-navigation-es6'
 
+const cesium_token =
+	'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJjZDgxNzBhNS1hOTRiLTQ3MDktYjAzNi03NDVkMGY2YzQ4NzUiLCJpZCI6MzM1MzAsImlhdCI6MTU5ODg2MTc0OX0.hKEx-raTxAbjjZk7KI5TP3uHRtQC2vssoPz7SFh2zpU'
+
 export default class CesiumMapUtil {
 	static m_util
 	public viewer: Cesium.Viewer | undefined
@@ -33,6 +36,7 @@ export default class CesiumMapUtil {
 		return this.m_util
 	}
 	public Init(containerId: string) {
+		Cesium.Ion.defaultAccessToken = cesium_token
 		const viewer = new Cesium.Viewer(containerId, {
 			baseLayerPicker: false,
 			fullscreenButton: false,
@@ -202,11 +206,11 @@ export default class CesiumMapUtil {
 	}
 
 	public setTerrain(url: string) {
-		const terrainProvider = new Cesium.CesiumTerrainProvider({
-			url,
-		})
+		// const terrainProvider = new Cesium.CesiumTerrainProvider({
+		// 	url,
+		// })
 
-		// const terrainProvider = Cesium.createWorldTerrain()
+		const terrainProvider = Cesium.createWorldTerrain()
 		this.viewer!.terrainProvider = terrainProvider
 		// this.viewer!.scene.globe.terrainExaggeration = 2
 	}

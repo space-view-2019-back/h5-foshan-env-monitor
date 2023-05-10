@@ -11,6 +11,7 @@ import MapUtility from '@/utils/MapUtility'
 
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
+	await MapUtility.instance().addShade()
 }
 
 onMounted(initMap)

@@ -72,6 +72,7 @@ import VectorLayer from 'ol/layer/Vector'
 import { Fill, Icon, Style, Text } from 'ol/style'
 import buoyIcon from '@/assets/imagesWater/buoy.png'
 import { NModal } from 'naive-ui'
+import { ws_buoy } from '@/service/request/config'
 
 const storeCommon = commonStore()
 const layersStore = MapLayersStore()
@@ -107,7 +108,7 @@ interface Buoy {
 }
 
 let buoySource: VectorSource
-const buoyUrl = 'ws://116.205.233.38:9092/socket/message/10'
+const buoyUrl = ws_buoy + '/10'
 let socket: WebSocket
 const buoyParamVisible = ref(false)
 const currentBuoy = ref<Buoy>()
@@ -139,15 +140,15 @@ const initBuoy = () => {
 			return new Style({
 				image: new Icon({
 					src: buoyIcon,
-					scale: 0.08,
+					scale: 0.06,
 				}),
 				text: new Text({
 					text: f.get('no'),
 					fill: new Fill({
 						color: 'white',
 					}),
-					font: '14px 微软雅黑',
-					offsetY: 37,
+					font: '12px 微软雅黑',
+					offsetY: 30,
 					backgroundFill: new Fill({
 						color: 'rgba(59, 56, 79,0.8)',
 					}),
@@ -174,8 +175,7 @@ const initBuoy = () => {
 				lng: features![0].get('lng'),
 			}
 			Service.post({
-				url: 'http://116.205.233.38:9092/testData/buoyData',
-				baseURL: '',
+				url: 'testData/buoyData',
 			}).then((res) => {
 				console.log(res)
 
@@ -207,7 +207,7 @@ async function initMap() {
 	// await MapUtility.instance().addSaroundRegion()
 	// await MapUtility.instance().addShade()
 	// await MapUtility.instance().addWaterResLayers()
-	// await MapUtility.instance().addRiverSection()
+	await MapUtility.instance().addRiverSection()
 	MapUtility.instance().addWmsLayer({
 		host,
 		// styles: 'Base_foshan_202205',
@@ -226,25 +226,23 @@ async function initMap() {
 		MapUtility.instance().MapControl!.getTargetElement().style.cursor = hit ? 'pointer' : ''
 	})
 	//
-	// MapUtility.instance().MapControl?.on('singleclick', (e) => {
-	// 	var features = MapUtility.instance().MapControl?.getFeaturesAtPixel(e.pixel, {
-	// 		hitTolerance: 1,
-	// 		layerFilter: (layer) => {
-	// 			return layer.get('name') != 'shade' && layer.get('name') != 'region'
-	// 		},
-	// 	})
+	MapUtility.instance().MapControl?.on('singleclick', (e) => {
+		var features = MapUtility.instance().MapControl?.getFeaturesAtPixel(e.pixel, {
+			hitTolerance: 1,
+			layerFilter: (layer) => {
+				return layer.get('name') == 'section'
+			},
+		})
 
-	// 	if (features!.length > 0 && features![0].get('type')) {
-	// 		Bus.$emit('curveChart')
-	// 		return
-	// 	} else {
-	// 		const river = features?.length! > 0 ? features![0].get('name') : '--'
-	// 		const location = MapUtility.instance().MapControl!.getCoordinateFromPixel(e.pixel)
-	// 		refreshPop(river, location)
-	// 	}
-	// })
+		if (features!.length > 0 && features![0].get('type')) {
+			console.log(features![0])
+
+			Bus.$emit('showWaterMonitoringModal', features![0].get('id'))
+		}
+	})
 
 	initBuoy()
+	console.log(MapUtility.instance().MapControl?.getLayers())
 }
 
 const layerTipVisibility = ref(false)

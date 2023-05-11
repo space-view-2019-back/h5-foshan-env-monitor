@@ -5,6 +5,7 @@ import { Geometry, Point } from 'ol/geom'
 
 enum Api {
 	stationUrl = '/stations.json',
+	waterStationUrl = '/station/list',
 }
 
 export async function getAirStations() {
@@ -15,8 +16,6 @@ export async function getAirStations() {
 			type: 1,
 		},
 	}).then((res) => {
-		// const records = res.data.info.records
-		console.log(res)
 		const features: Feature<Geometry>[] = []
 		res.data.forEach((element) => {
 			const feature = new Feature(new Point([element['lng'], element['lat']]))
@@ -32,7 +31,7 @@ export async function getAirStations() {
 export async function getRiverSections(type: number) {
 	let features: Feature[] = []
 	await Service.post({
-		url: Api.stationUrl,
+		url: Api.waterStationUrl,
 		data: {
 			type,
 		},

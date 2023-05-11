@@ -945,11 +945,26 @@ export default class MapUtility {
 	public async addRiverSection(pstyle?: StyleLike, circle?: boolean, layer?: any) {
 		const style = pstyle
 			? pstyle
-			: new Style({
-					image: new Icon({
-						src: sectionIcon,
-					}),
-			  })
+			: (f) => {
+					return new Style({
+						image: new Icon({
+							src: sectionIcon,
+						}),
+						text: new Text({
+							text: f.get('name'),
+							fill: new Fill({
+								color: 'white',
+							}),
+							font: '12px 微软雅黑',
+							offsetY: 25,
+							backgroundFill: new Fill({
+								color: 'rgba(59, 56, 79,0.8)',
+							}),
+							textAlign: 'center',
+							textBaseline: 'middle',
+						}),
+					})
+			  }
 		const autoFeatures = await getRiverSections(4)
 		if (circle) {
 			layer.layer = this.generateCircle(autoFeatures)

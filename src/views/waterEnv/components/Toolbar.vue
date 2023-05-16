@@ -22,14 +22,15 @@
 		<div class="parameter">
 			<FunctionBox>
 				<div class="content">
-					<Button
-						v-for="item in layersStore.waterLayers"
-						:active="item.active"
-						@click="waterLayerClicked(layersStore.waterLayers, item.key, item.name)"
-						:key="item.id"
-						:disabled="item.disabled"
-						>{{ item.name }}</Button
-					>
+					<div v-for="item in layersStore.waterLayers" v-show="!item.hide">
+						<Button
+							:active="item.active"
+							@click="waterLayerClicked(layersStore.waterLayers, item.key, item.name)"
+							:key="item.id"
+							:disabled="item.disabled"
+							>{{ item.name }}</Button
+						>
+					</div>
 				</div>
 			</FunctionBox>
 		</div>
@@ -343,7 +344,6 @@ onUnmounted(() => {
 	.parameter {
 		margin-top: 8px;
 		width: 100%;
-		height: 532px;
 		.function-box {
 			background-image: url(@/assets/imagesWater/parameter.png);
 			background-size: 100% 100%;

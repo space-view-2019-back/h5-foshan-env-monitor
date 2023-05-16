@@ -333,12 +333,29 @@ watch(
 		}
 	}
 )
+const list1 = ['CHLA', 'Cyanobacteria', 'Turb', 'CDOM', 'DOC', 'Color']
+const list2 = ['CHLA', 'Suspended', 'Transparency']
+const list3 = ['CODMn', 'DO', 'NH3N', 'pH', 'TP', 'TN', 'Turb']
 watch(
 	() => myWaterStore.searchTime,
-	() => {
+	(newValue) => {
+		if (newValue == '2022-04-08') {
+			setLayerParamList(list2)
+		} else if (newValue == '2022-04-09') {
+			setLayerParamList(list1)
+		} else {
+			setLayerParamList(list3)
+		}
+
 		layersStore.SelectLayer(layersStore.waterLayers, layersStore.currentAirNode?.key!)
 	}
 )
+
+const setLayerParamList = (list: string[]) => {
+	layersStore.waterLayers.forEach((l) => {
+		l.hide = list.indexOf(l.key) < 0
+	})
+}
 </script>
 
 <style lang="scss" scoped>

@@ -147,7 +147,7 @@ const WaterLayers: LayerNode[] = [
 		name: 'WQI',
 		active: false,
 		layerType: 1,
-		disabled: true,
+		hide: true,
 	},
 	{
 		id: 1,
@@ -183,7 +183,7 @@ const WaterLayers: LayerNode[] = [
 		name: 'BOD5',
 		active: false,
 		layerType: 1,
-		disabled: true,
+		hide: true,
 	},
 	{
 		id: 6,
@@ -191,7 +191,7 @@ const WaterLayers: LayerNode[] = [
 		name: 'COD',
 		active: false,
 		layerType: 1,
-		disabled: true,
+		hide: true,
 	},
 	{
 		id: 7,
@@ -213,7 +213,7 @@ const WaterLayers: LayerNode[] = [
 		name: '电导率',
 		active: false,
 		layerType: 1,
-		disabled: true,
+		hide: true,
 	},
 	{
 		id: 10,
@@ -228,10 +228,65 @@ const WaterLayers: LayerNode[] = [
 		name: '叶绿素a',
 		active: false,
 		layerType: 1,
-		disabled: true,
+		hide: true,
+	},
+	{
+		//蓝藻密度
+		id: 12,
+		key: 'Cyanobacteria',
+		name: '蓝藻密度',
+		active: false,
+		layerType: 1,
+		hide: true,
+	},
+	{
+		//有色溶解有机物
+		id: 13,
+		key: 'CDOM',
+		name: 'CDOM',
+		active: false,
+		layerType: 1,
+		hide: true,
+	},
+	{
+		//溶解有机碳
+		id: 14,
+		key: 'DOC',
+		name: 'DOC',
+		active: false,
+		layerType: 1,
+		hide: true,
+	},
+	{
+		//水色反演
+		id: 15,
+		key: 'Color',
+		name: '水色反演',
+		active: false,
+		layerType: 1,
+		hide: true,
+	},
+	{
+		//悬浮物浓度
+		id: 16,
+		key: 'Suspended',
+		name: '悬浮物',
+		active: false,
+		layerType: 1,
+		hide: true,
+	},
+	{
+		//透明度
+		id: 17,
+		key: 'Transparency',
+		name: '透明度',
+		active: false,
+		layerType: 1,
+		hide: true,
 	},
 ]
 
+export const layersFromLocal = ['2022-04-08', '2022-04-09']
 export const MapLayersStore = defineStore('mapLayer', {
 	state: (): Layers => {
 		return {
@@ -383,6 +438,15 @@ export const MapLayersStore = defineStore('mapLayer', {
 					}
 					break
 				case 1:
+					if (layersFromLocal.indexOf(water.searchTime) > -1) {
+						return {
+							host: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+							layerName: 'foshan:' + water.searchTime + '_' + lyer.key,
+							styles: '',
+							index: 2,
+						}
+					}
+
 					const date = new Date(water.searchTime)
 					const layername =
 						prefix +

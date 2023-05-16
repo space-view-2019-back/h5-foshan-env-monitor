@@ -497,16 +497,16 @@ export default class MapUtility {
 		})
 	}
 	public async addShade(isWater?: boolean) {
-		if (isWater) {
-			const nanHai = this.streetFeatures.find((p) => {
-				return p.get('Name') == '南海区'
-			})
-			const fs = []
-			//@ts-ignore
-			fs.push(nanHai)
-			this.draw(fs)
-			return
-		}
+		// if (isWater) {
+		// 	const nanHai = this.streetFeatures.find((p) => {
+		// 		return p.get('Name') == '南海区'
+		// 	})
+		// 	const fs = []
+		// 	//@ts-ignore
+		// 	fs.push(nanHai)
+		// 	this.draw(fs)
+		// 	return
+		// }
 
 		await Service.get({
 			url: '/fsregion.json',

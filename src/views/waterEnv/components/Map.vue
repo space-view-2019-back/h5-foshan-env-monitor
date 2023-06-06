@@ -161,8 +161,6 @@ const initBuoy = () => {
 	buoyLayer.set('name', 'buoy')
 	MapUtility.instance().MapControl?.addLayer(buoyLayer)
 	MapUtility.instance().MapControl?.on('singleclick', (e) => {
-		Bus.$emit('showWaterBuoyModal')
-		return
 		var features = MapUtility.instance().MapControl?.getFeaturesAtPixel(e.pixel, {
 			hitTolerance: 1,
 			layerFilter: (layer) => {
@@ -175,6 +173,8 @@ const initBuoy = () => {
 				lat: features![0].get('lat'),
 				lng: features![0].get('lng'),
 			}
+			Bus.$emit('showWaterBuoyModal')
+			return
 			Service.post({
 				url: 'testData/buoyData',
 			}).then((res) => {

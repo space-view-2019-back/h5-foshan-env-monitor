@@ -27,4 +27,18 @@
 			padding-right: 50px;
 		}
 	}
+
+	thead {
+		background-color: #0f274a;
+		.vxe-header--row {
+			&:nth-child(1) {
+				.vxe-header--column {
+					&:nth-child(3) {
+						border-right: 1px solid #153d70;
+						border-bottom: 0 !important;
+					}
+				}
+			}
+		}
+	}
 }

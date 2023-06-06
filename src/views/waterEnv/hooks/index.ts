@@ -4,6 +4,7 @@ import {
 	getWaterHldmSzjzModal,
 	getWaterHldmSzjzQuery,
 	getWaterHlzjQualityQuery,
+	getWaterBuoyQuery,
 } from '@/api/waterEnv/modal/basicModal'
 import {
 	getWaterHldmSzjz,
@@ -12,6 +13,7 @@ import {
 	getWaterHlzjSzjz,
 	getWaterHlskSzjz,
 	getWaterParam,
+	testDataBuoyDataApi,
 } from '@/api/waterEnv/index'
 import { rankingTypeENUM } from '../enum/index'
 import { waterStore } from '@/store/modules/water'
@@ -242,5 +244,66 @@ export const useWaterModal = (): {
 		showWaterMonitoringModal,
 		change,
 		dateTime,
+	}
+}
+
+/**
+ * 浮标监测数据弹窗
+ */
+export const useWaterBuoyModalData = (): any => {
+	const buoyId = ref('')
+	const data = ref<any>([])
+	const loading = ref<boolean>(false)
+	const isWaterBuoyModal = ref<boolean>(false)
+	const { dateTime, change, refresh } = useDatetimerange()
+	const defaultsValue = ref([
+		new Date(plusDay(format(Date.now(), 'YYYY-MM-DD HH:mm:ss'), -10)),
+		new Date(format(Date.now(), 'YYYY-MM-DD HH:mm:ss')),
+	])
+
+	// 导出EXcel
+	const excel = () => {
+		Emits.$emit('WaterBuoyExportExcel')
+	}
+
+	watch([() => isWaterBuoyModal.value], () => {
+		if (isWaterBuoyModal.value) {
+			getData()
+		}
+	})
+
+	const getData = async () => {
+		try {
+			loading.value = true
+			const query: getWaterBuoyQuery = {
+				startTime: dateTime.value[0],
+				endTime: dateTime.value[1],
+				buoyId: buoyId.value,
+			}
+			const res = await testDataBuoyDataApi()
+			const { success, info } = res.data
+			if (success) {
+				data.value = info
+			}
+			loading.value = false
+		} catch (error) {
+			loading.value = false
+		}
+	}
+	onMounted(async () => {
+		Emits.$on('showWaterBuoyModal', (id: string) => {
+			buoyId.value = id
+			isWaterBuoyModal.value = true
+		})
+	})
+	return {
+		BuoyData: data,
+		BuoyLoading: loading,
+		isWaterBuoyModal,
+		BuoyTimeChange: change,
+		BuoyDateTime: dateTime,
+		getData,
+		BuoyExcel: excel,
+		defaultsValue,
 	}
 }

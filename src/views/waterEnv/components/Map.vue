@@ -195,6 +195,7 @@ let pointWaterInfo = reactive({
 	locationStr: 'E106.647916  N29.024436',
 	location: [0, 0],
 })
+let chuangzhi_waterbaseLayer
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
 	await MapUtility.instance().addShade(true)
@@ -208,7 +209,7 @@ async function initMap() {
 	// await MapUtility.instance().addShade()
 	// await MapUtility.instance().addWaterResLayers()
 	await MapUtility.instance().addRiverSection()
-	MapUtility.instance().addWmsLayer({
+	chuangzhi_waterbaseLayer = MapUtility.instance().addWmsLayer({
 		host,
 		// styles: 'Base_foshan_202205',
 		layerName: 'Base_foshan_202205',
@@ -336,6 +337,7 @@ watch(
 const list1 = ['CHLA', 'Cyanobacteria', 'Turb', 'CDOM', 'DOC', 'Color']
 const list2 = ['CHLA', 'Suspended', 'Transparency']
 const list3 = ['CODMn', 'DO', 'NH3N', 'pH', 'TP', 'TN', 'Turb']
+let waterBaseLayer
 watch(
 	() => myWaterStore.searchTime,
 	(newValue) => {
@@ -348,8 +350,23 @@ watch(
 		}
 
 		layersStore.SelectLayer(layersStore.waterLayers, layersStore.currentAirNode?.key!)
+		setBaseLayer(newValue)
 	}
 )
+
+const setBaseLayer = (searchTime: string) => {
+	const local = searchTime == '2022-04-08' || searchTime == '2022-04-09'
+	if (local) {
+		if (!waterBaseLayer) {
+			waterBaseLayer = MapUtility.instance().addXyzLayer(
+				'https://tiles.qxsjcloud.com/services/foshanshi21_22/tiles/{z}/{x}/{y}.png',
+				2
+			)
+		}
+	}
+	waterBaseLayer.setVisible(local)
+	chuangzhi_waterbaseLayer.setVisible(!local)
+}
 
 const setLayerParamList = (list: string[]) => {
 	layersStore.waterLayers.forEach((l) => {

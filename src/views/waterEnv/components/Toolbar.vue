@@ -109,7 +109,7 @@
 			</NCard>
 		</NModal>
 
-		<!-- 水质监测点 -->
+		<!-- 水质监测站数据弹窗 -->
 		<NModal
 			v-model:show="showWaterMonitoringModal"
 			class="parameter-index water-monitor"
@@ -152,12 +152,62 @@
 					</div>
 				</div>
 			</template>
+
 			<NCard>
 				<WaterMonitoringStation
 					:dateTime="dateTime"
 					:defaultsTime="waterModalDefaultTime"
 					:stationId="stationId"
 				/>
+			</NCard>
+		</NModal>
+
+		<!-- 水质浮标数据弹窗 -->
+		<NModal
+			v-model:show="isWaterBuoyModal"
+			class="parameter-index water-monitor"
+			preset="card"
+			size="huge"
+			:bordered="false"
+			style="width: 74.625rem"
+		>
+			<template #header>
+				<div class="title">
+					<div class="mack">
+						<img src="@/assets/images/mack.png" alt="" />
+					</div>
+					<div class="content">
+						<div class="title">浮标数据</div>
+						<!-- <div class="btn type">
+							<Select
+								:options="water.systemSelectOptions"
+								@change="water.setParameterIndexDataType"
+								:value="water.ParameterIndexDataType.value"
+							>
+								<span class="text">{{ water.ParameterIndexDataType.label }}</span>
+							</Select>
+						</div> -->
+						<div class="select date btn prohibit">
+							<SelectDate
+								type="datetimerange"
+								format="yyyy-MM-DD HH:mm:ss"
+								@change="change"
+								:show-close="false"
+								:value="waterModalDefaultTime"
+								text-align="left"
+							/>
+						</div>
+						<div class="btn" :class="{ prohibit: water.exportLoading }">
+							<div @click="BuoyExcel">
+								{{ water.exportLoading ? '正在导出...' : '导出' }}
+							</div>
+						</div>
+					</div>
+				</div>
+			</template>
+
+			<NCard>
+				<BuoyDataTable :data="BuoyData" />
 			</NCard>
 		</NModal>
 	</div>
@@ -181,10 +231,11 @@ import { airStore } from '@/store/modules/air'
 import ParameterIndex from './ParameterIndex.vue'
 import SystemCheckBox from '@/components/SystemCheckBox.vue'
 import WaterMonitoringStation from './WaterMonitoringStation.vue'
+import BuoyDataTable from './BuoyData.vue'
 import { asyncData } from '@/store/modules/asyncData'
 import { useDatetimerange } from '@/hooks/useDate'
 import SelectDate from '@/components/selectDate.vue'
-import { useWaterModal } from '../hooks/index'
+import { useWaterModal, useWaterBuoyModalData } from '../hooks/index'
 
 const layersStore = MapLayersStore()
 const layersRef = storeToRefs(layersStore)
@@ -229,12 +280,16 @@ const showModal = ref<boolean>(false)
 
 const showInfo = () => {
 	showModal.value = true
-	// Bus.$emit('showWaterMonitoringModal')
 }
 
-// 水质数据列表
+// 水质监测站弹窗
 const { excel, stationId, waterModalDefaultTime, showWaterMonitoringModal, dateTime, change } =
 	useWaterModal()
+
+/**
+ * 浮标数据弹窗
+ */
+const { BuoyData, loading, isWaterBuoyModal, BuoyExcel } = useWaterBuoyModalData()
 
 const setPosition = (position: string) => {
 	water.setPosition(position)

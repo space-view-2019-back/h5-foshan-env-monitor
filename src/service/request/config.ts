@@ -1,8 +1,8 @@
 let BASE_URL = ''
 const TIME_OUT = 10000
 if (process.env.NODE_ENV === 'development') {
-	BASE_URL = 'http://116.205.233.38:9092/'
-	// BASE_URL = '/eepfs'
+	// BASE_URL = 'http://116.205.233.38:9092/'
+	BASE_URL = '/eepfs'
 } else if (process.env.NODE_ENV == 'production') {
 	// BASE_URL = 'http://10.67.206.5:9092/'
 	BASE_URL = '/eepfs'

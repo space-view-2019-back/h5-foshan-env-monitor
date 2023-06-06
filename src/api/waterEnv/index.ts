@@ -25,6 +25,14 @@ enum Api {
 	getWaterWaterSzjz = '/waterRequest/waterWaterSzjz', // 水源地水质排名
 	geWaterDataList = '/wateData/list', // 水质数据列表
 	getListExcellistExcel = '/wateData/listExcel', // 水质数据列表导出
+	testDataBuoyData = 'testData/buoyData', // 浮标数据
+}
+
+// 浮标数据列表
+export const testDataBuoyDataApi = (): Promise<BasicModal<getWaterHlzjQualityModal[]>> => {
+	return defHttp.post({
+		url: Api.testDataBuoyData,
+	})
 }
 
 // 水质数据列表

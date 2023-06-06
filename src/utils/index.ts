@@ -182,3 +182,34 @@ export const exportExcel = (data, res, fun?) => {
 		}
 	}, 1000)
 }
+
+/**
+ * 前端导出excel
+ */
+export const exportExcelFront = (tableClassName: string, fileName: string, fun?: Function) => {
+	const tableElement = document.querySelector(`.${tableClassName}`)
+
+	if (!tableElement) {
+		return
+	}
+
+	//导出当前表格
+	var wb = XLSX.utils.table_to_book(tableElement, { raw: true })
+	var wbout = XLSX.write(wb, {
+		bookType: 'xlsx',
+		bookSST: true,
+		type: 'array',
+	})
+	try {
+		fs.saveAs(new Blob([wbout], { type: 'application/octet-stream' }), `${fileName}.xlsx`) //文件名
+	} catch (e) {
+		if (typeof console !== 'undefined') console.log(e, wbout)
+	} finally {
+		if (fun) {
+			setTimeout(() => {
+				fun()
+			}, 500)
+		}
+	}
+	return wbout
+}

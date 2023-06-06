@@ -116,3 +116,9 @@ export type geWaterDataListQuery = {
 	startTime: string
 	stationId: string
 }
+
+export type getWaterBuoyQuery = {
+	endTime: string
+	startTime: string
+	buoyId: string
+}

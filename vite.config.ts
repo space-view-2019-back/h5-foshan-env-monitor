@@ -19,6 +19,7 @@ export default defineConfig({
 			'/eepfs': {
 				target: 'http://116.205.233.38:9092/',
 				changeOrigin: true,
+				rewrite: (path) => path.replace(/^\/eepfs/, ''),
 			},
 			'/geoserver': {
 				target: 'http://124.70.208.204/',

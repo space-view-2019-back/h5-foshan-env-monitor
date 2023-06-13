@@ -15,7 +15,8 @@
 				class="BuoyIndexTable"
 			>
 				<vxe-column :width="50" title="序号" type="seq"></vxe-column>
-				<vxe-column :minWidth="80" field="atmHeat">
+				<vxe-column :width="160" title="插入时间" field="locationTimestamp"></vxe-column>
+				<vxe-column :minWidth="80" field="atmosphericTemperature">
 					<template #header>
 						<div style="line-height: 20px">
 							<div>大气温度</div>
@@ -23,7 +24,7 @@
 						</div>
 					</template>
 				</vxe-column>
-				<vxe-column :minWidth="80" field="atmHum">
+				<vxe-column :minWidth="80" field="atmosphericHumidity">
 					<template #header>
 						<div style="line-height: 20px">
 							<div>大气湿度</div>
@@ -31,7 +32,7 @@
 						</div>
 					</template>
 				</vxe-column>
-				<vxe-column :minWidth="80" field="pressure">
+				<vxe-column :minWidth="80" field="atmosphericPressure">
 					<template #header>
 						<div style="line-height: 20px">
 							<div>大气压力</div>
@@ -55,7 +56,7 @@
 						</div>
 					</template>
 				</vxe-column>
-				<vxe-column :minWidth="80" field="waterHeat">
+				<vxe-column :minWidth="80" field="surfaceWaterTemperature">
 					<template #header>
 						<div style="line-height: 20px">
 							<div>水温</div>
@@ -85,7 +86,6 @@
 <script setup lang="ts">
 import { onMounted, ref, defineProps, watch, onUnmounted } from 'vue'
 import { NPagination } from 'naive-ui'
-import { geWaterDataList, getListExcellistExcel, testDataBuoyDataApi } from '@/api/waterEnv/index'
 import { waterStore } from '@/store/modules/water'
 import Bus from '@/utils/eventbus'
 import { exportExcel, exportExcelFront } from '@/utils/index'
@@ -99,6 +99,8 @@ type PropsType = {
 		windDirection: number
 		windSpeed: number
 	}
+	current: number
+	total: number
 }
 
 const props = defineProps<PropsType>()
@@ -108,14 +110,18 @@ const tableData = ref<any[]>([props.data])
 const loading = ref<boolean>(false)
 
 watch([() => props.data], async () => {
-	tableData.value = [props.data]
+	tableData.value = props.data
+	PageTotal.value = props.total
 })
 onMounted(async () => {
 	Bus.$on('WaterBuoyExportExcel', excel)
 })
 
-const page = ref(1)
-const PageTotal = ref(10)
+const page = ref(props.current)
+const PageTotal = ref(props.total)
+watch([() => page.value], async () => {
+	Bus.$emit('WaterBuoyPageChange', page.value)
+})
 
 /**
  * 导出excel

@@ -17,7 +17,8 @@ export default defineConfig({
 			//     rewrite: (path) => path.replace(/^\/baseApi/, ''),
 			//   },
 			'/eepfs': {
-				target: 'http://116.205.233.38:9092/',
+				// target: 'http://116.205.233.38:9092/',
+				target: 'http://10.67.206.5:8064/',
 				changeOrigin: true,
 				rewrite: (path) => path.replace(/^\/eepfs/, ''),
 			},

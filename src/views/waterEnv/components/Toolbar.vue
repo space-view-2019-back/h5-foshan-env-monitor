@@ -207,7 +207,7 @@
 			</template>
 
 			<NCard>
-				<BuoyDataTable :data="BuoyData" />
+				<BuoyDataTable :data="BuoyData" :current="BuoyListCurrent" :total="BuoyListTotal" />
 			</NCard>
 		</NModal>
 	</div>
@@ -289,7 +289,8 @@ const { excel, stationId, waterModalDefaultTime, showWaterMonitoringModal, dateT
 /**
  * 浮标数据弹窗
  */
-const { BuoyData, loading, isWaterBuoyModal, BuoyExcel } = useWaterBuoyModalData()
+const { BuoyData, loading, isWaterBuoyModal, BuoyExcel, BuoyListTotal, BuoyListCurrent } =
+	useWaterBuoyModalData()
 
 const setPosition = (position: string) => {
 	water.setPosition(position)

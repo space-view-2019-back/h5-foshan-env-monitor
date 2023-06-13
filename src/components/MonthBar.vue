@@ -277,7 +277,7 @@ onMounted(() => {
 				position: relative;
 				display: flex;
 				align-items: center;
-				min-width: 90px;
+				min-width: 140px;
 				height: 56px;
 
 				.round {

@@ -13,7 +13,7 @@ import {
 	getWaterHlzjSzjz,
 	getWaterHlskSzjz,
 	getWaterParam,
-	testDataBuoyDataApi,
+	buoyDataList,
 } from '@/api/waterEnv/index'
 import { rankingTypeENUM } from '../enum/index'
 import { waterStore } from '@/store/modules/water'
@@ -255,6 +255,8 @@ export const useWaterBuoyModalData = (): any => {
 	const data = ref<any>([])
 	const loading = ref<boolean>(false)
 	const isWaterBuoyModal = ref<boolean>(false)
+	const total = ref(0)
+	const current = ref(1)
 	const { dateTime, change, refresh } = useDatetimerange()
 	const defaultsValue = ref([
 		new Date(plusDay(format(Date.now(), 'YYYY-MM-DD HH:mm:ss'), -10)),
@@ -268,6 +270,7 @@ export const useWaterBuoyModalData = (): any => {
 
 	watch([() => isWaterBuoyModal.value], () => {
 		if (isWaterBuoyModal.value) {
+			current.value = 0
 			getData()
 		}
 	})
@@ -275,15 +278,17 @@ export const useWaterBuoyModalData = (): any => {
 	const getData = async () => {
 		try {
 			loading.value = true
-			const query: getWaterBuoyQuery = {
-				startTime: dateTime.value[0],
-				endTime: dateTime.value[1],
-				buoyId: buoyId.value,
-			}
-			const res = await testDataBuoyDataApi()
+			const query = ref({
+				current: current.value,
+				pages: 10,
+			})
+			current.value = current.value + 1
+			const res = await buoyDataList(query.value)
 			const { success, info } = res.data
 			if (success) {
-				data.value = info
+				data.value = info.records
+				total.value = info.total
+				console.log(total.value, 'data.value')
 			}
 			loading.value = false
 		} catch (error) {
@@ -295,8 +300,20 @@ export const useWaterBuoyModalData = (): any => {
 			buoyId.value = id
 			isWaterBuoyModal.value = true
 		})
+
+		Emits.$on('WaterBuoyPageChange', (page: number) => {
+			current.value = page
+			getData()
+		})
+	})
+
+	onUnmounted(() => {
+		Emits.$off('showWaterBuoyModal')
+		Emits.$off('WaterBuoyPageChange')
 	})
 	return {
+		BuoyListTotal: total,
+		BuoyListCurrent: current,
 		BuoyData: data,
 		BuoyLoading: loading,
 		isWaterBuoyModal,

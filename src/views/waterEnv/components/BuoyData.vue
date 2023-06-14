@@ -15,7 +15,7 @@
 				class="BuoyIndexTable"
 			>
 				<vxe-column :width="50" title="序号" type="seq"></vxe-column>
-				<vxe-column :width="160" title="插入时间" field="locationTimestamp"></vxe-column>
+				<vxe-column :width="160" title="采集时间" field="locationTimestamp"></vxe-column>
 				<vxe-column :minWidth="80" field="atmosphericTemperature">
 					<template #header>
 						<div style="line-height: 20px">

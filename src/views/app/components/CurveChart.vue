@@ -6,7 +6,9 @@
 					<img src="@/assets/images/mack.png" alt="" />
 				</div>
 				<div class="centent-title">
-					<div class="text title">{{ air.nationalStationName }}站大气参数曲线</div>
+					<div class="text title">
+						{{ air.nationalStationName && air.nationalStationName + '站' }}大气参数曲线
+					</div>
 					<div class="btns">
 						<div class="btn prohibit">详情</div>
 						<div class="btn NSelect">
@@ -214,9 +216,9 @@ const init = () => {
 
 // 时间选择
 const dateTime = ref<string[]>([])
-let defaultsValue = [getTimeInAnHour(startTime, -12), getTimeInAnHour(startTime, 18)]
+let defaultsValue = [getTimeInAnHour(startTime, -24 * 7), getTimeInAnHour(startTime, 18)]
 if (props.initType === 'current') {
-	defaultsValue = [getTimeInAnHour(Date.now(), -12), getTimeInAnHour(Date.now(), 18)]
+	defaultsValue = [getTimeInAnHour(Date.now(), -24 * 7), getTimeInAnHour(Date.now(), 18)]
 }
 let timer: any = ''
 const change = (time: string[]) => {

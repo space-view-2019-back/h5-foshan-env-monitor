@@ -15,15 +15,30 @@
 				class="BuoyIndexTable"
 			>
 				<vxe-column :width="50" title="序号" type="seq"></vxe-column>
-				<vxe-column :width="160" title="检测时间" field="locationTimestamp"></vxe-column>
+				<vxe-column :width="160" title="监测时间" field="locationTimestamp"></vxe-column>
+
+				<vxe-column :minWidth="140" field="internalTemperature" title="经纬度">
+					<template #default="{ row }">
+						<div>{{ row.longitude }}， {{ row.latitude }}</div>
+					</template>
+				</vxe-column>
+				<vxe-column :minWidth="80" field="internalHumidity">
+					<template #header>
+						<div style="line-height: 20px">
+							<div>COD</div>
+							<div>mg/L</div>
+						</div>
+					</template>
+				</vxe-column>
 				<vxe-column :minWidth="80" field="atmosphericTemperature">
 					<template #header>
 						<div style="line-height: 20px">
 							<div>大气温度</div>
-							<div>(°C)</div>
+							<div>°C</div>
 						</div>
 					</template>
 				</vxe-column>
+
 				<vxe-column :minWidth="80" field="atmosphericHumidity">
 					<template #header>
 						<div style="line-height: 20px">
@@ -61,15 +76,6 @@
 						<div style="line-height: 20px">
 							<div>水温</div>
 							<div>°C</div>
-						</div>
-					</template>
-				</vxe-column>
-
-				<vxe-column :minWidth="80" field="internalHumidity">
-					<template #header>
-						<div style="line-height: 20px">
-							<div>COD</div>
-							<div>（mg/L）</div>
 						</div>
 					</template>
 				</vxe-column>

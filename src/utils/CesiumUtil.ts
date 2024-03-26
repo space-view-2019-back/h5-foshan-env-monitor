@@ -209,9 +209,8 @@ export default class CesiumMapUtil {
 		// const terrainProvider = new Cesium.CesiumTerrainProvider({
 		// 	url,
 		// })
-
-		const terrainProvider = Cesium.createWorldTerrain()
-		this.viewer!.terrainProvider = terrainProvider
+		// const terrainProvider = Cesium.createWorldTerrain()
+		// this.viewer!.terrainProvider = terrainProvider
 		// this.viewer!.scene.globe.terrainExaggeration = 2
 	}
 

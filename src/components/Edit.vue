@@ -7,7 +7,7 @@
 			:mode="mode"
 		/>
 		<Editor
-			style=" overflow-y: hidden"
+			style="overflow-y: hidden"
 			v-model="valueHtml"
 			:defaultConfig="editorConfig"
 			:mode="mode"

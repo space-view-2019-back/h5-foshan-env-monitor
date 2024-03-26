@@ -13,6 +13,11 @@ const routes: Array<RouteRecordRaw> = [
 		component: () => import('@/views/app/index.vue'),
 	},
 	{
+		path: '/settlement',
+		name: 'settlement',
+		component: () => import('@/views/settlement/index.vue'),
+	},
+	{
 		path: '/water',
 		name: 'water',
 		component: () => import('@/views/waterEnv/index.vue'),

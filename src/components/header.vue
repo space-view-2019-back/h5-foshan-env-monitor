@@ -38,8 +38,8 @@ import { asyncData } from '@/store/modules/asyncData'
 import { logout } from '@/api/user/index'
 
 type PropsType = {
-	index: string
-	value: string | number
+	index?: string
+	value?: string | number
 	title: string
 	hideIndex?: boolean
 }

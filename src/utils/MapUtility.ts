@@ -17,7 +17,7 @@ import stationLevel5 from '../assets/images/station-l5.svg'
 import stationLevel6 from '../assets/images/station-l6.svg'
 import sectionIcon from '../assets/imagesWater/section.png'
 import autoSectionIcon from '../assets/imagesWater/section_auto.png'
-import { Extent, getTopLeft } from 'ol/extent'
+import { Extent, boundingExtent, extend, getTopLeft } from 'ol/extent'
 import WMTSTileGrid from 'ol/tilegrid/WMTS'
 // import BaseLayer from 'wind-core'
 import { WindLayer } from '@/ol-wind'
@@ -36,6 +36,7 @@ import MapToGIF from './gif/MapToGIF'
 import gcj02Mecator from '@/utils/gcj02Proj'
 import { wmsHost as host } from '@/service/request/config'
 import { arcgisBasemap } from '@/Service/request/config'
+import { Coordinate } from 'ol/coordinate'
 // https://v0.yiketianqi.com/free/day?appid=86866854&appsecret=LVfB3XTg&cityid=CN101043300
 const storeCommon = commonStore()
 const myAirStore = airStore()
@@ -583,6 +584,20 @@ export default class MapUtility {
 				features = new GeoJSON().readFeatures(json)
 			})
 		return features
+	}
+
+	// 缩放至多点
+	public zoomToPoints(points: Coordinate[], padding?: number[]) {
+		const extent = boundingExtent(points)
+		if (!extent.every(Number.isFinite)) {
+			throw new Error('Invalid coordinates')
+		}
+		// 扩展边界框以确保所有点都可见
+		extend(extent, extent)
+		this.MapControl?.getView().fit(extent, {
+			padding: padding || [120, 150, 150, 100], // 可选的填充
+			duration: 500, // 可选的动画持续时间（毫秒）
+		})
 	}
 
 	private draw(dataForMart: any) {

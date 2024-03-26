@@ -316,7 +316,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
 	layersStore.$reset()
-	socket.close()
+	socket?.close()
 })
 watch(
 	() => storeCommon.isShp,

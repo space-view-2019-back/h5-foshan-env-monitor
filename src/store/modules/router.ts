@@ -32,6 +32,11 @@ const jumpViews = [
 		label: 'GEP一张图',
 		value: '/GEP',
 	},
+	{
+		id: '5',
+		label: '沉降监测',
+		value: '/settlement',
+	},
 ]
 
 const currentView = jumpViews.find((item) => window.location.href.indexOf(item.value) > -1)

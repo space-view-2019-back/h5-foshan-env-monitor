@@ -3,6 +3,7 @@
 		<Header title="佛山市2023年时序形变监测服务平台" :hideIndex="true" />
 		<CurrentWeather />
 		<Map />
+		<img class="img" :src="bianxingUrl" alt="" />
 		<!-- 蒙层 -->
 		<div :class="{ close: true }">
 			<div class="mask-top" />
@@ -16,9 +17,19 @@
 import CurrentWeather from '@/components/CurrentWeather.vue'
 import Map from './components/Map.vue'
 import Header from '@/components/header.vue'
+import bianxingUrl from '@/assets/imagesWater/bianxing.png'
 </script>
 
 <style lang="scss" scoped>
+.img {
+	position: absolute;
+	right: 20px;
+	bottom: 20px;
+	width: 120px;
+	border-radius: 5px;
+	z-index: 1;
+	overflow: hidden;
+}
 .mask-top {
 	position: absolute;
 	top: 0;

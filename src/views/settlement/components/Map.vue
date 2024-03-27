@@ -1,32 +1,53 @@
 <template>
 	<div class="map-box">
 		<div id="map" class="box"></div>
+		<ToolbarRight @changeVisible="changeVisible" :active="active" />
 	</div>
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import 'ol/ol.css'
 import MapUtility from '@/utils/MapUtility'
+import ToolbarRight from './ToolbarRight.vue'
 
 async function initMap() {
 	await MapUtility.instance().InitMap('map')
 	await MapUtility.instance().addShade(true)
-	const layer = MapUtility.instance().addWmsLayer({
-		host: 'http://116.205.233.38:8080/geoserver/foshan/wms',
-		layerName: 'foshan:ps_hb1',
-		index: 1,
+
+	const tileNames = [
+		'foshan:ps_hb1',
+		'foshan:ssq_ps_s',
+		'foshan:ssq_ps_x',
+		'foshan:nhq_ps_s',
+		'foshan:nhq_ps_x',
+		'foshan:sdq_ps_s',
+		'foshan:sdq_ps_x',
+		'foshan:gmq_ps',
+	]
+	tileNames.forEach((name) => {
+		const layer = MapUtility.instance().addWmsLayer({
+			host: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+			layerName: name,
+			index: 1,
+		})
+		layer.set('name', 'bianxing')
 	})
-	MapUtility.instance().zoomToPoints(
-		[
-			[113.112376, 23.071275],
-			[113.163611, 22.982303],
-			[113.032187, 22.918655],
-			[112.968578, 22.979402],
-		],
-		[150, 150, 50, 100]
-	)
-	layer.setOpacity(0.85)
+
+	const bounds = [112.3891, 22.60347, 113.2484, 23.68494]
+	const map = MapUtility.instance().MapControl
+	map?.getView().fit(bounds)
+}
+
+const active = ref(true)
+const changeVisible = () => {
+	active.value = !active.value
+	const map = MapUtility.instance().MapControl
+	map!.getLayers().forEach((layer) => {
+		if (layer?.get('name') === 'bianxing') {
+			layer.setVisible(active.value)
+		}
+	})
 }
 
 onMounted(() => {

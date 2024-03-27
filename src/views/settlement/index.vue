@@ -5,12 +5,12 @@
 		<Map />
 		<img class="img" :src="bianxingUrl" alt="" />
 		<!-- 蒙层 -->
-		<div :class="{ close: true }">
+		<!-- <div :class="{ close: true }">
 			<div class="mask-top" />
 			<div class="mask-right" />
 			<div class="mask-bottom" />
 			<div class="mask-left" :class="{ clone: true }" />
-		</div>
+		</div> -->
 	</div>
 </template>
 <script lang="ts" setup>

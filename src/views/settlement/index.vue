@@ -24,7 +24,7 @@ import bianxingUrl from '@/assets/imagesWater/bianxing.png'
 .img {
 	position: absolute;
 	right: 20px;
-	bottom: 20px;
+	bottom: 30px;
 	width: 120px;
 	border-radius: 5px;
 	z-index: 1;

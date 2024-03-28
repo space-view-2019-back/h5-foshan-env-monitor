@@ -37,6 +37,27 @@ async function initMap() {
 	const bounds = [112.3891, 22.60347, 113.2484, 23.68494]
 	const map = MapUtility.instance().MapControl
 	map?.getView().fit(bounds)
+
+	/**
+	 * 点击事件
+	 */
+	// map?.on('singleclick', (e: MapBrowserEvent<any>) => {
+	// 	const resolution = map?.getView().getResolution()
+	// 	const url = layers[0].getSource().getFeatureInfoUrl(e.coordinate, resolution, 'EPSG:4326', {
+	// 		INFO_FORMAT: 'application/json',
+	// 		QUERY_LAYERS: layers[0].getSource().getParams().LAYERS,
+	// 	})
+
+	// 	if (url) {
+	// 		console.log(url)
+	// 		Service.get({
+	// 			url,
+	// 			baseURL: '',
+	// 		}).then((res) => {
+	// 			console.log(res)
+	// 		})
+	// 	}
+	// })
 }
 
 const active = ref(true)

@@ -208,7 +208,7 @@ export default class MapUtility {
 				url: option.host,
 				params: {
 					FORMAT: 'image/' + option.format,
-					layers: option.layerName,
+					LAYERS: option.layerName,
 					tk: option.tk,
 					STYLES: option.styles,
 					tiled: true,

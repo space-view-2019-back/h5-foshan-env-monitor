@@ -440,7 +440,7 @@ export const MapLayersStore = defineStore('mapLayer', {
 				case 1:
 					if (layersFromLocal.indexOf(water.searchTime) > -1) {
 						return {
-							host: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+							host: 'http://116.205.233.38:8099/geoserver/foshan/wms',
 							layerName: 'foshan:' + water.searchTime + '_' + lyer.key,
 							styles: '',
 							index: 2,

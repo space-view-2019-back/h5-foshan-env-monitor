@@ -27,7 +27,7 @@ async function initMap() {
 	]
 	tileNames.forEach((name) => {
 		const layer = MapUtility.instance().addWmsLayer({
-			host: 'http://116.205.233.38:8080/geoserver/foshan/wms',
+			host: 'http://116.205.233.38:8099/geoserver/foshan/wms',
 			layerName: name,
 			index: 1,
 		})

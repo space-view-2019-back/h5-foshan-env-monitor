@@ -1,19 +1,29 @@
 <template>
 	<div class="currentWeather">
 		<div class="exhibition">
-			<span>
-				<img v-if="weather.weaImg === 'qing'" src="@/assets/weather/Sun.png" alt="晴" />
-				<img v-else-if="weather.weaImg === 'yun'" src="@/assets/weather/云.png" alt="多云" />
-				<img v-else-if="weather.weaImg === 'bingbao'" src="@/assets/weather/冰雹.png" alt="冰雹" />
-				<img v-else-if="weather.weaImg === 'shachen'" src="@/assets/weather/沙尘.png" alt="沙尘" />
-				<img v-else-if="weather.weaImg === 'yin'" src="@/assets/weather/阴.png" alt="阴" />
-				<img v-else-if="weather.weaImg === 'yu'" src="@/assets/weather/雨.png" alt="雨" />
-				<img v-else-if="weather.weaImg === 'xue'" src="@/assets/weather/雪.png" alt="雪" />
-				<img v-else-if="weather.weaImg === 'lei'" src="@/assets/weather/雷.png" alt="雷" />
-				<img v-else src="@/assets/weather/雾.png" alt="" />
-			</span>
-			<span class="text">{{ weather.wea }}</span>
-			<span class="range">{{ weather.tem }}°C</span>
+			<div class="weather" v-if="!hiddenWeather">
+				<span>
+					<img v-if="weather.weaImg === 'qing'" src="@/assets/weather/Sun.png" alt="晴" />
+					<img v-else-if="weather.weaImg === 'yun'" src="@/assets/weather/云.png" alt="多云" />
+					<img
+						v-else-if="weather.weaImg === 'bingbao'"
+						src="@/assets/weather/冰雹.png"
+						alt="冰雹"
+					/>
+					<img
+						v-else-if="weather.weaImg === 'shachen'"
+						src="@/assets/weather/沙尘.png"
+						alt="沙尘"
+					/>
+					<img v-else-if="weather.weaImg === 'yin'" src="@/assets/weather/阴.png" alt="阴" />
+					<img v-else-if="weather.weaImg === 'yu'" src="@/assets/weather/雨.png" alt="雨" />
+					<img v-else-if="weather.weaImg === 'xue'" src="@/assets/weather/雪.png" alt="雪" />
+					<img v-else-if="weather.weaImg === 'lei'" src="@/assets/weather/雷.png" alt="雷" />
+					<img v-else src="@/assets/weather/雾.png" alt="" />
+				</span>
+				<span class="text">{{ weather.wea }}</span>
+				<span class="range">{{ weather.tem }}°C</span>
+			</div>
 		</div>
 		<div class="forecast" v-if="!hideRouter">
 			<Select
@@ -35,10 +45,12 @@ import { routerStore } from '@/store/modules/router'
 import { getWeatherInfoModal } from '@/api/atmosphere/modal/basicModal'
 
 type PropsType = {
+	hiddenWeather?: boolean
 	hideRouter?: boolean
 }
 
 const props = withDefaults(defineProps<PropsType>(), {
+	hiddenWeather: false,
 	hideRouter: false,
 })
 
@@ -100,6 +112,12 @@ onUnmounted(() => {
 		font-size: 16px;
 		color: #fff;
 		height: 100%;
+		.weather {
+			width: 100%;
+			height: 100%;
+			display: flex;
+			align-items: start;
+		}
 		img {
 			height: 35px;
 			transform: translateY(-10px);

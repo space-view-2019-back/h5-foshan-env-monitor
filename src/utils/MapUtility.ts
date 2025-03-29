@@ -4,7 +4,7 @@ import { OSM, TileWMS, XYZ, Vector as VectorSource, WMTS, BingMaps } from 'ol/so
 import { fromLonLat, getTransform, transformExtent, get as getProjection } from 'ol/proj'
 import { WMSCapabilities, GeoJSON, WFS } from 'ol/format'
 import { bbox as bboxStrategy } from 'ol/loadingstrategy'
-import { Circle, Geometry, LinearRing, LineString, Point } from 'ol/geom'
+import { Circle, Geometry, LinearRing, LineString, MultiPolygon, Point } from 'ol/geom'
 import Polygon, { circular, fromExtent } from 'ol/geom/Polygon'
 import { Style, Fill, Stroke, Icon, Text } from 'ol/style'
 import Service from '../service'
@@ -147,7 +147,7 @@ export default class MapUtility {
 				// center: fromLonLat([106.7561064, 28.85]),
 				center: storeCommon.center,
 				zoom: storeCommon.zoom,
-				maxZoom: 18.5,
+				maxZoom: 18,
 			}),
 		})
 
@@ -164,7 +164,9 @@ export default class MapUtility {
 			storeCommon.center = this.MapControl?.getView().getCenter()!
 			storeCommon.zoom = this.MapControl?.getView().getZoom()!
 			storeCommon.isShp = storeCommon.zoom < 13
+			// console.log(storeCommon.center, storeCommon.zoom)
 		})
+
 		//ArcGIS
 		// this.MapControl?.addLayer(
 		// 	new TileLayer({
@@ -524,6 +526,22 @@ export default class MapUtility {
 		})
 	}
 
+	public async addShadeByUrl(url: string) {
+		await Service.get({
+			url: url,
+			baseURL: '',
+		}).then((json) => {
+			let features
+
+			try {
+				features = new GeoJSON().readFeatures(json.data)
+			} catch {
+				console.error('json字符串转换为Feature对象时出错！')
+			}
+			MapUtility.instance().draw(features)
+		})
+	}
+
 	public async addMicrostation(pstyle?: StyleLike, circle?: boolean, layer?: any): Promise<any> {
 		let features = await getAirStations()
 		if (circle) {
@@ -602,10 +620,10 @@ export default class MapUtility {
 
 	private draw(dataForMart: any) {
 		// 将data转换为feature
-		const dataPolygon = dataForMart as Feature<Polygon>[]
+		const features = dataForMart as Feature<Geometry>[]
 		// 得到反转擦除后遮盖层数据
 
-		const converGeom = erase(dataPolygon)
+		const converGeom = erase(features)
 		const convertFt = new Feature({ geometry: converGeom })
 		// this.converLayer.getSource().addFeature(convertFt)
 		const vecLayer = new VectorLayer({
@@ -625,18 +643,30 @@ export default class MapUtility {
 		vecLayer.set('name', 'shade')
 		MapUtility.instance().MapControl?.addLayer(vecLayer)
 
-		function erase(geom: Feature<Polygon>[]) {
+		function erase(geom: Feature<Geometry>[]) {
 			const polygonRing = fromExtent([-180, -90, 180, 90])
-			// transformExtent([-180, -90, 180, 90],'EPSG:4326','EPSG:3857')
+
 			// 擦除操作
 			for (let i = 0, len = geom.length; i < len; i++) {
-				let g = geom[i].getGeometry()
-				if (g) {
-					const coords = g.getCoordinates()
+				const geometry = geom[i].getGeometry()
 
+				if (!geometry) continue
+				// 处理 Polygon 类型
+				if (geometry.getType() === 'Polygon') {
+					const coords = (geometry as Polygon).getCoordinates()
 					coords.forEach((coord) => {
 						const linearRing: any = new LineString(coord)
 						polygonRing.appendLinearRing(linearRing)
+					})
+				}
+				// 处理 MultiPolygon 类型
+				else if (geometry.getType() === 'MultiPolygon') {
+					const multiCoords = (geometry as MultiPolygon).getCoordinates()
+					multiCoords.forEach((polygonCoords) => {
+						polygonCoords.forEach((coord) => {
+							const linearRing: any = new LineString(coord)
+							polygonRing.appendLinearRing(linearRing)
+						})
 					})
 				}
 			}

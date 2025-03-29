@@ -18,7 +18,7 @@ export default defineConfig({
 			//   },
 			'/eepfs': {
 				// target: 'http://116.205.233.38:9092/',
-				target: 'http://116.205.233.38:8002/',
+				target: 'http://183.238.194.83:9002/',
 				changeOrigin: true,
 				// rewrite: (path) => path.replace(/^\/eepfs/, ''),
 			},

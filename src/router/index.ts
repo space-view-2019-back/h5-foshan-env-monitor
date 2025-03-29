@@ -42,6 +42,16 @@ const routes: Array<RouteRecordRaw> = [
 		name: 'GEP',
 		component: () => import('@/views/GEP/index.vue'),
 	},
+	{
+		path: '/industrialPark',
+		name: 'IndustrialPark',
+		component: () => import('@/views/industrialPark/index.vue'),
+	},
+	{
+		path: '/nanhai',
+		name: 'Nanhai',
+		component: () => import('@/views/nanhai/index.vue'),
+	},
 ]
 
 const router = createRouter({

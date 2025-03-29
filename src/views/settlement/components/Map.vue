@@ -16,18 +16,18 @@ async function initMap() {
 	await MapUtility.instance().addShade(true)
 
 	const tileNames = [
-		'foshan:ps_hb1',
 		'foshan:ssq_ps_s',
-		'foshan:ssq_ps_x',
 		'foshan:nhq_ps_s',
 		'foshan:nhq_ps_x',
+		'foshan:ps_hb1',
 		'foshan:sdq_ps_s',
-		'foshan:sdq_ps_x',
 		'foshan:gmq_ps',
+		'foshan:ssq_ps_x',
+		'foshan:sdq_ps_x',
 	]
 	tileNames.forEach((name) => {
 		const layer = MapUtility.instance().addWmsLayer({
-			host: 'http://116.205.233.38:8099/geoserver/foshan/wms',
+			host: 'http://183.238.194.83:9002/geoserver/foshan/wms',
 			layerName: name,
 			index: 1,
 		})

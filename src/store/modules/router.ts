@@ -37,6 +37,16 @@ const jumpViews = [
 		label: '沉降监测',
 		value: '/settlement',
 	},
+	{
+		id: '6',
+		label: '佛北战新产业园',
+		value: '/industrialPark',
+	},
+	{
+		id: '7',
+		label: '南海区',
+		value: '/nanhai',
+	},
 ]
 
 const currentView = jumpViews.find((item) => window.location.href.indexOf(item.value) > -1)

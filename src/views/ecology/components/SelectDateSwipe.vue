@@ -151,6 +151,7 @@ function addToSwipe() {
 function removeSwipe() {
 	if (MapUtility.instance().swipeCtr) {
 		MapUtility.instance().MapControl?.removeControl(MapUtility.instance().swipeCtr!)
+		MapUtility.instance().swipeCtr = undefined
 	}
 }
 function selectHistory(label: string) {
@@ -172,6 +173,7 @@ Bus.$on('loadSelect', loadSelect)
 Bus.$on('SwipeDataVisible', setVisible)
 Bus.$on('setPVCeilingStrokeWidth', setStrokeWidth)
 onUnmounted(() => {
+	removeSwipe()
 	Bus.$off('selectHistory')
 	Bus.$off('swipe')
 	Bus.$off('removeSwipe')

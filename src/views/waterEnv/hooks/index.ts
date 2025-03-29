@@ -296,6 +296,7 @@ export const useWaterBuoyModalData = (): any => {
 		}
 	}
 	onMounted(async () => {
+		console.log('showWaterBuoyModal')
 		Emits.$on('showWaterBuoyModal', (id: string) => {
 			buoyId.value = id
 			isWaterBuoyModal.value = true

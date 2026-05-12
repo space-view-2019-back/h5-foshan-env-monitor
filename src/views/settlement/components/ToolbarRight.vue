@@ -45,9 +45,15 @@ onBeforeUnmount(() => {})
 	width: 100%;
 	.function-box {
 		background-image: url(@/assets/images/atmosphereParams.png);
+		padding: 6px !important;
 		:deep(.content) {
 			width: 100%;
 			padding-top: 0px;
+			.check-box {
+				.check {
+					margin-bottom: 0;
+				}
+			}
 			button {
 				margin-bottom: 10px;
 				font-size: 12px;

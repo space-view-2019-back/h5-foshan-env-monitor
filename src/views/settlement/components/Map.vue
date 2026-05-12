@@ -29,7 +29,7 @@ async function initMap() {
 		const layer = MapUtility.instance().addWmsLayer({
 			host: 'http://183.238.194.83:9002/geoserver/foshan/wms',
 			layerName: name,
-			index: 1,
+			index: 2,
 		})
 		layer.set('name', 'bianxing')
 	})

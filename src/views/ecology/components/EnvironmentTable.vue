@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, withDefaults, defineProps } from 'vue'
+import { ref, onMounted, watch, withDefaults } from 'vue'
 import { useGetEcologyData } from '../hooks/index'
 import { ecologyStore } from '@/store/modules/ecology'
 import MapUtility from '@/utils/MapUtility'

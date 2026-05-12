@@ -47,6 +47,11 @@ const jumpViews = [
 		label: '南海区',
 		value: '/nanhai',
 	},
+	{
+		id: '8',
+		label: '黑臭水体',
+		value: '/blackWater',
+	},
 ]
 
 const currentView = jumpViews.find((item) => window.location.href.indexOf(item.value) > -1)

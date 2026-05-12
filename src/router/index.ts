@@ -52,6 +52,11 @@ const routes: Array<RouteRecordRaw> = [
 		name: 'Nanhai',
 		component: () => import('@/views/nanhai/index.vue'),
 	},
+	{
+		path: '/blackWater',
+		name: 'BlackWater',
+		component: () => import('@/views/blackWater/index.vue'),
+	},
 ]
 
 const router = createRouter({

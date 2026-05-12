@@ -44,7 +44,7 @@ export default {
 			(n: any) => {
 				const hash = location.hash
 				if (hash.indexOf('/login') === -1 && !user.userInfo.nickname) {
-					user.getUserInfo()
+					// user.getUserInfo()
 				}
 			},
 			{ immediate: true }

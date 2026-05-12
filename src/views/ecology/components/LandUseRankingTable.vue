@@ -11,14 +11,14 @@
 			<vxe-column
 				v-if="isOpen || closeField.includes('seq')"
 				type="seq"
-				 min-width="40"
+				min-width="40"
 				title="序号"
 			></vxe-column>
 			<vxe-column
 				v-if="isOpen || closeField.includes('sszj')"
 				field="sszj"
 				title="所属范围"
-				 min-width="70"
+				min-width="70"
 				sortable
 			>
 				<template #default="{ row }">
@@ -29,15 +29,22 @@
 				v-if="isOpen || closeField.includes('bhx')"
 				field="bhx"
 				title="原有类型"
-				 min-width="60"
+				min-width="60"
 			></vxe-column>
 			<vxe-column
 				v-if="isOpen || closeField.includes('bhh')"
 				field="bhh"
-				 min-width="60"
+				min-width="60"
 				title="变化类型"
 			></vxe-column>
-			<vxe-column v-if="isOpen || closeField.includes('mj')" field="mj" title="变化面积" min- min-width="70" sortable>
+			<vxe-column
+				v-if="isOpen || closeField.includes('mj')"
+				field="mj"
+				title="变化面积"
+				min-
+				min-width="70"
+				sortable
+			>
 				<template #default="{ row }">
 					<span> {{ getValue(row.mj) }} </span>
 				</template>
@@ -47,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch, withDefaults, defineProps } from 'vue'
+import { ref, onMounted, watch, withDefaults } from 'vue'
 import { useGetLandUseData } from '../hooks/index'
 import { ecologyStore } from '@/store/modules/ecology'
 import { GeoJSON } from 'ol/format'

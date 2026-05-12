@@ -16,7 +16,7 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref, onUnmounted, watch, defineEmits } from 'vue'
+import { onMounted, ref, onUnmounted, watch } from 'vue'
 import { NDatePicker } from 'naive-ui'
 import Animation from './CesiumTimeLine/Animation.js'
 import JulianDate from '@/components/CesiumTimeLine/JulianDate'

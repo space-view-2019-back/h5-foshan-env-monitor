@@ -9,12 +9,6 @@ import Polygon, { circular, fromExtent } from 'ol/geom/Polygon'
 import { Style, Fill, Stroke, Icon, Text } from 'ol/style'
 import Service from '../service'
 import microstationIcon from '../assets/images/station.svg'
-import stationLevel1 from '../assets/images/station-l1.svg'
-import stationLevel2 from '../assets/images/station-l2.svg'
-import stationLevel3 from '../assets/images/station-l3.svg'
-import stationLevel4 from '../assets/images/station-l4.svg'
-import stationLevel5 from '../assets/images/station-l5.svg'
-import stationLevel6 from '../assets/images/station-l6.svg'
 import sectionIcon from '../assets/imagesWater/section.png'
 import autoSectionIcon from '../assets/imagesWater/section_auto.png'
 import { Extent, boundingExtent, extend, getTopLeft } from 'ol/extent'
@@ -32,15 +26,14 @@ import { commonStore } from '@/store/modules/common'
 import CommonUtil from './common'
 import markerIcon from '@/assets/images/local.png'
 import { gcj02towgs84 } from './Gc02toWGS84'
-import MapToGIF from './gif/MapToGIF'
+import MapToGIF from './gif/mapToGIf'
 import gcj02Mecator from '@/utils/gcj02Proj'
 import { wmsHost as host } from '@/service/request/config'
-import { arcgisBasemap } from '@/Service/request/config'
 import { Coordinate } from 'ol/coordinate'
 // https://v0.yiketianqi.com/free/day?appid=86866854&appsecret=LVfB3XTg&cityid=CN101043300
 const storeCommon = commonStore()
 const myAirStore = airStore()
-const tianditu_token: string = 'c53adf33f6ac2f6ca54c3f9c9233f125'
+const tianditu_token: string = '436ce7e50d27eede2f2929307e6b33c0'
 // http://t4.tianditu.com/DataServer?T=img_w&tk=c53adf33f6ac2f6ca54c3f9c9233f125&x={x}&y={y}&l={z}
 interface InitMapOptions {
 	openStreetMap?: boolean
@@ -115,7 +108,7 @@ export default class MapUtility {
 		if (this.MapControl) {
 			const allLayers = this.MapControl.getAllLayers()
 			for (let i = 0; i < allLayers.length; i++) {
-				if (allLayers[i].getSource() instanceof VectorSource<Geometry>) {
+				if (allLayers[i].getSource() instanceof VectorSource) {
 					//@ts-ignore
 					allLayers[i].getSource().clear()
 				}
@@ -167,6 +160,11 @@ export default class MapUtility {
 			// console.log(storeCommon.center, storeCommon.zoom)
 		})
 
+		// 点击地图打印点击位置的经纬度
+		this.MapControl?.on('singleclick', (e) => {
+			console.log(e.coordinate, '点击位置的经纬度')
+		})
+
 		//ArcGIS
 		// this.MapControl?.addLayer(
 		// 	new TileLayer({
@@ -179,15 +177,17 @@ export default class MapUtility {
 		// )
 		//Bing 影像底图
 
-		this.MapControl.addLayer(
-			new TileLayer({
-				source: new BingMaps({
-					key: 'AhzYGR4UaEPxePcDcG1g8ZpvUV4xoespdD_LydN9oh0S9XAgMfE8jEzrem1WxTxU',
-					imagerySet: 'Aerial',
-				}),
-				preload: Infinity,
-			})
-		)
+		// this.MapControl.addLayer(
+		// 	new TileLayer({
+		// 		source: new BingMaps({
+		// 			key: 'AhzYGR4UaEPxePcDcG1g8ZpvUV4xoespdD_LydN9oh0S9XAgMfE8jEzrem1WxTxU',
+		// 			imagerySet: 'Aerial',
+		// 		}),
+		// 		preload: Infinity,
+		// 	})
+		// )
+		this.addTianditu('img_w', 0)
+
 		await this.addRegion()
 		// await this.addShade()
 		// this.addWmsLayer({
@@ -327,11 +327,11 @@ export default class MapUtility {
 			})
 	}
 	public addTianditu(type: string, index?: number): Layer {
-		const tiandituLayer = new TileLayer({
+		const tiandituLayer = new CanvasTile({
 			source: new XYZ({
-				url: `http://t4.tianditu.com/DataServer?T=${type}_w&tk=${tianditu_token}&x={x}&y={y}&l={z}`,
+				url: `http://t0.tianditu.com/DataServer?T=${type}&x={x}&y={y}&l={z}&tk=${tianditu_token}`,
+				crossOrigin: 'anoymous',
 			}),
-			// extent: [106.32244653310148, 28.40505392904303, 107.09557756399136, 29.2387096155165],
 		})
 		if (!index || index < 0) {
 			this.MapControl?.addLayer(tiandituLayer)
@@ -471,6 +471,81 @@ export default class MapUtility {
 			return vecLayer
 		})
 	}
+	public async addRegionByUrl(url: string, color: string = 'yellow', strokeWidth: number = 1) {
+		//行政区划
+		return await Service.get({
+			url: url,
+			baseURL: '',
+		}).then((data) => {
+			const features = new GeoJSON().readFeatures(data.data)
+			const vecLayer = new VectorLayer({
+				source: new VectorSource({
+					features,
+				}),
+				style: (f) => {
+					return new Style({
+						fill: new Fill({
+							color: 'transparent',
+						}),
+						stroke: new Stroke({
+							color: color,
+							width: strokeWidth,
+						}),
+						text: new Text({
+							text: f.get('Name'),
+							fill: new Fill({
+								color: '#52c5ff',
+							}),
+							stroke: new Stroke({
+								color: '#000000',
+								width: 1,
+							}),
+							font: '16px 微软雅黑',
+						}),
+					})
+				},
+			})
+			MapUtility.instance().MapControl?.addLayer(vecLayer)
+			MapUtility.instance().fullExtent = vecLayer.getSource()?.getExtent()
+			MapUtility.instance().streetFeatures = features
+			vecLayer.set('name', 'region_def')
+			this.regionLayer = vecLayer
+			return vecLayer
+		})
+	}
+
+	/**
+	 * 为行政区域添加背景遮罩
+	 */
+
+	public async addBlackBg(url: string) {
+		//行政区划
+		return await Service.get({
+			url: url,
+			baseURL: '',
+		}).then((data) => {
+			const features = new GeoJSON().readFeatures(data.data)
+			const vecLayer = new VectorLayer({
+				source: new VectorSource({
+					features,
+				}),
+				style: (f) => {
+					return new Style({
+						fill: new Fill({
+							color: 'rgba(0,0,0)',
+						}),
+					})
+				},
+			})
+			MapUtility.instance().MapControl?.addLayer(vecLayer)
+			MapUtility.instance().fullExtent = vecLayer.getSource()?.getExtent()
+			MapUtility.instance().streetFeatures = features
+			vecLayer.set('name', 'black_bg')
+			this.regionLayer = vecLayer
+			return vecLayer
+		})
+	}
+
 	public async addSaroundRegion() {
 		//周边区划
 		return await Service.get({
@@ -618,7 +693,8 @@ export default class MapUtility {
 		})
 	}
 
-	private draw(dataForMart: any) {
+	private draw(dataForMart: any, name?: string) {
+		console.log(name, 'name')
 		// 将data转换为feature
 		const features = dataForMart as Feature<Geometry>[]
 		// 得到反转擦除后遮盖层数据
